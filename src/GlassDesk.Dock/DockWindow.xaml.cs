@@ -117,6 +117,7 @@ public partial class DockWindow : GlassWindow
         _tileStrip.TileContextMenuRequested += OnTileContextMenuRequested;
         _tileStrip.ReorderFinished += (_, _) => RefreshTiles();
         _tileStrip.UnpinRequested += OnUnpinRequested;
+        _tileStrip.IsReservedDropPoint = IsRecycleSlotAt;
         _tileStrip.SetReorderModel(new DockReorderModel(SaveDockOrder));
         TileStripHost.Content = _tileStrip;
 
@@ -527,6 +528,7 @@ public partial class DockWindow : GlassWindow
         var display = CurrentPrimaryDisplay;
         var scale = DockScale;
         DockEntryRow.Orientation = IsVertical ? Orientation.Vertical : Orientation.Horizontal;
+        ApplyRecycleSlotMetrics(scale, settings.ShowRecycleBinEntry);
         TileStripHost.HorizontalAlignment = IsVertical ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
         TileStripHost.HorizontalContentAlignment = IsVertical ? HorizontalAlignment.Center : HorizontalAlignment.Left;
         DockContentLayer.Margin = IsVertical
@@ -575,7 +577,8 @@ public partial class DockWindow : GlassWindow
         : DockSettings.FixedIconSpacing;
 
     private double BuiltinEntryWidthDip => (DockSettings.FixedIconSize + DockIconSpacing) * ((Settings.ShowLauncherEntry ? 1 : 0)
-        + (Settings.ShowThisPcEntry ? 1 : 0) + (Settings.ShowDesktopIconsEntry ? 1 : 0));
+        + (Settings.ShowThisPcEntry ? 1 : 0) + (Settings.ShowDesktopIconsEntry ? 1 : 0))
+        + (Settings.ShowRecycleBinEntry ? DockSettings.FixedIconSize + DockSettings.RecycleBinSeparatorLength : 0);
 
     private double ResolveEffectiveFrameLengthDip(double requested, DisplayInfo? display)
     {
@@ -704,14 +707,7 @@ public partial class DockWindow : GlassWindow
                 break;
 
             case "recyclebin":
-                // D-14：回收站是内置入口，直接走外壳；绝不为塞进应用库而
-                // 放宽导入的存在性检查（阶段 4 开工说明 4.6 的明确告诫）。
-                var opened = ShellExecutor.Open("shell:RecycleBinFolder", null, null);
-                if (!opened.Started)
-                {
-                    ShowFailureNotice("回收站没能打开。");
-                }
-
+                OpenRecycleBin();
                 break;
 
             default:
@@ -1467,8 +1463,7 @@ public partial class DockWindow : GlassWindow
     /// 公共帧：探测指针 → 状态机 → 滑动插值。
     /// </summary>
     /// <remarks>
-    /// 全部判定用<strong>缓存的静止矩形</strong>与显示枚举，不碰 WPF 可视树；
-    /// 16 ms 一次的成本只有一次光标查询与少量算术。
+    /// 避让检测使用静止矩形与共享的窗口快照，滑动动画无需每帧重新枚举窗口。
     /// </remarks>
     private void OnAutoHideFrame()
     {
@@ -1482,7 +1477,7 @@ public partial class DockWindow : GlassWindow
         var cursor = DisplayService.GetCursorPixelPoint();
         var fixedDesktopLayer = IsFixedDesktopLayer;
         var fullscreen = !fixedDesktopLayer && FullscreenDetector.IsFullscreenActive();
-        var covered = !fixedDesktopLayer && ForegroundCoverage.IsCovered(_restingRect);
+        var covered = !fixedDesktopLayer && WindowCoverage.IsCovered(_restingRect);
         var suppressed = fullscreen || covered;
         var pointerOverDock = cursor is { } currentPoint
             && Inflate(GetVisibleDockRect(), 2).Contains(currentPoint.X, currentPoint.Y);
@@ -1653,10 +1648,12 @@ public partial class DockWindow : GlassWindow
         // 必须在句柄建立之后改扩展样式：点击本窗口时不得把前台让给别人。
         // 弹出物要取焦点时显式调 WindowActivation.TryBringToForeground。
         WindowStyles.MakeNoActivate(Handle);
+        AttachRecycleBinNotifications();
     }
 
     protected override void OnClosed(EventArgs e)
     {
+        StopRecycleBinNotifications();
         StopNativeForegroundExperiment();
         CloseForegroundSource();
         _frameTimer?.Stop();

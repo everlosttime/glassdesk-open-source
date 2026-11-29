@@ -22,6 +22,7 @@ public sealed class DockSettings
 {
     public const double FixedIconSize = 48;
     public const double FixedIconSpacing = 8;
+    public const double RecycleBinSeparatorLength = 13;
     public const double MinimumIconSpacing = 0;
     public const double MaximumIconSpacing = 24;
     public const double FixedMagnificationPeak = 1.15;
@@ -39,6 +40,14 @@ public sealed class DockSettings
     public bool ShowLauncherEntry { get; set; } = true;
     public bool ShowThisPcEntry { get; set; } = true;
     public bool ShowDesktopIconsEntry { get; set; } = true;
+    private bool? _showRecycleBinEntry;
+    public bool ShowRecycleBinEntry
+    {
+        get => _showRecycleBinEntry ?? true;
+        set => _showRecycleBinEntry = value;
+    }
+
+    internal void SetRecycleBinDefault(bool firstRun) => _showRecycleBinEntry ??= firstRun;
     public bool ShowNearbyEntry { get; set; } = true;
     public string? NearbyCustomIconPath { get; set; }
     public string? LauncherCustomIconPath { get; set; }

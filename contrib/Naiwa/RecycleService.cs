@@ -1,3 +1,4 @@
+#nullable disable
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -14,6 +15,11 @@ namespace NaiwaDesktop
         private static readonly Guid TransferHandler = new Guid("d5e346a1-f753-4932-b403-4574800e2498");
 
         internal static int Recycle(string[] paths)
+            => RecycleWithResults(paths, null);
+
+        internal enum Result { Recycled, Unsupported, Missing, AccessDenied, InUse, Rejected }
+
+        internal static int RecycleWithResults(string[] paths, Action<string, Result> report)
         {
             if (paths == null || paths.Length == 0)
                 return 0;
@@ -24,14 +30,29 @@ namespace NaiwaDesktop
                 Guid folderId = RecycleBinFolder;
                 Guid itemId = typeof(IShellItem).GUID;
                 if (SHGetKnownFolderItem(ref folderId, 0, IntPtr.Zero, ref itemId, out bin) != 0 || bin == null)
+                {
+                    foreach (string path in paths) report?.Invoke(path, Result.Rejected);
                     return 0;
+                }
 
                 var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                int recycled = 0;
+                var candidates = new List<string>();
                 foreach (string path in paths)
                 {
-                    string localPath = GetLocalPath(path);
-                    if (localPath != null && seen.Add(localPath) && TryRecycle(localPath, bin))
+                    Result validation = GetLocalPath(path, out string localPath);
+                    if (validation != Result.Recycled)
+                        report?.Invoke(path, validation);
+                    else if (seen.Add(localPath))
+                        candidates.Add(localPath);
+                }
+
+                int recycled = 0;
+                foreach (string path in candidates)
+                {
+                    if (HasSelectedParent(path, seen)) continue;
+                    Result result = TryRecycle(path, bin);
+                    report?.Invoke(path, result);
+                    if (result == Result.Recycled)
                         recycled++;
                 }
                 return recycled;
@@ -42,33 +63,47 @@ namespace NaiwaDesktop
             }
         }
 
-        private static string GetLocalPath(string path)
+        private static bool HasSelectedParent(string path, HashSet<string> candidates)
+        {
+            for (string parent = Path.GetDirectoryName(path); parent != null; parent = Path.GetDirectoryName(parent))
+                if (candidates.Contains(parent)) return true;
+            return false;
+        }
+
+        internal static bool HasDrivePathShape(string path) =>
+            !string.IsNullOrEmpty(path) && path.Length > 3 && path[1] == ':' && path[2] == '\\' && path.IndexOf(':', 2) < 0;
+
+        private static Result GetLocalPath(string path, out string localPath)
         {
             // CF_HDROP paths must identify a local filesystem item on a fixed drive.
             // Filter network drives, device paths, volume roots and alternate streams
             // before passing the path to the Shell's namespace parser.
-            if (string.IsNullOrEmpty(path) || path.Length <= 3 || path[1] != ':' ||
-                path[2] != '\\' || path.IndexOf(':', 2) >= 0)
-                return null;
+            localPath = null;
+            if (!HasDrivePathShape(path))
+                return Result.Unsupported;
             try
             {
                 string fullPath = Path.GetFullPath(path).TrimEnd('\\');
                 string root = Path.GetPathRoot(fullPath);
                 if (fullPath.Length <= 3 || GetDriveType(root) != DriveFixed)
-                    return null;
+                    return Result.Unsupported;
                 // Exclude paths that only exist in virtual Shell folders, such as ZIP contents.
                 File.GetAttributes(fullPath);
-                return fullPath;
+                localPath = fullPath;
+                return Result.Recycled;
             }
-            catch (Exception error) when (error is ArgumentException || error is IOException ||
-                                          error is UnauthorizedAccessException || error is NotSupportedException ||
+            catch (FileNotFoundException) { return Result.Missing; }
+            catch (DirectoryNotFoundException) { return Result.Missing; }
+            catch (UnauthorizedAccessException) { return Result.AccessDenied; }
+            catch (Exception error) when (error is ArgumentException || error is NotSupportedException ||
                                           error is System.Security.SecurityException)
             {
-                return null;
+                return Result.Unsupported;
             }
+            catch (IOException error) { return ClassifyFailure(error.HResult); }
         }
 
-        private static bool TryRecycle(string path, IShellItem bin)
+        private static Result TryRecycle(string path, IShellItem bin)
         {
             IShellItem source = null;
             IShellItem parent = null;
@@ -82,16 +117,17 @@ namespace NaiwaDesktop
                 if (SHCreateItemFromParsingName(path, IntPtr.Zero, ref itemId, out source) != 0 || source == null ||
                     source.GetParent(out parent) != 0 || parent == null ||
                     parent.BindToHandler(IntPtr.Zero, ref handlerId, ref transferId, out transfer) != 0 || transfer == null)
-                    return false;
+                    return Result.Rejected;
 
                 // RecycleItem only requests the move into the supplied Recycle Bin.
                 // Never call RemoveItem or retry with a delete operation on failure.
                 int result = transfer.RecycleItem(source, bin, RecycleIfPossible, out recycled);
-                return (result == 0 || result == CopyEngineDontProcessChildren) && recycled != null;
+                return (result == 0 || result == CopyEngineDontProcessChildren) && recycled != null
+                    ? Result.Recycled : ClassifyFailure(result);
             }
-            catch (COMException)
+            catch (COMException error)
             {
-                return false;
+                return ClassifyFailure(error.HResult);
             }
             finally
             {
@@ -99,6 +135,19 @@ namespace NaiwaDesktop
                 Release(transfer);
                 Release(parent);
                 Release(source);
+            }
+        }
+
+        private static Result ClassifyFailure(int hr)
+        {
+            switch (unchecked((uint)hr))
+            {
+                case 0x80070002:
+                case 0x80070003: return Result.Missing;
+                case 0x80070005: return Result.AccessDenied;
+                case 0x80070020:
+                case 0x80070021: return Result.InUse;
+                default: return Result.Rejected;
             }
         }
 

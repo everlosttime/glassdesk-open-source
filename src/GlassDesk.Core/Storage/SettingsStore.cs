@@ -35,6 +35,7 @@ public sealed class SettingsStore
         // 旧资料升级时不打扰用户；新资料即使先保存过其它设置，仍应在首次使用时教学。
         settings.OnboardingDismissed ??= outcome.Status != LoadStatus.FirstRun;
         settings.Normalize();
+        settings.Dock.SetRecycleBinDefault(outcome.Status == LoadStatus.FirstRun);
         if (AppPaths.IsManagedCustomIconPath(settings.Dock.NearbyCustomIconPath))
         {
             var rebased = AppPaths.ManagedCustomIconPath(Path.GetDirectoryName(_store.Path)!, Path.GetFileName(settings.Dock.NearbyCustomIconPath!));

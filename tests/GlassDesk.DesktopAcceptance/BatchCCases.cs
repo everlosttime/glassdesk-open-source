@@ -13,7 +13,7 @@ internal static class BatchCCases
         ("focus", "菜单与文件夹面板的取消和外部焦点", "D-04；D-11"),
         ("magnification", "放大边界与溢出滚动命中", "D-05；D-17"),
         ("autohide", "延迟隐藏、快速进出和全屏抑制", "D-19"),
-        ("desktop", "Dock 系统入口仅保留启动台", "移除显示桌面与回收站入口"),
+        ("desktop", "Dock 回收站开关与位置", "旧配置默认隐藏，启用后固定在末端"),
         ("packaged", "打包应用激活", "D-09"),
         ("settings", "四种位置、偏移即时设置；尺寸固定", "D-15；D-16"),
     ];
@@ -214,8 +214,14 @@ internal static class BatchCCases
         var automationIds = Uia.Descendants(session.Dock).Select(Uia.AutomationId).ToHashSet(StringComparer.Ordinal);
         Require(automationIds.Contains("dock-tile:entry:launcher"), "Launcher tile is missing from the Dock");
         Require(!automationIds.Contains("dock-tile:entry:showdesktop"), "Show desktop tile is still present in the Dock");
-        Require(!automationIds.Contains("dock-tile:entry:recyclebin"), "Recycle bin tile is still present in the Dock");
-        evidence.Add("PASS Dock 系统入口仅含启动台，不含显示桌面和回收站入口");
+        Require(!automationIds.Contains("dock-tile:entry:recyclebin"), "Older settings unexpectedly enabled the Recycle Bin");
+        session.Settings["dock"]!["showRecycleBinEntry"] = true;
+        ProductSession.Write("settings.json", session.Settings);
+        session.Restart();
+        var recycle = Uia.RectOf(session.Tile("entry:recyclebin"));
+        var app = Uia.RectOf(session.Tile("target-0"));
+        Require(recycle.Left > app.Right, "Recycle Bin should be to the right of the app strip");
+        evidence.Add("PASS 旧设置默认隐藏回收站，启用后回收站位于应用区右侧");
     }
 
     private static void Settings(ProductSession session, List<string> evidence)

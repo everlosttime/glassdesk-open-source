@@ -210,6 +210,7 @@ public partial class SettingsWindow : GlassWindow
             LoadStatusBarSecondaryControls();
             ShowThisPcEntryCheckBox.IsChecked = dock.ShowThisPcEntry;
             ShowDesktopIconsEntryCheckBox.IsChecked = dock.ShowDesktopIconsEntry;
+            ShowRecycleBinEntryCheckBox.IsChecked = dock.ShowRecycleBinEntry;
             StatusBarEdgeCombo.SelectedIndex = (int)dock.StatusBarEdge;
             StatusBarScaleSlider.Value = dock.StatusBarSizeScale;
             StatusBarScaleReadout.Text = $"{dock.StatusBarSizeScale:P0} · {380 * dock.StatusBarSizeScale:0} × {54 * dock.StatusBarSizeScale:0} DIP";
@@ -233,8 +234,9 @@ public partial class SettingsWindow : GlassWindow
                 ? display.ToDips((int)display.WorkArea.Height) - 32 : availableWidthDip));
             var entryCount = (dock.ShowLauncherEntry ? 1 : 0) + (dock.ShowThisPcEntry ? 1 : 0)
                 + (dock.ShowDesktopIconsEntry ? 1 : 0);
+            var recycleLength = dock.ShowRecycleBinEntry ? DockSettings.FixedIconSize + DockSettings.RecycleBinSeparatorLength : 0;
             var minimum = Math.Min(Math.Max(DockSettings.MinimumFrameLengthDip,
-                22 + (DockSettings.FixedIconSize + dock.IconSpacing) * entryCount) * dock.SizeScale, maximum);
+                22 + (DockSettings.FixedIconSize + dock.IconSpacing) * entryCount + recycleLength) * dock.SizeScale, maximum);
             if (display is not null) minimum = Math.Min(maximum, display.ToDips((int)Math.Ceiling(minimum * display.ScaleFactor)));
             DockFrameLengthSlider.Minimum = minimum;
             DockFrameLengthSlider.Maximum = maximum;
@@ -423,6 +425,7 @@ public partial class SettingsWindow : GlassWindow
             StatusBarKeyboardDeviceKey = previousDock.StatusBarKeyboardDeviceKey,
             ShowThisPcEntry = ShowThisPcEntryCheckBox.IsChecked == true,
             ShowDesktopIconsEntry = ShowDesktopIconsEntryCheckBox.IsChecked == true,
+            ShowRecycleBinEntry = ShowRecycleBinEntryCheckBox.IsChecked == true,
             LauncherCustomIconPath = previousDock.LauncherCustomIconPath,
             ThisPcCustomIconPath = previousDock.ThisPcCustomIconPath,
             DesktopIconsCustomIconPath = previousDock.DesktopIconsCustomIconPath,

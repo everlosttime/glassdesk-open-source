@@ -171,7 +171,7 @@ public partial class StatusBarWindow : GlassWindow
         var over = cursor is { } point && IsOverStatusOrRevealZone(point.X, point.Y);
         var fixedDesktopLayer = IsFixedDesktopLayer;
         var hasActiveOverlay = launcherActive || IsPopoverVisible;
-        var covered = !fixedDesktopLayer && !hasActiveOverlay && ForegroundCoverage.IsCovered(_restingRect);
+        var covered = !fixedDesktopLayer && !hasActiveOverlay && WindowCoverage.IsCovered(_restingRect);
         var state = _visibility.Update(Settings, DateTime.UtcNow, over,
             covered, fullscreen, hasActiveOverlay, _revealLocked, true, false, fixedDesktopLayer);
         SetTargetVisible(state != AutoHideState.Hidden);

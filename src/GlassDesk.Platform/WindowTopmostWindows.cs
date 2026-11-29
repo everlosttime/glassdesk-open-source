@@ -26,9 +26,14 @@ public static class WindowTopmostWindows
         User32.EnumWindows((window, _) =>
         {
             if (!IsVisibleExternal(window) || !TryBounds(window, out var bounds) || !bounds.Contains(x, y)) return 1;
-            // Our overlays are ignored above, but foreign tool windows, menus and
-            // shell surfaces block the point. Never select an obscured app below.
-            if (IsSelectable(window)) result = Inspect(window);
+            Span<char> buffer = stackalloc char[64];
+            var className = buffer[..User32.GetClassName(window, buffer)];
+            var extendedStyle = User32.GetWindowLong(window, User32.GwlExStyle);
+            if (WindowVisibility.IsTransparentOverlay(window, className, extendedStyle)) return 1;
+
+            // Visible tool windows, menus and shell surfaces still block the point.
+            if (IsSelectableSurface(className, extendedStyle))
+                result = Capture(RootOwner(window), selectable: true);
             return 0;
         }, 0);
         return result;
@@ -77,10 +82,15 @@ public static class WindowTopmostWindows
     private static bool IsSelectable(nint handle)
     {
         if (!IsVisibleExternal(handle)) return false;
-        if ((User32.GetWindowLong(handle, User32.GwlExStyle) & 0x80) != 0) return false; // WS_EX_TOOLWINDOW
-        return User32.ReadClassName(handle) is not ("Progman" or "WorkerW" or "Shell_TrayWnd" or "Shell_SecondaryTrayWnd"
-            or "NotifyIconOverflowWindow" or "#32768" or "tooltips_class32");
+        Span<char> buffer = stackalloc char[64];
+        var className = buffer[..User32.GetClassName(handle, buffer)];
+        return IsSelectableSurface(className, User32.GetWindowLong(handle, User32.GwlExStyle));
     }
+
+    private static bool IsSelectableSurface(ReadOnlySpan<char> className, int extendedStyle) =>
+        (extendedStyle & 0x80) == 0  // WS_EX_TOOLWINDOW
+        && className is not ("Progman" or "WorkerW" or "Shell_TrayWnd" or "Shell_SecondaryTrayWnd"
+            or "NotifyIconOverflowWindow" or "#32768" or "tooltips_class32");
 
     private static bool IsVisibleExternal(nint handle)
     {

@@ -455,9 +455,17 @@ public static class FullscreenDetector
             return true;
         }
 
-        if (IsShellWindowClass(handle))
+        Span<char> buffer = stackalloc char[64];
+        var className = buffer[..User32.GetClassName(handle, buffer)];
+        if (IsShellWindowClass(className))
         {
-            reason = $"前台窗口是外壳的任务栏（类名 {User32.ReadClassName(handle)}），不算全屏应用。";
+            reason = $"前台窗口是外壳的任务栏（类名 {className}），不算全屏应用。";
+            return true;
+        }
+
+        if (CaptureOverlayWindow.IsMatch(handle, className))
+        {
+            reason = "前台窗口是截屏或录屏工具的覆盖层。";
             return true;
         }
 
@@ -494,18 +502,8 @@ public static class FullscreenDetector
     }
 
     /// <summary>窗口类名是否属于外壳的桌面/任务栏。不分配字符串。</summary>
-    private static bool IsShellWindowClass(nint handle)
+    private static bool IsShellWindowClass(ReadOnlySpan<char> name)
     {
-        Span<char> buffer = stackalloc char[64];
-        var length = User32.GetClassName(handle, buffer);
-
-        if (length <= 0)
-        {
-            return false;
-        }
-
-        var name = buffer[..length];
-
         foreach (var shellClass in ShellWindowClasses)
         {
             if (name.Equals(shellClass, StringComparison.OrdinalIgnoreCase))

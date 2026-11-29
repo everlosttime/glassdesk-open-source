@@ -32,7 +32,7 @@ public class DockTileStripLayoutTests
                     System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
                     .SetValue(dock, settings);
                 dock.RefreshFromSettings();
-                var row = (StackPanel)dock.FindName("DockEntryRow");
+                var row = (DockPanel)dock.FindName("DockItemsPanel");
                 var host = (ContentControl)dock.FindName("TileStripHost");
                 var strip = (DockTileStrip)host.Content;
                 strip.SetTiles(Models(5));

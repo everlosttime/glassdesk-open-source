@@ -129,6 +129,10 @@ internal static unsafe partial class User32
     [LibraryImport("user32.dll", EntryPoint = "GetWindowLongW")]
     internal static partial int GetWindowLong(nint window, int index);
 
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool GetLayeredWindowAttributes(nint window, out uint colorKey, out byte alpha, out uint flags);
+
     /// <summary>
     /// 写回窗口的样式值，返回改动前的值。
     /// </summary>

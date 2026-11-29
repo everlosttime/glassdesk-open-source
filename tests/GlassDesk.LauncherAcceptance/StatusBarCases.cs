@@ -439,7 +439,7 @@ internal static partial class Program
                 phase = $"{cycle}-covered"; phaseValues.Clear();
                 WriteFixtureCommand(command, "edge:40");
                 Pump(TimeSpan.FromMilliseconds(700));
-                var coverage = GlassDesk.Platform.Shell.ForegroundCoverage.IsCovered(resting);
+                var coverage = GlassDesk.Platform.Shell.WindowCoverage.IsCovered(resting);
                 var reversals = phaseValues.Zip(phaseValues.Skip(1)).Count(pair => pair.Second > pair.First + .001);
                 var passed = shown && coverage && !bar.IsVisible && reversals == 0;
                 allPassed &= passed;
@@ -456,7 +456,7 @@ internal static partial class Program
                 while (!File.Exists(stop) && DateTime.UtcNow < until) Pump(TimeSpan.FromMilliseconds(100));
             }
             File.WriteAllText(report, JsonSerializer.Serialize(new { success = allPassed, cases = Cases, events,
-                note = "Separate foreground HWND moved across the real resting rectangle. Production visibility timer, ForegroundCoverage and cursor queries remain active. Binding observes every effective progress change, including synchronous endpoint resets; no visibility intents supplied." }, new JsonSerializerOptions { WriteIndented = true }));
+                note = "Separate foreground HWND moved across the real resting rectangle. Production visibility timer, window coverage and cursor queries remain active. Binding observes every effective progress change, including synchronous endpoint resets; no visibility intents supplied." }, new JsonSerializerOptions { WriteIndented = true }));
             return allPassed ? 0 : 1;
         }
         finally

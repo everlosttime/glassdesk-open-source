@@ -1,41 +1,8 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 
-using GlassDesk.Platform.Displays;
 namespace GlassDesk.Platform.Shell;
-public static class ForegroundCoverage
-{
-    public static bool IsCovered(PixelRect target)
-    {
-        if (target.Width <= 0 || target.Height <= 0) return false;
-        return GetForegroundBounds() is { } bounds
-            && bounds.X < (long)target.X + target.Width && bounds.Right > target.X
-            && bounds.Y < (long)target.Y + target.Height && bounds.Bottom > target.Y;
-    }
 
-    public static PixelRect? GetForegroundBounds() => GetWindowBounds(GetForegroundWindow());
-
-    public static PixelRect? GetWindowBounds(nint hwnd)
-    {
-        if (hwnd == 0 || !IsWindowVisible(hwnd) || IsIconic(hwnd)) return null;
-        if (GetWindowThreadProcessId(hwnd,out uint pid) == 0 || pid == Environment.ProcessId) return null;
-        var name = new char[256]; int length = GetClassName(hwnd,name,name.Length); if (length == 0) return null;
-        if (new string(name,0,length) is "Progman" or "WorkerW" or "Shell_TrayWnd" or "Shell_SecondaryTrayWnd") return null;
-        if (DwmGetWindowAttribute(hwnd,14,out int cloaked,sizeof(int)) == 0 && cloaked != 0) return null;
-        Rect rect;
-        if (DwmGetWindowAttribute(hwnd,9,out rect,Marshal.SizeOf<Rect>()) != 0 && !GetWindowRect(hwnd,out rect)) return null;
-        return rect.Right > rect.Left && rect.Bottom > rect.Top ? new(rect.Left, rect.Top, rect.Right - rect.Left, rect.Bottom - rect.Top) : null;
-    }
-    [StructLayout(LayoutKind.Sequential)] private struct Rect { public int Left,Top,Right,Bottom; }
-    [DllImport("user32.dll")] private static extern nint GetForegroundWindow();
-    [DllImport("user32.dll")] private static extern bool IsWindowVisible(nint hwnd);
-    [DllImport("user32.dll")] private static extern bool IsIconic(nint hwnd);
-    [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(nint hwnd,out uint pid);
-    [DllImport("user32.dll",CharSet=CharSet.Unicode)] private static extern int GetClassName(nint hwnd,[Out] char[] name,int size);
-    [DllImport("user32.dll")] private static extern bool GetWindowRect(nint hwnd,out Rect rect);
-    [DllImport("dwmapi.dll")] private static extern int DwmGetWindowAttribute(nint hwnd,int attribute,out Rect rect,int size);
-    [DllImport("dwmapi.dll")] private static extern int DwmGetWindowAttribute(nint hwnd,int attribute,out int value,int size);
-}
 public static class TaskbarSettingsLink
 {
     public static bool Open(out string? error)

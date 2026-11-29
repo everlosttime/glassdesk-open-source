@@ -175,6 +175,16 @@ public sealed class WindowTopmostTests
     }
 
     [Fact]
+    public void FullyTransparentForeignToolWindowDoesNotBlockSelection()
+    {
+        using var fixture = new TopmostFixture();
+        var tool = fixture.CreateToolWindow(opacity: 0);
+        Assert.Equal(0, DwmGetWindowAttribute(tool, 9, out var bounds, Marshal.SizeOf<NativeRect>()));
+
+        Assert.Equal(fixture.Main, WindowTopmostWindows.FindAt(bounds.Left + 20, bounds.Top + 20)?.Handle);
+    }
+
+    [Fact]
     public void RepeatedUnchangedInspectionHasStableSnapshotEquality()
     {
         using var fixture = new TopmostFixture();
@@ -257,6 +267,7 @@ internal sealed class TopmostFixture : IDisposable
             using System.Windows.Forms;
             class Fixture {
                 [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr CreateWindowEx(int exStyle, string cls, string title, uint style, int x, int y, int width, int height, IntPtr parent, IntPtr menu, IntPtr instance, IntPtr parameter);
+                [DllImport("user32.dll")] static extern bool SetLayeredWindowAttributes(IntPtr window, uint color, byte alpha, uint flags);
                 [STAThread] static void Main(string[] args) {
                     var main = new Form { Text = "GlassDesk topmost fixture", Bounds = new Rectangle(100, 100, 340, 240), StartPosition = FormStartPosition.Manual };
                     var owned = new Form { Text = "Owned normal", Bounds = new Rectangle(150, 150, 160, 110), StartPosition = FormStartPosition.Manual, ShowInTaskbar = false };
@@ -277,8 +288,12 @@ internal sealed class TopmostFixture : IDisposable
                             return;
                         }
                         if (File.Exists(args[0] + ".tool-request")) {
+                            byte opacity;
+                            var layered = byte.TryParse(File.ReadAllText(args[0] + ".tool-request"), out opacity);
                             File.Delete(args[0] + ".tool-request");
-                            var tool = CreateWindowEx(0x88, "STATIC", "Unselectable tool", 0x90000000, 110, 110, 200, 100, main.Handle, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
+                            var tool = CreateWindowEx(layered ? 0x80088 : 0x88, "STATIC", "Unselectable tool", 0x90000000, 110, 110, 200, 100, main.Handle, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
+                            if (tool == IntPtr.Zero || (layered && !SetLayeredWindowAttributes(tool, 0, opacity, 2)))
+                                throw new InvalidOperationException("Could not create tool window.");
                             File.WriteAllText(args[0] + ".tool-tmp", tool.ToInt64().ToString());
                             File.Move(args[0] + ".tool-tmp", args[0] + ".tool-ready");
                             return;
@@ -328,10 +343,10 @@ internal sealed class TopmostFixture : IDisposable
         Assert.True(SpinWait.SpinUntil(() => File.Exists(ready + ".hang-ready"), TimeSpan.FromSeconds(2)), "Fixture did not start blocking its message loop");
     }
 
-    public nint CreateToolWindow()
+    public nint CreateToolWindow(byte? opacity = null)
     {
         var ready = Path.Combine(_directory, "ready.txt");
-        File.WriteAllText(ready + ".tool-request", "create");
+        File.WriteAllText(ready + ".tool-request", opacity?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "create");
         Assert.True(SpinWait.SpinUntil(() => File.Exists(ready + ".tool-ready"), TimeSpan.FromSeconds(2)), "Tool window was not created");
         return (nint)long.Parse(File.ReadAllText(ready + ".tool-ready"));
     }

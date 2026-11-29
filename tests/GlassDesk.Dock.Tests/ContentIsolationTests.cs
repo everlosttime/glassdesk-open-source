@@ -30,7 +30,7 @@ public sealed class ContentIsolationTests
             try
             {
                 var surface = (LiquidGlassSurface)dock.FindName("GlassSurface");
-                var content = (StackPanel)dock.FindName("DockContentLayer");
+                var content = (Grid)dock.FindName("DockContentLayer");
                 var host = (ContentControl)dock.FindName("TileStripHost");
                 var grid = (Grid)VisualTreeHelper.GetParent(surface);
                 var contentRoot = (Grid)dock.FindName("DockVisualRoot");

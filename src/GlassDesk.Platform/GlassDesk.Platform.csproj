@@ -17,4 +17,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Include="../../contrib/Naiwa/RecycleService.cs" Link="Shell/RecycleTransfer.cs" />
+  </ItemGroup>
 </Project>

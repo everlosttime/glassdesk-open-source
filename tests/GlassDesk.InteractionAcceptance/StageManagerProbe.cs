@@ -139,9 +139,7 @@ internal static class StageManagerProbe
                     // Explicitly click the named card, accounting for EnumWindows Z order.
                     var rail = Rail(display)!;
                     await Until(() => TryCardBounds(rail, display, "Cobalt") is not null, "preview card is laid out");
-                    await VerifyRailCoverageByUnselectedWindow(display, rail, untouched);
-                    Click(first.Bounds.X + 40, first.Bounds.Y + 16);
-                    await Until(() => StageWindows.Foreground == first.Handle, "first fixture regains focus after the coverage check");
+                    await VerifyRailCoverageByUnselectedWindow(display, rail, untouched, first);
                     await ClickCard(display, "Cobalt");
                     await Until(() => Application.Current.Windows.OfType<StageMotionOverlay>().Any(window => window.IsVisible),
                         "animated proxy is visible");
@@ -635,18 +633,26 @@ internal static class StageManagerProbe
     private static StageRail? Rail(DisplayInfo display) => Application.Current.Windows.OfType<StageRail>()
         .SingleOrDefault(rail => display.Bounds.Contains(rail.Bounds.X, rail.Bounds.Y));
 
-    private static async Task VerifyRailCoverageByUnselectedWindow(DisplayInfo display, StageRail rail, Fixture window)
+    private static async Task VerifyRailCoverageByUnselectedWindow(DisplayInfo display, StageRail rail, Fixture window, Fixture other)
     {
         var railBounds = rail.Bounds;
         var covering = new PixelRect(display.WorkArea.X, railBounds.Y, window.Bounds.Width, window.Bounds.Height);
+        Click(other.Bounds.X + other.Bounds.Width / 2, other.Bounds.Y + display.ToPixels(40));
+        await Until(() => StageWindows.Foreground == other.Handle, "non-overlapping window takes focus on the same display");
         await window.MoveTo(covering);
+        Require(StageWindows.Foreground == other.Handle, "moving the covering window preserves focus");
+        await Until(() => !rail.IsVisible, "the rail hides when an unfocused window moves over it");
+
         Click(covering.X + covering.Width / 2, covering.Y + display.ToPixels(40));
         await Until(() => StageWindows.Foreground == window.Handle, "unselected window becomes foreground over the rail");
-        await Until(() => !rail.IsVisible, "the rail hides when an unselected foreground window covers it");
+        Click(other.Bounds.X + other.Bounds.Width / 2, other.Bounds.Y + display.ToPixels(40));
+        await Until(() => StageWindows.Foreground == other.Handle, "non-overlapping window takes focus on the same display");
+        await Task.Delay(350);
+        Require(StageWindows.Foreground == other.Handle && !rail.IsVisible, "the rail stays hidden when the covering window loses focus");
 
         await window.MoveTo(window.Bounds);
-        await Until(() => rail.IsVisible, "the rail returns when the foreground window moves away");
-        Require(StageWindows.Foreground == window.Handle, "moving away reveals the rail without changing window focus");
+        await Until(() => rail.IsVisible, "the rail returns when the unfocused covering window moves away");
+        Require(StageWindows.Foreground == other.Handle, "moving away reveals the rail without changing window focus");
     }
 
     private static IEnumerable<System.Windows.Controls.Border> Cards(StageRail rail) =>
@@ -813,8 +819,11 @@ internal static class StageManagerProbe
 
         public async Task MoveTo(PixelRect bounds)
         {
-            _ = PostMessage(Handle, 0x0112, 0xF120, 0);
-            await Until(() => !StageWindows.IsMinimized(Handle), "overlap fixture restored");
+            if (StageWindows.IsMinimized(Handle))
+            {
+                _ = PostMessage(Handle, 0x0112, 0xF120, 0);
+                await Until(() => !StageWindows.IsMinimized(Handle), "overlap fixture restored");
+            }
             _ = SetWindowPos(Handle, 0, bounds.X, bounds.Y, bounds.Width, bounds.Height, 0x4000 | 0x10 | 0x4);
             await Until(() => DisplayService.GetWindowPixelBounds(Handle) == bounds, "overlap fixture positioned");
         }

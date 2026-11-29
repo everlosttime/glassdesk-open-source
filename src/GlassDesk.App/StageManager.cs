@@ -661,7 +661,6 @@ internal sealed class StageManager : IDisposable
         // A partial hook installation or a continuous stream of events can leave the inventory stale.
         if (_selected.Count > 0 && Stopwatch.GetElapsedTime(_lastInventory) >= InventoryInterval) QueueRefresh();
         var cursor = DisplayService.GetCursorPixelPoint();
-        var foreground = ForegroundCoverage.GetForegroundBounds();
         var dock = _leftDock();
         if (_dockBounds != dock)
         {
@@ -680,12 +679,7 @@ internal sealed class StageManager : IDisposable
             }
             var display = screen.Display;
             var bounds = rail.Bounds;
-            var cardArea = rail.CardArea;
-            // On an unfocused display, keep tracking its active group using current window rectangles.
-            var covered = foreground is { } window && (Intersects(window, display.Bounds)
-                ? Intersects(window, cardArea)
-                : GroupMembers(screen, screen.Workspace.Active).Any(member =>
-                    ForegroundCoverage.GetWindowBounds(member.Window.Handle) is { } memberBounds && Intersects(memberBounds, cardArea)));
+            var covered = WindowCoverage.IsCovered(rail.CardArea);
             var edgeRevealed = false;
             var left = display.Bounds.X;
             var edgeWidth = display.ToPixels(8);

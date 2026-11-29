@@ -228,7 +228,9 @@
                         AutomationProperties.Name="Dock 显示此电脑" Checked="OnDockControlChanged" Unchecked="OnDockControlChanged" />
               <CheckBox x:Name="ShowDesktopIconsEntryCheckBox" Content="显示切换桌面图标" Margin="0,4"
                         AutomationProperties.Name="Dock 显示切换桌面图标" Checked="OnDockControlChanged" Unchecked="OnDockControlChanged" />
-              <TextBlock Margin="0,4,0,10" TextWrapping="Wrap" Text="按启动台、此电脑、切换桌面图标的顺序排列在应用图标之前。切换桌面图标用于显示或隐藏桌面上的图标。" />
+              <CheckBox x:Name="ShowRecycleBinEntryCheckBox" Content="显示回收站" Margin="0,4"
+                        AutomationProperties.Name="Dock 显示回收站" Checked="OnDockControlChanged" Unchecked="OnDockControlChanged" />
+              <TextBlock Margin="0,4,0,10" TextWrapping="Wrap" Text="回收站固定在 Dock 末端，拖入文件可移到 Windows 回收站。" />
               <TextBlock Margin="0,12,0,4" Text="整体大小" />
               <Slider x:Name="DockScaleSlider" Minimum="0.6666666666666666" Maximum="1.5"
                       SmallChange="0.05" LargeChange="0.1" IsMoveToPointEnabled="True"

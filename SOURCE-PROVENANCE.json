@@ -1,8 +1,8 @@
 {
   "product": "GlassDesk",
-  "version": "1.8.2",
+  "version": "1.8.4",
   "variant": "full-product-source",
-  "originalCommit": "c54c2786c5b68579686373674402ba9f73ea050d",
+  "originalCommit": "14853d826dcb2a186092ddd33301b10712fd63f6",
   "originalRepository": "https://github.com/everlosttime/glassdesk",
   "exportMethod": "Complete product source directories exported without functionality changes; public documentation and licensing provenance maintained separately.",
   "sourceDirectories": [
@@ -24,14 +24,14 @@
   ],
   "excludedProductSourceFiles": [],
   "privateDevelopmentHistoryIncluded": false,
-  "previousPublicBaseline": "d720430f543d9b30bab1dbd1cef73d77eab985cf",
+  "previousPublicBaseline": "bb3f260d099d0ce3a019817e187fed8f33eee0f6",
   "license": "Scoped: PolyForm-Noncommercial-1.0.0 for eligible original additions/modifications; existing Apache-2.0 and third-party grants retained",
   "licenseScopeDocument": "docs/LICENSING.md",
   "exportedFileManifest": "docs/licensing/FILE-LICENSES.json",
   "releasePublished": true,
   "adaptationReason": "Only two historical acceptance project TargetFramework values aligned to the existing Windows product SDK target. Product implementation unchanged.",
-  "sourceRelease": "https://github.com/everlosttime/glassdesk-open-source/releases/tag/v1.8.2",
-  "softwareRelease": "https://github.com/everlosttime/glassdesk-updates/releases/tag/v1.8.2",
+  "sourceRelease": "https://github.com/everlosttime/glassdesk-open-source/releases/tag/v1.8.4",
+  "softwareRelease": "https://github.com/everlosttime/glassdesk-updates/releases/tag/v1.8.4",
   "excludedResourceFiles": [
     "contrib/Naiwa/assets-v2.5.1/cry.wav",
     "contrib/Naiwa/assets-v2.5.1/dance.mp3",
@@ -53,5 +53,5 @@
     "contrib/Naiwa/assets-v2.5.1/素材.nwp"
   ],
   "excludedResourceReason": "Optional Naiwa animation and audio are imported from the official ZIP. Companion source and upstream MIT license are retained. The default package builds the runtime-only companion.",
-  "installerSourceCommit": "c54c2786c5b68579686373674402ba9f73ea050d"
+  "installerSourceCommit": "14853d826dcb2a186092ddd33301b10712fd63f6"
 }

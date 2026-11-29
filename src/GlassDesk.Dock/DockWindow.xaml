@@ -52,9 +52,14 @@
         <Grid.RenderTransform>
           <TranslateTransform x:Name="DockSlideTransform" />
         </Grid.RenderTransform>
-        <StackPanel x:Name="DockContentLayer" Orientation="Vertical" Margin="10,8">
+        <Grid x:Name="DockContentLayer" Margin="10,8">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
 
-      <StackPanel x:Name="DockEntryRow" Orientation="Horizontal" VerticalAlignment="Center">
+      <DockPanel x:Name="DockItemsPanel">
+      <StackPanel x:Name="DockEntryRow" Orientation="Horizontal" DockPanel.Dock="Left">
         <Button x:Name="LauncherButton" Width="48" Height="64" Margin="0,0,8,0" Padding="0"
                 Style="{StaticResource DockEntryButton}"
                 Background="Transparent" BorderThickness="0"
@@ -121,20 +126,109 @@
             </Grid>
           </Viewbox>
         </Button>
+      </StackPanel>
+      <StackPanel x:Name="RecycleBinSlot" Orientation="Horizontal" DockPanel.Dock="Right">
+        <Border x:Name="RecycleBinSeparator" Width="13" Background="Transparent"
+                DragOver="OnRecycleSeparatorDragOver" Drop="OnRecycleSeparatorDragOver">
+          <Rectangle x:Name="RecycleBinDividerLine" Width="1" Height="24" Opacity=".25"
+                     Fill="{Binding DockBuiltinIconBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
+        </Border>
+        <Button x:Name="RecycleBinButton" Width="48" Height="64" Padding="0"
+                Style="{StaticResource DockEntryButton}" AllowDrop="True"
+                ToolTip="回收站" AutomationProperties.Name="回收站"
+                AutomationProperties.AutomationId="dock-tile:entry:recyclebin"
+                Click="OnRecycleBinClick" ContextMenuOpening="OnRecycleMenuOpening"
+                MouseEnter="OnEntryMouseEnter" MouseLeave="OnEntryMouseLeave"
+                DragEnter="OnRecycleDragOver" DragOver="OnRecycleDragOver"
+                DragLeave="OnRecycleDragLeave" Drop="OnRecycleDrop">
+          <Button.ContextMenu><ContextMenu /></Button.ContextMenu>
+          <controls:PhoneBorder x:Name="RecycleBinTile" Width="48" Height="48" CornerRadius="16"
+                                Background="Transparent" BorderThickness="1">
+            <Viewbox x:Name="RecycleBinGlyph" HorizontalAlignment="Center" VerticalAlignment="Center"
+                     IsHitTestVisible="False">
+              <Canvas Width="48" Height="48">
+                <Canvas.Resources>
+                  <PathGeometry x:Key="RecycleArrows" Figures="M18,25 L21.2,19.9 Q22.4,18 24.4,18.8 L27.4,20.5 L28.6,18.5 L29.8,23.3 L25.1,23.9 L26.2,22.2 L23.8,20.9 Q23.2,20.5 22.8,21.2 L19.8,26 Z M31,25.2 L34,30.5 Q35.2,32.6 32.9,33.5 L29.4,33.5 L29.4,35.7 L25.9,32.4 L29.4,29.1 L29.4,31.3 H32.3 Q33,31.3 32.6,30.7 L29.4,25.9 Z M23.7,33.5 H17.2 Q14.7,33.5 15.5,31.1 L17.2,28.1 L15.3,27 L20,25.8 L21.1,30.5 L19.2,29.4 L17.7,32 Q17.5,32.4 18.2,32.4 H23.7 Z">
+                    <PathGeometry.Transform>
+                      <TransformGroup>
+                        <ScaleTransform CenterX="24" CenterY="27" ScaleX="0.84" ScaleY="0.84" />
+                        <!-- Equalize the closest gaps to the sloped bucket walls. -->
+                        <TranslateTransform X="-0.7" />
+                      </TransformGroup>
+                    </PathGeometry.Transform>
+                  </PathGeometry>
+                  <Style TargetType="Path">
+                    <Setter Property="Stroke" Value="{Binding DockBuiltinIconBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
+                    <Setter Property="StrokeThickness" Value="3.5" />
+                    <Setter Property="StrokeLineJoin" Value="Round" />
+                    <Setter Property="StrokeStartLineCap" Value="Round" />
+                    <Setter Property="StrokeEndLineCap" Value="Round" />
+                  </Style>
+                  <Style x:Key="RecycleOutlineOnly" TargetType="Path" BasedOn="{StaticResource {x:Type Path}}">
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding LaunchpadIconFilled, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </Canvas.Resources>
+                <Canvas.RenderTransform>
+                  <TranslateTransform Y="0.7" />
+                </Canvas.RenderTransform>
+                <Path Data="M10,16 L12.5,37 Q13,41 17,41 H31 Q35,41 35.5,37 L38,16"
+                      Style="{StaticResource RecycleOutlineOnly}" />
+                <Path Data="{StaticResource RecycleArrows}" Stroke="{x:Null}"
+                      Fill="{Binding DockBuiltinIconBrush, RelativeSource={RelativeSource AncestorType=Window}}"
+                      Style="{StaticResource RecycleOutlineOnly}" />
+                <Path Stroke="{x:Null}" Fill="{Binding DockBuiltinIconBrush, RelativeSource={RelativeSource AncestorType=Window}}">
+                  <Path.Data>
+                    <CombinedGeometry GeometryCombineMode="Exclude" Geometry2="{StaticResource RecycleArrows}">
+                      <CombinedGeometry.Geometry1>
+                        <PathGeometry Figures="M8.5,15 H39.5 L37.2,37 Q36.6,42.5 31.5,42.5 H16.5 Q11.4,42.5 10.8,37 Z" />
+                      </CombinedGeometry.Geometry1>
+                    </CombinedGeometry>
+                  </Path.Data>
+                  <Path.Style>
+                    <Style TargetType="Path">
+                      <Setter Property="Visibility" Value="Collapsed" />
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding LaunchpadIconFilled, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                          <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </Path.Style>
+                </Path>
+                <Canvas Width="48" Height="48">
+                  <Canvas.RenderTransform>
+                    <RotateTransform x:Name="RecycleBinLidTilt" CenterX="8" CenterY="12" />
+                  </Canvas.RenderTransform>
+                  <Path Data="M7.5,12 Q24,5 40.5,12" />
+                  <Path Data="M20,8.5 C20,4.1 28,4.1 28,8.5" StrokeThickness="2.6" />
+                </Canvas>
+              </Canvas>
+            </Viewbox>
+          </controls:PhoneBorder>
+        </Button>
+      </StackPanel>
         <ContentControl x:Name="TileStripHost"
                         AutomationProperties.Name="固定的应用"
                         Focusable="False" />
-      </StackPanel>
+      </DockPanel>
 
       <TextBlock
           x:Name="StatusText"
+          Grid.Row="1"
           Margin="2,8,2,0"
           HorizontalAlignment="Center"
           FontSize="11"
           Visibility="Collapsed"
           Foreground="{Binding SecondaryForegroundBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
 
-        </StackPanel>
+        </Grid>
+        <TextBlock x:Name="RecycleDropHint" Text="松手回收"
+                   Foreground="{Binding SecondaryForegroundBrush, RelativeSource={RelativeSource AncestorType=Window}}"
+                   HorizontalAlignment="Right" VerticalAlignment="Bottom" IsHitTestVisible="False" Visibility="Collapsed" />
       </Grid>
 
       <!--

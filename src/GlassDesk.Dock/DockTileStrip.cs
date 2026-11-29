@@ -104,6 +104,7 @@ public sealed class DockTileStrip : Border
     private Point _pressPosition;
     private bool _dragActive;
     internal bool IsDragging => _dragActive;
+    internal Func<(int X, int Y), bool>? IsReservedDropPoint { get; set; }
     private int _dragStartIndex = -1;
 
     // ---- 长按拖拽（长按 350ms 后图标跟随鼠标，约束在 Dock 栏内） ----
@@ -709,6 +710,8 @@ public sealed class DockTileStrip : Border
     private void EndLongPressDrag(bool commit)
     {
         if (!_longPressDrag) return;
+        if (commit && DisplayService.GetCursorPixelPoint() is { } cursor && IsReservedDropPoint?.Invoke(cursor) == true)
+            commit = false;
 
         var entryId = _dragGhostEntryId;
         var hadActiveReorder = _reorder?.IsActive == true;
@@ -886,6 +889,8 @@ public sealed class DockTileStrip : Border
             // 读不到光标（远控会话等）：按「仍在栏内」处理，宁可不动布局。
             return false;
         }
+
+        if (IsReservedDropPoint?.Invoke(cursor) == true) return false;
 
         Point local;
 
