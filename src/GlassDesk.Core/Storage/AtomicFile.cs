@@ -23,8 +23,23 @@ public static class AtomicFile
     /// <exception cref="StorageException">文件无法替换。</exception>
     public static void WriteAllText(string path, string contents)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(path);
         ArgumentNullException.ThrowIfNull(contents);
+        Write(path, stream =>
+        {
+            using var writer = new StreamWriter(stream, new UTF8Encoding(false), leaveOpen: true);
+            writer.Write(contents);
+        });
+    }
+
+    internal static void WriteAllBytes(string path, byte[] contents, bool overwrite) =>
+        Write(path, stream => stream.Write(contents), overwrite);
+
+    internal static void WriteFromStream(string path, Stream contents, bool overwrite) =>
+        Write(path, stream => contents.CopyTo(stream), overwrite);
+
+    private static void Write(string path, Action<FileStream> write, bool overwrite = true)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(path);
 
         var directory = Path.GetDirectoryName(Path.GetFullPath(path));
         if (!string.IsNullOrEmpty(directory))
@@ -38,16 +53,14 @@ public static class AtomicFile
         try
         {
             using (var stream = new FileStream(tempPath, FileMode.Create, FileAccess.Write, FileShare.None))
-            using (var writer = new StreamWriter(stream, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false)))
             {
-                writer.Write(contents);
-                writer.Flush();
+                write(stream);
                 // 刷到物理设备上，这样突然断电不会留下一个
                 // 存在但为空的临时文件。
                 stream.Flush(flushToDisk: true);
             }
 
-            if (File.Exists(path))
+            if (overwrite && File.Exists(path))
             {
                 File.Replace(tempPath, path, backupPath, ignoreMetadataErrors: true);
             }
@@ -125,7 +138,7 @@ public static class AtomicFile
         }
     }
 
-    private static void TryDelete(string path)
+    internal static void TryDelete(string path)
     {
         try
         {

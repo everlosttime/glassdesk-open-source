@@ -12,6 +12,8 @@ public partial class LauncherWindow
         if (IsVisible) GlassSurface.RequestBackdropRefresh();
     }
 
+    public void SetAutoReleaseOnIdle(bool enabled) => GlassSurface.SetAutoReleaseOnIdle(enabled);
+
     public void SetPerformanceSleeping(bool sleeping)
     {
         GlassSurface.SetPerformanceSleeping(sleeping);

@@ -39,6 +39,7 @@ public sealed partial class LiquidGlassSurface : FrameworkElement, IDisposable
     private DispatcherOperation? _refreshOperation;
     private bool _performanceSleeping;
     private bool _hiddenPresentationRetired;
+    private bool _autoReleaseOnIdle = true;
     private long _lastRenderTicks, _renderCount;
     private bool? _firstVisibleRenderMaterialReady;
     private long _firstVisibleRenderTicks;
@@ -321,7 +322,7 @@ public sealed partial class LiquidGlassSurface : FrameworkElement, IDisposable
             if (!IsVisible)
             {
                 _presentationIdleTimer.Stop();
-                _presentationIdleTimer.Start();
+                if (_autoReleaseOnIdle) _presentationIdleTimer.Start();
                 ReleaseNativeStatic();
                 _revealCaptureUntil = 0;
                 // Keep material and suspend readback; the compatible session stays warm
@@ -405,6 +406,17 @@ public sealed partial class LiquidGlassSurface : FrameworkElement, IDisposable
         _firstVisibleRenderMaterialReady = null; _firstVisibleMaterialSource = null;
         BackdropSource = GlassBackdropSource.Transparent;
         InvalidateVisual();
+    }
+
+    internal void SetAutoReleaseOnIdle(bool enabled)
+    {
+        if (_autoReleaseOnIdle == enabled) return;
+        _autoReleaseOnIdle = enabled;
+        _background.SetAutoReleaseOnIdle(enabled);
+        if (!enabled)
+            _presentationIdleTimer.Stop();
+        else if (IsLoaded && !IsVisible && !_performanceSleeping && !_hiddenPresentationRetired)
+            _presentationIdleTimer.Start();
     }
 
     /// <summary>Retire capture, optical work and large presentation resources until a fresh reveal.</summary>
@@ -568,7 +580,7 @@ public sealed partial class LiquidGlassSurface : FrameworkElement, IDisposable
                 _revealCaptureUntil = 0; _background.Suspend(); _timer.Stop();
                 if (!IsVisible || Window.GetWindow(this)?.IsVisible != true)
                 {
-                    if (!_hiddenPresentationRetired && !_presentationIdleTimer.IsEnabled)
+                    if (_autoReleaseOnIdle && !_hiddenPresentationRetired && !_presentationIdleTimer.IsEnabled)
                         _presentationIdleTimer.Start();
                 }
             }
@@ -1143,7 +1155,7 @@ public sealed partial class LiquidGlassSurface : FrameworkElement, IDisposable
     private void RetireHiddenPresentation()
     {
         _presentationIdleTimer.Stop();
-        if (IsVisible || _revealCaptureUntil > Stopwatch.GetTimestamp()) return;
+        if (!_autoReleaseOnIdle || IsVisible || _revealCaptureUntil > Stopwatch.GetTimestamp()) return;
         _hiddenPresentationRetired = true;
         RetireMaterialResources("HiddenIdle", deep: true);
     }
@@ -1371,33 +1383,18 @@ public sealed partial class LiquidGlassSurface : FrameworkElement, IDisposable
         {
             usedNative = true;
             pixels = new byte[captureWidth * captureHeight * 4];
-            for (var y = 0; y < captureHeight; y++)
-            {
-                var sy = Math.Clamp((int)((region.Y + (y + .5) * region.Height / captureHeight - primedRegion.Y)
-                    * primed.Height / primedRegion.Height), 0, primed.Height - 1);
-                for (var x = 0; x < captureWidth; x++)
-                {
-                    var sx = Math.Clamp((int)((region.X + (x + .5) * region.Width / captureWidth - primedRegion.X)
-                        * primed.Width / primedRegion.Width), 0, primed.Width - 1);
-                    primed.Pixels.AsSpan((sy * primed.Width + sx) * 4, 4).CopyTo(pixels.AsSpan((y * captureWidth + x) * 4, 4));
-                }
-            }
+            GlassBackgroundLayer.CopyExtendedPixels(primed.Pixels, primed.Width, primed.Height,
+                primedRegion, region, captureWidth, captureHeight, pixels);
         }
         if (pixels is null || pixels.Length != captureWidth * captureHeight * 4 || (!usedNative && IsSolidBlack(pixels))
             || scene is null || !scene.Equals(ReadBackdropScene())) return;
         // Extend only outside the destination panel. The Dock lies outside this
         // capture and cannot be burnt into the expanding or resting launchpad.
-        var source = new byte[width * height * 4];
-        for (var y = 0; y < height; y++)
+        var source = pixels;
+        if (region != host)
         {
-            var sy = Math.Clamp((int)((host.Y + (y + .5) * host.Height / height - region.Y)
-                * captureHeight / region.Height), 0, captureHeight - 1);
-            for (var x = 0; x < width; x++)
-            {
-                var sx = Math.Clamp((int)((host.X + (x + .5) * host.Width / width - region.X)
-                    * captureWidth / region.Width), 0, captureWidth - 1);
-                pixels.AsSpan((sy * captureWidth + sx) * 4, 4).CopyTo(source.AsSpan((y * width + x) * 4, 4));
-            }
+            source = new byte[width * height * 4];
+            GlassBackgroundLayer.CopyExtendedPixels(pixels, captureWidth, captureHeight, region, host, width, height, source);
         }
         var stamp = ReadMaterialStamp();
         _lastRevealRemapMilliseconds = Stopwatch.GetElapsedTime(remapStarted).TotalMilliseconds;

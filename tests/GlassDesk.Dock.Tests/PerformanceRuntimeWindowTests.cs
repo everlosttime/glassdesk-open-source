@@ -96,16 +96,17 @@ public sealed class PerformanceRuntimeWindowTests
                 var check = Assert.IsType<CheckBox>(window.FindName("AutoSuspendWhenFullscreenCheck"));
                 Assert.True(check.IsChecked);
                 var notifications = 0;
-                var changed = typeof(SettingsWindow).GetEvent("PerformanceSettingsChanged");
-                Assert.NotNull(changed);
-                changed.AddEventHandler(window, new EventHandler((_, _) => notifications++));
+                window.PerformanceSettingsChanged += (_, _) => notifications++;
                 check.IsChecked = false;
+                var launcherCheck = Assert.IsType<CheckBox>(window.FindName("AutoReleaseLauncherOnIdleCheck"));
+                Assert.True(launcherCheck.IsChecked);
+                launcherCheck.IsChecked = false;
                 var reload = new SettingsStore(data.Paths.SettingsFile);
                 reload.Load();
-                var performance = typeof(GlassDesk.Core.Models.Settings.GlassDeskSettings).GetProperty("Performance")!.GetValue(reload.Current)!;
-                Assert.False((bool)performance.GetType().GetProperty("AutoSuspendWhenFullscreen")!.GetValue(performance)!);
+                Assert.False(reload.Current.Performance.AutoSuspendWhenFullscreen);
+                Assert.False(reload.Current.Performance.AutoReleaseLauncherOnIdle);
                 Assert.False(reload.Current.Display.SuppressTriggersWhenFullscreen);
-                Assert.Equal(1, notifications);
+                Assert.Equal(2, notifications);
                 window.Close();
             }
             finally { if (Directory.Exists(root)) Directory.Delete(root, true); }

@@ -52,16 +52,18 @@ internal sealed class CrowdWindow : Form
 		}
 	}
 
-	internal CrowdWindow(Assets a, int i, Point center, float ground, int petScale, PetWindow owner)
+	private readonly Rectangle workingArea;
+
+	internal CrowdWindow(Assets a, int i, Point center, Rectangle workingArea, int petScale, PetWindow owner)
 	{
 		assets = a;
 		index = i;
 		this.owner = owner;
 		fromX = center.X;
 		fromY = center.Y;
-		Rectangle workingArea = Screen.FromPoint(center).WorkingArea;
+		this.workingArea = workingArea;
 		targetX = (float)center.X + ((float)i - 2.5f) * (float)workingArea.Width * 0.13f;
-		groundY = ground;
+		groundY = workingArea.Bottom;
 		bw = assets.Width * 6 / 10 * petScale / 100;
 		bh = assets.Height * 6 / 10 * petScale / 100;
 		ClientSize = new Size(bw + 24, bh + (int)((float)bh * 1.5f) + 24);
@@ -81,7 +83,7 @@ internal sealed class CrowdWindow : Form
 				this.owner.FeedFromCrowd(e);
 			}
 		};
-		Location = new Point((int)fromX - Width / 2, (int)fromY - Height / 2);
+		Location = PetWindow.Clamp(new Point((int)fromX - Width / 2, (int)fromY - Height / 2), Size, workingArea, 0);
 		assets.Dance.Ensure(assets);
 		timer.Interval = 40;
 		timer.Tick += (object param0, EventArgs param1) =>
@@ -176,10 +178,11 @@ internal sealed class CrowdWindow : Form
 				double num7 = 1.35 + 0.12 * (double)(index % 3);
 				double num8 = (totalSeconds - 1.05 + (double)index * 0.41) % num7 / num7;
 				a = 4.0 * (double)((float)bh * 1.5f) * num8 * (1.0 - num8);
-				double num9 = (Math.Sin(totalSeconds * 1.7 + (double)index * 2.1) * 0.36 + Math.Sin(totalSeconds * 3.1 + (double)index * 0.8) * 0.15) * (double)areaW();
+				double num9 = (Math.Sin(totalSeconds * 1.7 + (double)index * 2.1) * 0.36 + Math.Sin(totalSeconds * 3.1 + (double)index * 0.8) * 0.15) * workingArea.Width;
 				targetX += (float)Math.Max(-1.0, Math.Min(1.0, (num9 - (num3 - (double)fromX)) * 0.019999999552965164));
 			}
-			Location = new Point((int)Math.Round(num3 - (double)((float)Width / 2f)), (int)Math.Round(num4) - Height);
+			Point position = new Point((int)Math.Round(num3 - (double)((float)Width / 2f)), (int)Math.Round(num4) - Height);
+			Location = PetWindow.Clamp(position, Size, workingArea, 0);
 			using Bitmap image = new Bitmap(Width, Height, PixelFormat.Format32bppPArgb);
 			using (Graphics graphics = Graphics.FromImage(image))
 			{
@@ -212,11 +215,6 @@ internal sealed class CrowdWindow : Form
 		catch
 		{
 		}
-	}
-
-	private float areaW()
-	{
-		return Screen.FromPoint(Location).WorkingArea.Width;
 	}
 
 	protected override void Dispose(bool disposingNow)

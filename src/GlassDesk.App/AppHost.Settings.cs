@@ -19,6 +19,12 @@ internal sealed partial class AppHost
         try
         {
             window.BindPrimaryDisplay(primary);
+            window.NaiwaRuntimeAvailable=System.IO.File.Exists(NaiwaExecutable);
+            window.NaiwaPluginAvailabilityChanged+=OnNaiwaPluginAvailabilityChanged;
+            window.StageManagerApply = SetStageManagerEnabled;
+            window.StageWindowSelectionRequested = ToggleStageWindowSelection;
+            window.StageManagerPluginChanged += OnStageManagerPluginChanged;
+            window.InteractionSettingsApply=ApplyInteractionSettings;
             window.AttachDataStore(data,_loadReport);
             window.AttachStartupRegistration(new StartupRegistration(),Environment.ProcessPath??string.Empty);
             window.AttachInstallation(new InstallationLocator().Inspect(Environment.ProcessPath??string.Empty));
@@ -31,20 +37,12 @@ internal sealed partial class AppHost
             window.OrganizeLauncherAppsAsync=OrganizeExistingLauncherAppsAsync;
             window.ScanDesktopAppsAsync=ScanDesktopAppsAsync;
             window.PerformanceSettingsChanged+=OnPerformanceSettingsChanged;
-            window.StageManagerApply = SetStageManagerEnabled;
-            window.StageWindowSelectionRequested = ToggleStageWindowSelection;
-            window.InteractionSettingsApply=ApplyInteractionSettings;
+            window.DesktopNoteAvailabilityChanged += OnDesktopNoteAvailabilityChanged;
             window.DesktopIconsRead=()=>_interaction?.ReadDesktopIcons();
             window.DesktopIconsSet=visible=>_interaction is { } controller?controller.SetDesktopIcons(visible):"运行服务未连接，未保存更改。";
-            window.PrepareNaiwaAsync=PrepareNaiwaAsync;
-            window.CanEnableNaiwa=()=>GetNaiwaSetupIssue() is null;
-            window.ImportNaiwaAssetsAsync=ImportNaiwaAssetsAsync;
-            window.HasImportedNaiwaAssets=()=>NaiwaAssets.HasImportedFiles(NaiwaImportedAssets);
-            window.RemoveNaiwaAssetsAsync=RemoveNaiwaAssetsAsync;
-            window.RefreshNaiwaAssetControls();
             window.RunNaiwaAction=RunNaiwaAction;
             window.NaiwaSettingsChanged+=(_,_)=>ReconcileNaiwa();
-            window.ShowNaiwaStatus(_naiwaStatus ?? GetNaiwaSetupIssue());
+            window.ShowNaiwaStatus(_naiwaStatus ?? (window.NaiwaRuntimeAvailable ? null : NaiwaComponentMissing));
             window.DataRestored+=OnSettingsDataRestored;
             window.UserDataDeletionRequested+=OnSettingsUserDataDeletionRequested;
             window.UninstallRequested+=OnSettingsUninstallRequested;

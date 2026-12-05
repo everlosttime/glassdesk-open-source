@@ -1,0 +1,7 @@
+{
+  "formatVersion": 1,
+  "id": "glassdesk.example-rules",
+  "name": "示例分类规则",
+  "version": "1.0.0",
+  "type": "launcher-rules"
+}

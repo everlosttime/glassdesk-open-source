@@ -9,6 +9,41 @@ namespace GlassDesk.Dock.Tests;
 public sealed class LauncherRevealMaterialTests
 {
     [Fact]
+    public void FullExtentRevealDoesNotAllocateAnotherCopyOfTheCapture()
+    {
+        StaTest.Run(() =>
+        {
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var window = new LauncherWindow();
+            try
+            {
+                var surface = (LiquidGlassSurface)window.FindName("GlassSurface")!;
+                var scene = new GlassBackdropScene();
+                var host = new PixelRect(100, 100, 800, 400);
+                var snapshot = Enumerable.Repeat((byte)80, host.Width * host.Height * 4).ToArray();
+                surface.ReadBackdropScene = () => scene;
+                surface.CaptureRevealBackdrop = (_, _, _) => snapshot;
+                using var feed = new SharedBackdropFeed((_, stop) => stop.WaitHandle.WaitOne());
+                var background = typeof(LiquidGlassSurface).GetField("_background", flags)!.GetValue(surface)!;
+                typeof(GlassBackgroundLayer).GetField("_compatible", flags)!.SetValue(background, feed);
+                _ = new System.Windows.Interop.WindowInteropHelper(window).EnsureHandle();
+                surface.PrepareRevealMaterial(host, host, 96);
+                surface.RetireConcealedMaterial();
+
+                var before = GC.GetAllocatedBytesForCurrentThread();
+                surface.PrepareRevealMaterial(host, host, 96);
+                var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+
+                Assert.NotNull(typeof(LiquidGlassSurface).GetField("_compatibilityBackdrop", flags)!.GetValue(surface));
+                // Only the filtered output and filter scratch need full-size managed allocations.
+                Assert.True(allocated < 2L * snapshot.Length + 256 * 1024,
+                    $"Hidden preparation allocated {allocated:N0} bytes for a {snapshot.Length:N0}-byte capture.");
+            }
+            finally { window.Close(); }
+        });
+    }
+
+    [Fact]
     public void HiddenPreparationUsesPhysicalDpiBeforeTheVisualIsConnected()
     {
         StaTest.Run(() =>

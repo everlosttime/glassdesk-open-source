@@ -70,6 +70,7 @@ public sealed class AppServiceHost : IDisposable, IImportObserver
 
     public AppEntryEditor Editor { get; }
     public DockIconCustomization DockIcons { get; }
+    public LocalPluginStore Plugins => _data.Plugins;
     public LauncherAutoOrganizationService AutoOrganization { get; }
     public LauncherShortcutCleanup ShortcutCleanup { get; }
     public DesktopAppDiscoveryService DesktopDiscovery { get; }

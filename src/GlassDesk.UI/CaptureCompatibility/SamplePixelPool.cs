@@ -21,6 +21,7 @@ internal sealed class SamplePixelPool : IDisposable
             slot.References++; return new SamplePixelLease(slot);
         }
     }
+    internal void Clear() { lock (_gate) _slots.Clear(); }
     public void Dispose() { lock (_gate) { _disposed = true; _slots.Clear(); _size = 0; } }
 }
 internal sealed class SamplePixelOwner(byte[] pixels, object gate)

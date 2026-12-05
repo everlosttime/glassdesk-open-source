@@ -34,6 +34,25 @@ public sealed class IdleCaptureBufferTests
     }
 
     [Fact]
+    public void DisabledAutoReleaseRetainsTheSuspendedOwnerUntilReenabled()
+    {
+        IdleCapture? capture = null;
+        using var feed = new SharedBackdropFeed((bounds, _, _) => capture = new IdleCapture(bounds), TimeSpan.FromMilliseconds(200));
+        feed.SetAutoReleaseOnIdle(false);
+        using (Read(feed, new PixelRect(50, 50, 320, 240))) { }
+        feed.Suspend();
+
+        var owner = capture!;
+        Assert.True(SpinWait.SpinUntil(() => Volatile.Read(ref owner.BufferReleases) == 1, TimeSpan.FromSeconds(2)));
+        var reads = Volatile.Read(ref owner.Reads);
+        Assert.False(SpinWait.SpinUntil(() => owner.Disposed || Volatile.Read(ref owner.Reads) != reads
+            || Volatile.Read(ref owner.BufferReleases) != 1, TimeSpan.FromMilliseconds(250)));
+
+        feed.SetAutoReleaseOnIdle(true);
+        Assert.True(SpinWait.SpinUntil(() => owner.Disposed, TimeSpan.FromSeconds(2)));
+    }
+
+    [Fact]
     public void ShortHidesStayWarmAndLongHidesRetireTheHelperBeforeResume()
     {
         var traces = new ConcurrentQueue<CaptureTrace>();
@@ -81,6 +100,7 @@ public sealed class IdleCaptureBufferTests
     {
         internal volatile bool Disposed;
         internal int Reads;
+        internal int BufferReleases;
         public nint CarrierHandle => 0;
         public bool UpdateExclusions() => false;
         public CapturePixels? TryRead(TimeSpan waitForFrame = default, CancellationToken cancellation = default,
@@ -90,7 +110,7 @@ public sealed class IdleCaptureBufferTests
             return new(bounds.Width, bounds.Height, new byte[bounds.Width * bounds.Height * 4])
                 { SourceQpcTicks = Stopwatch.GetTimestamp() };
         }
-        public void ReleaseReadbackBuffers() { }
+        public void ReleaseReadbackBuffers() => Interlocked.Increment(ref BufferReleases);
         public void Dispose() => Disposed = true;
     }
 }

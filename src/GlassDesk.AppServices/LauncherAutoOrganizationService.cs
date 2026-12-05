@@ -35,11 +35,13 @@ public sealed class LauncherAutoOrganizationService
             .Select(entry => (Entry: Clone(entry), Manual: IsManual(layout, entry.Id))).ToArray();
         return Task.Run(() =>
         {
+            var classifyWithPlugin = _host.Plugins.ReadSelected();
             var rows = new List<AutoOrganizationPreviewRow>();
             foreach (var snapshot in snapshots)
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                var classified = AppClassificationService.Classify(snapshot.Entry);
+                var classified = (snapshot.Manual ? null : classifyWithPlugin?.Invoke(snapshot.Entry.DisplayName))
+                    ?? AppClassificationService.Classify(snapshot.Entry);
                 rows.Add(new(snapshot.Entry.Id, snapshot.Entry.DisplayName,
                     LauncherCategoryCatalog.Find(classified.CategoryId)?.Name ?? "待分类",
                     snapshot.Manual ? "已手动整理，将保留当前分组" : classified.Reason,

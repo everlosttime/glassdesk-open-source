@@ -97,14 +97,16 @@ public sealed class InteractionSettingsService(SettingsStore store, IHotkeyRegis
     public InputAction ResolveAction(int id) => active.Values.FirstOrDefault(value => value.Id == id).Action;
 
     /// <summary>启动时若窗口选择快捷键冲突，只跳过该动作；配置仍保留，供用户重新录制。</summary>
-    public string? Initialize(ShortcutSettings shortcuts, DisplaySettings display, out string? warning) =>
-        ApplyCore(shortcuts, display, persist: false, allowWindowSelectionConflict: true, out warning);
+    public string? Initialize(ShortcutSettings shortcuts, DisplaySettings display, out string? warning,
+        bool desktopNotesAvailable = false, bool stageManagerAvailable = true) =>
+        ApplyCore(shortcuts, display, persist: false, desktopNotesAvailable, stageManagerAvailable, allowOptionalConflict: true, out warning);
 
-    public string? Apply(ShortcutSettings shortcuts, DisplaySettings display, bool persist = true) =>
-        ApplyCore(shortcuts, display, persist, allowWindowSelectionConflict: false, out _);
+    public string? Apply(ShortcutSettings shortcuts, DisplaySettings display, bool persist = true,
+        bool desktopNotesAvailable = false, bool stageManagerAvailable = true) =>
+        ApplyCore(shortcuts, display, persist, desktopNotesAvailable, stageManagerAvailable, allowOptionalConflict: false, out _);
 
     private string? ApplyCore(ShortcutSettings shortcuts, DisplaySettings display, bool persist,
-        bool allowWindowSelectionConflict, out string? warning)
+        bool desktopNotesAvailable, bool stageManagerAvailable, bool allowOptionalConflict, out string? warning)
     {
         warning = null;
         if (disposed) return "快捷操作服务已经关闭。";
@@ -117,33 +119,40 @@ public sealed class InteractionSettingsService(SettingsStore store, IHotkeyRegis
         next.Shortcuts.HotCornersEnabled = false;
         next.Shortcuts.MouseSideButtonsEnabled = false;
         var validation = next;
-        if (allowWindowSelectionConflict)
+        if (allowOptionalConflict)
         {
             validation = SettingsPageEditor.Clone(next);
             validation.Shortcuts.SelectWindowTopmost = new();
             validation.Shortcuts.SelectStageWindow = new();
+            validation.Shortcuts.NewDesktopNote = new();
         }
-        var invalid = SettingsPageEditor.Validate(validation);
+        var invalid = SettingsPageEditor.Validate(validation, desktopNotesAvailable, stageManagerAvailable);
         if (invalid is not null) return invalid;
         var warnings = new List<string>();
         var desired = new Dictionary<HotkeyChord, (int Id, InputAction Action)>();
         var added = new List<int>();
-        foreach (var (action, definition) in HotkeyText.Bindings(next.Shortcuts))
+        foreach (var (action, definition) in HotkeyText.Bindings(next.Shortcuts, desktopNotesAvailable, stageManagerAvailable))
         {
             if (!definition.Enabled) continue;
             var selectionName = action switch
             {
                 InputAction.SelectWindowTopmost => "窗口置顶",
-                InputAction.SelectStageWindow => "台前调度",
+                InputAction.SelectStageWindow => "前台调度",
+                InputAction.NewDesktopNote => "新建桌面便签",
                 _ => null
             };
-            if (!HotkeyText.TryGetChord(definition, out var chord, out var invalidBinding)
-                && allowWindowSelectionConflict && selectionName is not null)
+            var isValid = HotkeyText.TryGetChord(definition, out var chord, out var invalidBinding);
+            if (action == InputAction.NewDesktopNote && chord.VirtualKey is 5 or 6 or 0x100 or 0x101)
+            {
+                isValid = false;
+                invalidBinding = "仅支持键盘。";
+            }
+            if (!isValid && allowOptionalConflict && selectionName is not null)
             {
                 warnings.Add($"{selectionName}快捷键无效，暂未启用：{invalidBinding}");
                 continue;
             }
-            if (allowWindowSelectionConflict && selectionName is not null && desired.ContainsKey(chord))
+            if (allowOptionalConflict && selectionName is not null && desired.ContainsKey(chord))
             {
                 warnings.Add($"{selectionName}快捷键 {definition.Describe()} 与其他快捷操作冲突，暂未启用；原配置已保留。");
                 continue;
@@ -152,7 +161,7 @@ public sealed class InteractionSettingsService(SettingsStore store, IHotkeyRegis
             var id = nextId++;
             if (!registry.TryRegister(id, chord, out var error))
             {
-                if (allowWindowSelectionConflict && selectionName is not null)
+                if (allowOptionalConflict && selectionName is not null)
                 {
                     warnings.Add($"{selectionName}快捷键 {definition.Describe()} 注册失败（错误 {error}），暂未启用；原配置已保留。");
                     continue;

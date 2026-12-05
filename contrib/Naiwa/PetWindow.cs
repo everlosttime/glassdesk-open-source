@@ -125,6 +125,8 @@ internal sealed class PetWindow : Form
 
 	private bool edgeRight;
 
+	private string petDisplayName;
+
 	private static readonly DateTimeOffset UnixEpoch = new DateTimeOffset(1970, 1, 1, 0, 0, 0, TimeSpan.Zero);
 
 	internal string LastVisual => lastVisual;
@@ -156,6 +158,17 @@ internal sealed class PetWindow : Form
 	}
 
 	private int PetHeight => Height - 58;
+
+	private Screen PetScreen
+	{
+		get
+		{
+			Screen windowScreen = Screen.FromRectangle(Bounds);
+			return windowScreen.DeviceName == petDisplayName
+				? windowScreen
+				: Array.Find(Screen.AllScreens, screen => screen.DeviceName == petDisplayName) ?? windowScreen;
+		}
+	}
 
 	internal PetWindow(Assets a, bool test, bool managed = false, bool initiallySleeping = false)
 	{
@@ -199,9 +212,11 @@ internal sealed class PetWindow : Form
 		if (settings.Position)
 		{
 			Location = new Point(settings.X, settings.Y);
+			petDisplayName = Screen.FromRectangle(Bounds).DeviceName;
 		}
 		else
 		{
+			petDisplayName = Screen.FromPoint(Cursor.Position).DeviceName;
 			Home();
 		}
 		KeepVisible();
@@ -1061,13 +1076,13 @@ internal sealed class PetWindow : Form
 		if (flag3 && crowdWindows == null)
 		{
 			Point point2 = PointToScreen(new Point(Width / 2, 58 + PetHeight / 2));
-			Rectangle workingArea = Screen.FromPoint(point2).WorkingArea;
+			Rectangle workingArea = PetScreen.WorkingArea;
 			crowdWindows = new List<CrowdWindow>();
 			crowdSoundStarted = false;
 			crowdCreatedAt = Now;
 			for (int i = 0; i < 6; i++)
 			{
-				crowdWindows.Add(new CrowdWindow(assets, i, point2, workingArea.Bottom, settings.Scale, this));
+				crowdWindows.Add(new CrowdWindow(assets, i, point2, workingArea, settings.Scale, this));
 			}
 			Visible = false;
 		}
@@ -1119,7 +1134,13 @@ internal sealed class PetWindow : Form
 			{
 				int num8 = Left + Width / 2;
 				Width = num7;
-				Location = new Point(num8 - Width / 2, Location.Y);
+				int left = num8 - Width / 2;
+				if (!gesture.Pressed)
+				{
+					Rectangle workingArea = PetScreen.WorkingArea;
+					left = Math.Max(workingArea.Left, Math.Min(left, workingArea.Right - Width));
+				}
+				Location = new Point(left, Top);
 				lastVisual = "";
 			}
 		}
@@ -1212,7 +1233,7 @@ internal sealed class PetWindow : Form
 		double num = Math.Min(0.1, Math.Max(0.0, Now - lastGravityTick));
 		lastGravityTick = Now;
 		gravityVy += 1500.0 * num;
-		Rectangle workingArea = Screen.FromPoint(Cursor.Position).WorkingArea;
+		Rectangle workingArea = PetScreen.WorkingArea;
 		double num2 = workingArea.Bottom - Height;
 		double num3 = (double)Location.Y + gravityVy * num;
 		if (num3 <= (double)workingArea.Top)
@@ -1248,7 +1269,7 @@ internal sealed class PetWindow : Form
 			double num = Math.Min(0.1, Math.Max(0.0, Now - lastWalkTick));
 			lastWalkTick = Now;
 			int num2 = Location.X + (int)Math.Round(120.0 * num * (double)Motion.WalkDir);
-			Rectangle workingArea = Screen.FromPoint(Cursor.Position).WorkingArea;
+			Rectangle workingArea = PetScreen.WorkingArea;
 			if (num2 <= workingArea.Left)
 			{
 				num2 = workingArea.Left;
@@ -1657,7 +1678,7 @@ internal sealed class PetWindow : Form
 
 	private void EdgeDock()
 	{
-		Rectangle workingArea = Screen.FromPoint(Cursor.Position).WorkingArea;
+		Rectangle workingArea = PetScreen.WorkingArea;
 		Location = new Point(Math.Max(workingArea.Left, Math.Min(Left, workingArea.Right - Width)), workingArea.Bottom - EdgeHeadPx());
 		KeepVisible();
 	}
@@ -1670,7 +1691,7 @@ internal sealed class PetWindow : Form
 			int num = ((assets.Head.Width > 0) ? (assets.Head.Width * settings.Scale / 100) : (assets.Width * settings.Scale / 100));
 			int num2 = ((assets.Head.Height > 0) ? (assets.Head.Height * settings.Scale / 100) : (374 * settings.Scale / 100));
 			ClientSize = new Size(num, num2);
-			Rectangle workingArea = Screen.FromPoint(Cursor.Position).WorkingArea;
+			Rectangle workingArea = PetScreen.WorkingArea;
 			Location = new Point(workingArea.Right - num, Math.Max(workingArea.Top, Math.Min(Top, workingArea.Bottom - Height)));
 		}
 		else
@@ -1682,7 +1703,7 @@ internal sealed class PetWindow : Form
 
 	private void EdgeDockRight()
 	{
-		Rectangle workingArea = Screen.FromPoint(Cursor.Position).WorkingArea;
+		Rectangle workingArea = PetScreen.WorkingArea;
 		Location = new Point(workingArea.Right - Width, Math.Max(workingArea.Top, Math.Min(Location.Y, workingArea.Bottom - PetHeight)));
 		KeepVisible();
 	}
@@ -1696,7 +1717,7 @@ internal sealed class PetWindow : Form
 	{
 		if (ready && !menuOpen && !gesture.Pressed)
 		{
-			bool flag = settings.AutoHide && Fullscreen.IsActive(foreground, Handle, Screen.FromRectangle(Bounds).Bounds);
+			bool flag = settings.AutoHide && Fullscreen.IsActive(foreground, Handle, PetScreen.Bounds);
 			if (immediate)
 			{
 				fullscreenGate.Set(flag, Now);
@@ -1798,7 +1819,7 @@ internal sealed class PetWindow : Form
 
 	internal void Home()
 	{
-		Rectangle workingArea = Screen.FromPoint(Cursor.Position).WorkingArea;
+		Rectangle workingArea = PetScreen.WorkingArea;
 		Location = new Point(workingArea.Right - Width - 24, workingArea.Bottom - PetHeight + (int)((double)(12 * settings.Scale) / 100.0));
 		KeepVisible();
 	}
@@ -1815,7 +1836,7 @@ internal sealed class PetWindow : Form
 			gravityFalling = false;
 			Motion.Falling = false;
 		}
-		Rectangle workingArea = Screen.FromRectangle(Bounds).WorkingArea;
+		Rectangle workingArea = PetScreen.WorkingArea;
 		if (settings.Edge)
 		{
 			Location = new Point(Math.Max(workingArea.Left, Math.Min(Location.X, workingArea.Right - Width)), workingArea.Bottom - EdgeHeadPx());
@@ -1945,12 +1966,15 @@ internal sealed class PetWindow : Form
 			return;
 		}
 		bool dragged = gesture.Dragged;
-		bool flag = gesture.Up(PointToScreen(e.Location), Now);
+		Point releasedAt = PointToScreen(e.Location);
+		bool flag = gesture.Up(releasedAt, Now);
 		Capture = false;
 		if (dragged)
 		{
 			Motion.EndDrag(Now);
-			Rectangle workingArea = Screen.FromPoint(Cursor.Position).WorkingArea;
+			Screen dropScreen = Screen.FromPoint(releasedAt);
+			petDisplayName = dropScreen.DeviceName;
+			Rectangle workingArea = dropScreen.WorkingArea;
 			if (!settings.Edge && Left + Width >= workingArea.Right - 24)
 			{
 				SetEdgeRight(value: true);

@@ -148,9 +148,11 @@ internal sealed partial class AppHost
                 if (sleeping && suppressed && _launcher?.IsVisible == true && !_launcher.IsClosingContainer) HideLauncher();
 
                 var launcherVisible = _launcher?.IsVisible == true;
+                var autoReleaseLauncherOnIdle = _data?.Settings.Current.Performance.AutoReleaseLauncherOnIdle ?? true;
+                _launcher?.SetAutoReleaseOnIdle(autoReleaseLauncherOnIdle);
                 _performancePointerInputSuppressed = suppressed && !launcherVisible;
                 var launcherShouldSleep = !launcherVisible && !temporary
-                    && (suppressed || _launcherHiddenSince is { } hidden && now >= hidden + LauncherWarmRetention);
+                    && (suppressed || autoReleaseLauncherOnIdle && _launcherHiddenSince is { } hidden && now >= hidden + LauncherWarmRetention);
                 var launcherStillWarming = !launcherVisible && _launcherHiddenSince is { } hiddenSince
                     && now < hiddenSince + LauncherWarmRetention;
                 if (_launcherPerformanceSleeping != launcherShouldSleep)
@@ -181,7 +183,7 @@ internal sealed partial class AppHost
         if (!_launcherPerformanceSleeping && !_performance.IsTemporaryActivation && _launcherHiddenSince is { } hidden)
         {
             var launcherDeadline = hidden + LauncherWarmRetention;
-            if (!deadline.HasValue || launcherDeadline < deadline) deadline = launcherDeadline;
+            if (launcherDeadline > now && (!deadline.HasValue || launcherDeadline < deadline)) deadline = launcherDeadline;
         }
         if (deadline is not { } next) return;
         _performanceDeadlineTimer.Interval = next > now ? next - now : TimeSpan.FromMilliseconds(1);

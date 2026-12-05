@@ -116,9 +116,10 @@ public sealed class OnboardingWindowTests
                 w.Show(); w.NavigateToPage("快捷操作");
                 System.Windows.Threading.Dispatcher.CurrentDispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.SystemIdle);
                 w.UpdateLayout();
-                Assert.Contains("台前调度（测试版）", w.PlannedPages);
-                Assert.Equal("台前调度（测试版）", Assert.IsType<TextBlock>(w.FindName("StageManagerSectionHeading")).Text);
-                Assert.Equal("启用台前调度（测试版）", Assert.IsType<CheckBox>(w.FindName("StageManagerCheck")).Content);
+                Assert.Contains("插件", w.PlannedPages);
+                Assert.False(Assert.IsType<ShortcutHelpIcon>(w.FindName("SelectStageWindowHelp")).IsVisible);
+                Assert.Equal("前台调度（测试版）", Assert.IsType<TextBlock>(w.FindName("StageManagerSectionHeading")).Text);
+                Assert.Equal("启用前台调度（测试版）", Assert.IsType<CheckBox>(w.FindName("StageManagerCheck")).Content);
                 string[] names = ["ToggleLauncher", "NextPage", "PreviousPage", "ToggleDesktopIcons", "ToggleDockRevealLock", "ToggleGameSleep", "SelectWindowTopmost", "SelectStageWindow"];
                 foreach (var name in names)
                 {
@@ -127,8 +128,8 @@ public sealed class OnboardingWindowTests
                     Assert.False(string.IsNullOrWhiteSpace(helpText));
                     if (name == "SelectStageWindow")
                     {
-                        Assert.Equal("选择台前调度窗口（测试版）", Assert.IsType<ShortcutHelpIcon>(help).HelpTitle);
-                        Assert.Contains("加入台前调度", helpText);
+                        Assert.Equal("选择前台调度窗口（测试版）", Assert.IsType<ShortcutHelpIcon>(help).HelpTitle);
+                        Assert.Contains("加入前台调度", helpText);
                         Assert.Contains("移出", helpText);
                         Assert.Contains("Esc", helpText);
                     }

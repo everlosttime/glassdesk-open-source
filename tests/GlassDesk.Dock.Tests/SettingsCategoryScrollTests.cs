@@ -40,9 +40,9 @@ public class SettingsCategoryScrollTests
                 Assert.Equal("关于", pages.SelectedItem);
                 Assert.True(sidebar.VerticalOffset > 0);
 
-                pages.SelectedItem = "回收站";
+                pages.SelectedItem = "附近传输";
                 FlushLayout(window);
-                var heading = Assert.IsType<TextBlock>(window.FindName("NaiwaSectionHeading"));
+                var heading = Assert.IsType<TextBlock>(window.FindName("NearbySectionHeading"));
                 Assert.InRange(heading.TranslatePoint(new Point(), content).Y, 0, 18);
             }
             finally { window.Close(); }

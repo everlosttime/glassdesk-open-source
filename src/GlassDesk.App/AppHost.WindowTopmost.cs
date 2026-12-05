@@ -31,7 +31,7 @@ internal sealed partial class AppHost
             if (_launcher?.IsVisible == true) HideLauncher();
             _windowTopmostPicker ??= new WindowTopmostPicker();
             _pickingStageWindow = stage;
-            if (stage) _windowTopmostPicker.Begin(OnStageWindowSelected, DescribeStageTarget, "台前调度（测试版）");
+            if (stage) _windowTopmostPicker.Begin(OnStageWindowSelected, DescribeStageTarget, "前台调度（测试版）");
             else _windowTopmostPicker.Begin(OnWindowTopmostSelected);
         }
         catch (Exception error) when (error is Win32Exception or InvalidOperationException or ExternalException)

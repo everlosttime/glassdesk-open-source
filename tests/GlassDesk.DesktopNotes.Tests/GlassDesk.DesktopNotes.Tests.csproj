@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <Using Include="Xunit" />
+    <Compile Include="../../contrib/DesktopNotes/NotesData.cs" Condition="Exists('../../contrib/DesktopNotes/NotesData.cs')" Link="NotesData.cs" />
+    <Compile Include="../../contrib/DesktopNotes/ButtonMotion.cs" Link="ButtonMotion.cs" />
+    <Compile Include="../../contrib/DesktopNotes/AppearanceMorph.cs" Link="AppearanceMorph.cs" />
+  </ItemGroup>
+</Project>

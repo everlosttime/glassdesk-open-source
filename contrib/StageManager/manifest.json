@@ -1,0 +1,7 @@
+{
+  "formatVersion": 1,
+  "id": "glassdesk.stage-manager",
+  "name": "前台调度（测试版）",
+  "version": "1.0.0",
+  "type": "stage-manager"
+}

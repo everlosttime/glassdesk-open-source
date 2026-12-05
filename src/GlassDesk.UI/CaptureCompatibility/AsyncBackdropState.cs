@@ -62,6 +62,7 @@ internal sealed class LatestBackdropState : IDisposable
     private long sourceNotBeforeTicks;
     private AutoResetEvent? _changed;
     internal WaitHandle Changed { get { lock(gate) return _changed ??= new(false); } }
+    internal void SignalChanged() { lock (gate) _changed?.Set(); }
     internal void RetireWaitHandle() { lock(gate) {_changed?.Dispose();_changed=null;} }
     private void ClearLatest() { latest?.Dispose(); latest=null; }
     internal BackdropRequest Request(PixelBounds region, int width, int height)

@@ -125,6 +125,7 @@ public partial class LauncherWindow
 
     private void ResetFolderPresentation()
     {
+        ResetCapsuleFlyout();
         _view.OpenGroupId = null;
         _displayedFolderId = null;
         _folderItemsKey = null;
@@ -140,10 +141,15 @@ public partial class LauncherWindow
     }
 
     private void OnFolderOutsideDown(object sender, MouseButtonEventArgs e) { if (!_logicalIconDrag) CloseFolder(); e.Handled = true; }
-    private void OnRenameOpenFolder(object sender, RoutedEventArgs e) { if (_view.OpenGroupId is { } id) RenameGroup(id); }
+    private void OnRenameOpenFolder(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button anchor && _view.OpenGroupId is { } id) ShowFolderRenameFlyout(anchor, id);
+    }
+
     protected override void OnPreviewKeyDown(KeyEventArgs e)
     {
-        if (!_logicalIconDrag && e.Key == Key.Escape && _displayedFolderId is not null)
+        if (e.Key == Key.Escape && CapsuleFlyout.Dismiss()) e.Handled = true;
+        else if (!_logicalIconDrag && e.Key == Key.Escape && _displayedFolderId is not null)
         { CloseFolder(); e.Handled = true; }
         base.OnPreviewKeyDown(e);
     }
@@ -162,7 +168,7 @@ public partial class LauncherWindow
 
     protected override void OnPreviewMouseDown(MouseButtonEventArgs e)
     {
-        if (!_logicalIconDrag && !_folderClosing && _displayedFolderId is not null && e.ChangedButton == MouseButton.Left
+        if (!CapsuleFlyout.IsOpen && !_logicalIconDrag && !_folderClosing && _displayedFolderId is not null && e.ChangedButton == MouseButton.Left
             && !new Rect(FolderCard.RenderSize).Contains(e.GetPosition(FolderCard))) CloseFolder();
         base.OnPreviewMouseDown(e);
     }

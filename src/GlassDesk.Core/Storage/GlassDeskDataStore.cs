@@ -37,6 +37,7 @@ public sealed class GlassDeskDataStore
         Library = new AppLibraryStore(paths.AppLibraryFile, timeProvider);
         Layouts = new LayoutStore(paths.DockLayoutFile, paths.LauncherLayoutFile, timeProvider);
         Backup = new BackupService(paths, timeProvider);
+        Plugins = new LocalPluginStore(paths);
     }
 
     public AppPaths Paths { get; }
@@ -48,6 +49,7 @@ public sealed class GlassDeskDataStore
     public LayoutStore Layouts { get; }
 
     public BackupService Backup { get; }
+    public LocalPluginStore Plugins { get; }
 
     /// <summary>
     /// 创建数据目录并加载全部内容。

@@ -1,0 +1,297 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:GlassDesk.UI.Controls;assembly=GlassDesk.UI">
+  <Style x:Key="SettingsSection" TargetType="Border">
+    <Setter Property="Background" Value="{DynamicResource SettingsCard}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SettingsOutline}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="18" />
+    <Setter Property="Padding" Value="19,11,19,17" />
+    <Setter Property="Margin" Value="0,0,0,12" />
+  </Style>
+
+  <Style x:Key="SettingsSectionTitle" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="24" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Margin" Value="0,0,0,4" />
+    <Setter Property="Foreground" Value="{DynamicResource SettingsText}" />
+    <Setter Property="AutomationProperties.HeadingLevel" Value="Level1" />
+  </Style>
+
+  <Style x:Key="SettingsGroupTitle" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Margin" Value="0,14,0,5" />
+    <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
+  </Style>
+
+  <Style x:Key="SettingsTile" TargetType="Border">
+    <Setter Property="Background" Value="{DynamicResource SettingsTile}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SettingsOutline}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="11,9" />
+    <Setter Property="Margin" Value="5" />
+  </Style>
+
+  <Style x:Key="SettingsHint" TargetType="TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource SettingsMuted}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Margin" Value="0,5,0,0" />
+    <Setter Property="LineHeight" Value="19" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+
+  <Style x:Key="SettingsPluginStatus" TargetType="TextBlock" BasedOn="{StaticResource SettingsHint}">
+    <Style.Triggers>
+      <Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed" /></Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style x:Key="SettingsNavigationItem" TargetType="ListBoxItem">
+    <Setter Property="Foreground" Value="{DynamicResource SettingsText}" />
+    <Setter Property="Padding" Value="12,7" />
+    <Setter Property="Margin" Value="0,0,0,3" />
+    <Setter Property="MinHeight" Value="35" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="AutomationProperties.Name" Value="{Binding}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ListBoxItem">
+          <Border x:Name="Row" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="10">
+            <Grid>
+              <Border x:Name="SelectionMark" Width="3" Height="15" CornerRadius="1.5"
+                      HorizontalAlignment="Left" VerticalAlignment="Center" Opacity="0"
+                      Margin="2,0,0,0" Background="{DynamicResource SettingsAccent}" />
+              <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center"
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Row" Property="Background" Value="{DynamicResource SettingsControlHover}" />
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter TargetName="Row" Property="Background" Value="{DynamicResource SettingsSelection}" />
+              <Setter TargetName="SelectionMark" Property="Opacity" Value="1" />
+              <Setter Property="Foreground" Value="{DynamicResource SettingsAccent}" />
+              <Setter Property="FontWeight" Value="SemiBold" />
+            </Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+              <Setter TargetName="Row" Property="BorderBrush" Value="{DynamicResource SettingsAccent}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Row" Property="Opacity" Value=".5" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <DataTemplate x:Key="SettingsFontGlyph">
+    <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="15" Text="{Binding}" VerticalAlignment="Center" />
+  </DataTemplate>
+
+  <DataTemplate x:Key="SettingsDockGlyph">
+    <Viewbox Width="19" Height="19">
+      <Grid Width="20" Height="20">
+        <Rectangle Width="18" Height="8.5" RadiusX="3.5" RadiusY="3.5" StrokeThickness="1.5"
+                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+        <Path Data="M 5.7,8.7 H 7 V 11.3 H 5.7 Z M 9.35,8.7 H 10.65 V 11.3 H 9.35 Z M 13,8.7 H 14.3 V 11.3 H 13 Z"
+              Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+      </Grid>
+    </Viewbox>
+  </DataTemplate>
+
+  <DataTemplate x:Key="SettingsInformationBarGlyph">
+    <Viewbox Width="19" Height="19">
+      <Grid Width="20" Height="20">
+        <Rectangle Width="17" Height="13" RadiusX="2.7" RadiusY="2.7" StrokeThickness="1.5"
+                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+        <Path Data="M 2,9 H 18 M 5.3,6.3 H 8.1 M 12.5,6.3 H 12.55 M 14.8,6.3 H 14.85"
+              StrokeThickness="1.35" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+      </Grid>
+    </Viewbox>
+  </DataTemplate>
+
+  <DataTemplate x:Key="SettingsLaunchpadGlyph">
+    <controls:LaunchpadGlyph Width="19" Height="19"
+        OutlineBrush="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+  </DataTemplate>
+
+  <DataTemplate x:Key="SettingsNearbyGlyph">
+    <controls:NearbyTransferGlyph Width="18" Height="18" Margin="1"
+        Ink="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+  </DataTemplate>
+
+  <DataTemplate x:Key="SettingsNavigationLabel">
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="24" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <ContentPresenter x:Name="Glyph" Content="&#xE713;" ContentTemplate="{StaticResource SettingsFontGlyph}"
+                        HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+      <TextBlock x:Name="Label" Grid.Column="1" Text="{Binding}" FontSize="13" VerticalAlignment="Center"
+                 TextTrimming="CharacterEllipsis" />
+    </Grid>
+    <DataTemplate.Triggers>
+      <DataTrigger Binding="{Binding}" Value="外观"><Setter TargetName="Glyph" Property="Content" Value="&#xE790;" /></DataTrigger>
+      <DataTrigger Binding="{Binding}" Value="Dock">
+        <Setter TargetName="Glyph" Property="ContentTemplate" Value="{StaticResource SettingsDockGlyph}" />
+      </DataTrigger>
+      <DataTrigger Binding="{Binding}" Value="信息栏">
+        <Setter TargetName="Glyph" Property="ContentTemplate" Value="{StaticResource SettingsInformationBarGlyph}" />
+      </DataTrigger>
+      <DataTrigger Binding="{Binding}" Value="启动台">
+        <Setter TargetName="Glyph" Property="ContentTemplate" Value="{StaticResource SettingsLaunchpadGlyph}" />
+      </DataTrigger>
+      <DataTrigger Binding="{Binding}" Value="快捷操作"><Setter TargetName="Glyph" Property="Content" Value="&#xE765;" /></DataTrigger>
+      <DataTrigger Binding="{Binding}" Value="性能"><Setter TargetName="Glyph" Property="Content" Value="&#xE945;" /></DataTrigger>
+      <DataTrigger Binding="{Binding}" Value="附近传输">
+        <Setter TargetName="Glyph" Property="ContentTemplate" Value="{StaticResource SettingsNearbyGlyph}" />
+      </DataTrigger>
+      <DataTrigger Binding="{Binding}" Value="插件"><Setter TargetName="Glyph" Property="Content" Value="&#xE74C;" /></DataTrigger>
+      <DataTrigger Binding="{Binding}" Value="备份恢复"><Setter TargetName="Glyph" Property="Content" Value="&#xE777;" /></DataTrigger>
+      <DataTrigger Binding="{Binding}" Value="赞助支持"><Setter TargetName="Glyph" Property="Content" Value="&#xEB51;" /></DataTrigger>
+      <DataTrigger Binding="{Binding}" Value="关于"><Setter TargetName="Glyph" Property="Content" Value="&#xE946;" /></DataTrigger>
+    </DataTemplate.Triggers>
+  </DataTemplate>
+
+  <Style x:Key="SettingsChoiceItem" TargetType="ComboBoxItem">
+    <Setter Property="Padding" Value="9,6" />
+    <Setter Property="Foreground" Value="{DynamicResource SettingsText}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ComboBoxItem">
+          <Border x:Name="BackgroundChrome" Background="Transparent" CornerRadius="8" Padding="{TemplateBinding Padding}">
+            <ContentPresenter />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsHighlighted" Value="True">
+              <Setter TargetName="BackgroundChrome" Property="Background" Value="{DynamicResource SettingsControlHover}" />
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter TargetName="BackgroundChrome" Property="Background" Value="{DynamicResource SettingsSelection}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <ControlTemplate x:Key="SettingsChoiceTemplate" TargetType="ComboBox">
+    <Grid>
+      <ToggleButton Focusable="False" ClickMode="Press"
+                    IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                    Foreground="{TemplateBinding Foreground}">
+        <ToggleButton.Template>
+          <ControlTemplate TargetType="ToggleButton">
+            <Border x:Name="Field" CornerRadius="9" BorderThickness="1"
+                    BorderBrush="{DynamicResource SettingsOutline}" Background="{DynamicResource SettingsControlFill}"
+                    Padding="{Binding Padding, RelativeSource={RelativeSource AncestorType=ComboBox}}">
+              <DockPanel LastChildFill="True">
+                <Path DockPanel.Dock="Right" Margin="10,0,1,0" VerticalAlignment="Center"
+                      Data="M 1,2 L 5,6 L 9,2" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                      Stroke="{DynamicResource SettingsMuted}" />
+                <ContentPresenter VerticalAlignment="Center"
+                                  Content="{Binding SelectionBoxItem, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                                  ContentTemplate="{Binding SelectionBoxItemTemplate, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                                  ContentTemplateSelector="{Binding ItemTemplateSelector, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                                  ContentStringFormat="{Binding SelectionBoxItemStringFormat, RelativeSource={RelativeSource AncestorType=ComboBox}}" />
+              </DockPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Field" Property="Background" Value="{DynamicResource SettingsControlHover}" />
+              </Trigger>
+              <DataTrigger Binding="{Binding IsKeyboardFocusWithin, RelativeSource={RelativeSource AncestorType=ComboBox}}" Value="True">
+                <Setter TargetName="Field" Property="BorderBrush" Value="{DynamicResource SettingsAccent}" />
+              </DataTrigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </ToggleButton.Template>
+      </ToggleButton>
+      <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" Focusable="False"
+             PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}" IsOpen="{TemplateBinding IsDropDownOpen}">
+        <Border MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" Margin="0,4,0,0"
+                CornerRadius="12" BorderThickness="1" Background="{DynamicResource LiquidControlPopup}"
+                BorderBrush="{DynamicResource LiquidControlEdge}" Padding="5">
+          <ScrollViewer MaxHeight="{TemplateBinding MaxDropDownHeight}" SnapsToDevicePixels="True">
+            <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+          </ScrollViewer>
+        </Border>
+      </Popup>
+    </Grid>
+    <ControlTemplate.Triggers>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Opacity" Value=".52" />
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+
+  <Style x:Key="SettingsSliderSegment" TargetType="RepeatButton">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RepeatButton">
+          <Grid Background="Transparent">
+            <Border Height="4" CornerRadius="2" VerticalAlignment="Center" Background="{TemplateBinding Background}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="Slider">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="MinHeight" Value="23" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Slider">
+          <Track x:Name="PART_Track" Orientation="{TemplateBinding Orientation}"
+                 Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                 Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                 IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+            <Track.DecreaseRepeatButton>
+              <RepeatButton Style="{StaticResource SettingsSliderSegment}" Background="{DynamicResource SettingsTrackActive}"
+                            Command="{x:Static Slider.DecreaseLarge}" />
+            </Track.DecreaseRepeatButton>
+            <Track.IncreaseRepeatButton>
+              <RepeatButton Style="{StaticResource SettingsSliderSegment}" Background="{DynamicResource SettingsTrack}"
+                            Command="{x:Static Slider.IncreaseLarge}" />
+            </Track.IncreaseRepeatButton>
+            <Track.Thumb>
+              <Thumb Width="16" Height="16" Focusable="False">
+                <Thumb.Template>
+                  <ControlTemplate TargetType="Thumb">
+                    <controls:SpringButtonChrome x:Name="SliderThumb" CornerRadius="8"
+                        IsPressed="{TemplateBinding IsDragging}" BorderThickness="1.5"
+                        Background="{DynamicResource SettingsText}" BorderBrush="{DynamicResource SettingsTrackActive}" />
+                    <ControlTemplate.Triggers>
+                      <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="SliderThumb" Property="Background" Value="{DynamicResource SettingsAccent}" />
+                      </Trigger>
+                      <DataTrigger Binding="{Binding IsKeyboardFocusWithin, RelativeSource={RelativeSource AncestorType=Slider}}" Value="True">
+                        <Setter TargetName="SliderThumb" Property="BorderBrush" Value="{DynamicResource SettingsAccent}" />
+                        <Setter TargetName="SliderThumb" Property="BorderThickness" Value="2.5" />
+                      </DataTrigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate>
+                </Thumb.Template>
+              </Thumb>
+            </Track.Thumb>
+          </Track>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="PART_Track" Property="Opacity" Value=".45" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

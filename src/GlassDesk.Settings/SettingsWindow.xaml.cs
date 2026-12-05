@@ -41,7 +41,7 @@ public partial class SettingsWindow : GlassWindow
     private bool _loadingAppearanceControls;
     private bool _dockValuesOutOfRange;
     private bool _launcherValuesOutOfRange;
-    private readonly FrameworkElement[] _sectionHeadings;
+    private readonly (string Name, FrameworkElement Heading)[] _sections;
     private bool _syncingCategoryFromScroll;
     private bool _sectionNavigationPending;
     private int _sectionNavigationVersion;
@@ -61,50 +61,44 @@ public partial class SettingsWindow : GlassWindow
             _loadingAppearanceControls = false;
         }
 
-        _sectionHeadings = [AppearanceSectionHeading, DockSectionHeading, InformationBarSectionHeading, LauncherSectionHeading,
-            ShortcutsSectionHeading, StageManagerSectionHeading, PerformanceSectionHeading, NaiwaSectionHeading, NearbySectionHeading, BackupSectionHeading,
-            SponsorshipSectionHeading, AboutSectionHeading];
-        PlannedPages =
+        _sections =
         [
-            "外观",
-            "Dock",
-            "信息栏",
-            "启动台",
-            "快捷操作",
-            StageManagerSectionHeading.Text,
-            "性能",
-            "回收站",
-            "附近传输",
-            "备份恢复",
-            "赞助支持",
-            "关于",
+            ("外观", AppearanceSectionHeading),
+            ("Dock", DockSectionHeading),
+            ("信息栏", InformationBarSectionHeading),
+            ("启动台", LauncherSectionHeading),
+            ("快捷操作", ShortcutsSectionHeading),
+            ("性能", PerformanceSectionHeading),
+            ("附近传输", NearbySectionHeading),
+            ("插件", PluginsSectionHeading),
+            ("备份恢复", BackupSectionHeading),
+            ("赞助支持", SponsorshipSectionHeading),
+            ("关于", AboutSectionHeading),
         ];
+        PlannedPages = _sections.Select(section => section.Name).ToArray();
         ResetPageButton.IsEnabled = false;
         InitializeStatusBarSecondaryControls();
         InitializeSliderPreviews();
+        InitializeSettingsChrome();
+        Activated += (_, _) => RefreshPlugins();
     }
 
     private void OnSettingsWindowLoaded(object sender, RoutedEventArgs e) => SyncCategoryFromScroll();
 
     private bool CanResetSelectedPage => SettingsPageList.SelectedItem is string page
-        && page is "外观" or "Dock" or "启动台" or "快捷操作" or "性能" or "回收站" or "附近传输";
+        && page is "外观" or "Dock" or "启动台" or "快捷操作" or "性能" or "附近传输";
 
     private void UpdateResetPageButton() => ResetPageButton.IsEnabled = SettingsPageList.IsEnabled
         && _dataStore is not null && CanResetSelectedPage;
 
-    /// <summary>计划书为设置中心固定的页面名称。</summary>
+    /// <summary>当前可见的设置分类。</summary>
     public IReadOnlyList<string> PlannedPages
     {
         get => (IReadOnlyList<string>)GetValue(PlannedPagesProperty);
         private set => SetValue(PlannedPagesProperty, value);
     }
 
-    /// <summary>设置中心沿用启动台的圆角半径，与其面板尺寸保持一致。</summary>
-    protected override double ResolveCornerRadius(AppearanceSettings appearance)
-    {
-        ArgumentNullException.ThrowIfNull(appearance);
-        return Math.Max(80, appearance.LauncherCornerRadius);
-    }
+    protected override double ResolveCornerRadius(AppearanceSettings appearance) => 30;
 
     /// <summary>把数据存储交给窗口，让它能报告数据存放的位置。</summary>
     public void AttachDataStore(GlassDeskDataStore dataStore, DataLoadReport? loadReport)
@@ -119,6 +113,7 @@ public partial class SettingsWindow : GlassWindow
         LoadStageManagerControl();
         LoadNaiwaControls();
         LoadNearbyControls();
+        RefreshPlugins();
         RefreshDiagnostics(loadReport);
     }
 
@@ -309,7 +304,7 @@ public partial class SettingsWindow : GlassWindow
         };
         var candidate = SettingsPageEditor.Clone(current);
         candidate.Launcher = next;
-        var validationError = SettingsPageEditor.Validate(candidate);
+        var validationError = SettingsPageEditor.Validate(candidate, _desktopNotesAvailable, StageManagerShortcutAvailable);
         if (validationError is not null)
         {
             LoadLauncherControls();
@@ -346,8 +341,9 @@ public partial class SettingsWindow : GlassWindow
         UpdateResetPageButton();
         if (SettingsPageList.SelectedIndex < 0) return;
         SettingsPageList.ScrollIntoView(SettingsPageList.SelectedItem);
-        if (!_syncingCategoryFromScroll)
-            ScrollToSection(_sectionHeadings[SettingsPageList.SelectedIndex]);
+        if (SettingsPageList.SelectedItem is "插件" or "快捷操作") RefreshPlugins();
+        if (!_syncingCategoryFromScroll && SettingsPageList.SelectedIndex >= 0)
+            ScrollToSection(_sections[SettingsPageList.SelectedIndex].Heading);
     }
 
     private void OnSettingsScrollChanged(object sender, System.Windows.Controls.ScrollChangedEventArgs e)
@@ -360,14 +356,14 @@ public partial class SettingsWindow : GlassWindow
     private void SyncCategoryFromScroll()
     {
         var index = 0;
-        for (var i = 1; i < _sectionHeadings.Length; i++)
+        for (var i = 1; i < _sections.Length; i++)
         {
-            if (_sectionHeadings[i].TranslatePoint(new Point(), SettingsScroll).Y > 13) break;
+            if (_sections[i].Heading.TranslatePoint(new Point(), SettingsScroll).Y > 13) break;
             index = i;
         }
         if (SettingsScroll.ScrollableHeight > 0
             && SettingsScroll.VerticalOffset >= SettingsScroll.ScrollableHeight - .5)
-            index = _sectionHeadings.Length - 1;
+            index = _sections.Length - 1;
         _syncingCategoryFromScroll = true;
         try { SettingsPageList.SelectedIndex = index; }
         finally { _syncingCategoryFromScroll = false; }
@@ -464,7 +460,7 @@ public partial class SettingsWindow : GlassWindow
         var candidate = SettingsPageEditor.Clone(current);
         candidate.Dock = next;
         candidate.Appearance.DockCornerRadius = 40;
-        var validationError = SettingsPageEditor.Validate(candidate);
+        var validationError = SettingsPageEditor.Validate(candidate, _desktopNotesAvailable, StageManagerShortcutAvailable);
         if (validationError is not null)
         {
             DockSettingsHost.Current?.Update(previousDock);

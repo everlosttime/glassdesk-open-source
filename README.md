@@ -1,26 +1,24 @@
-# GlassDesk 1.8.4（完整功能源码）
+# GlassDesk 1.8.8（完整功能源码）
 
-从 GlassDesk 1.8.4 产品代码同步完整功能源码：玻璃 Dock、启动台、信息栏、农历日历、控制中心、设备与媒体控制、外设电量、附近传输和统一设置中心。同步至 1.8.4，包含信息栏等完整功能，保留现有许可及第三方授权。
+GlassDesk 的完整功能源码，包括 Dock、启动台、信息栏、控制中心、附近传输和统一设置中心。1.8.8 新增本地插件管理，支持桌面便签、奶娃回收站和前台调度。
 
-[下载源码 ZIP](https://github.com/everlosttime/glassdesk-open-source/releases/download/v1.8.4/GlassDesk-1.8.4-public-source.zip) · [源码版变更说明](docs/Release-notes-v1.8.4-public.md) · [参与贡献](CONTRIBUTING.md)
+[下载源码 ZIP](https://github.com/everlosttime/glassdesk-open-source/releases/download/v1.8.8/GlassDesk-1.8.8-public-source.zip) · [源码版变更说明](docs/Release-notes-v1.8.8-public.md) · [参与贡献](CONTRIBUTING.md)
 
 ## 公开范围
 
-- 包含 1.8.4 的全部产品功能源码：Dock、启动台及分组、桌面入口、信息栏、日历与公历/农历切换、控制中心、设备选择、媒体控制、系统状态与外设电量读取。
+- 包含 1.8.8 的全部产品功能源码：Dock、启动台及分组、桌面入口、信息栏、日历与公历/农历切换、控制中心、设备选择、媒体控制、系统状态与外设电量读取。
 - 包含完整 AppHost、设置与新手教学集成、原生渲染、背景优化、快捷键焦点框修复、官网二维码下载入口、附近传输和可选奶蛙组件。
-- 包含全部 src / native / tests / tools / build / packaging 源码，以及 components-src 电量桥接源码、third_party 固定依赖与对应来源归档。产品源码直接从 1.8.4 提交导出，未删减信息栏或其他功能。奶蛙动画与声音资源不包含在源码包中。
+- 包含全部 src / native / tests / tools / build / packaging 源码，以及 components-src 电量桥接源码、third_party 固定依赖与对应来源归档。产品源码直接从 1.8.8 提交导出，未删减信息栏或其他功能。奶蛙动画与声音资源不包含在源码包中。
 - 来源及逐文件哈希见 [SOURCE-PROVENANCE.json](SOURCE-PROVENANCE.json) 和 [逐文件记录](docs/licensing/FILE-LICENSES.json)。公开仓库保留自身历史，不导入私有 Git 开发历史、个人 Data、日志或验收截图。
 
-[1.8.4 完整功能源码 Release](https://github.com/everlosttime/glassdesk-open-source/releases/tag/v1.8.4) 提供带固定依赖与逐文件来源记录的源码包；此前 Release 保留为历史快照。软件安装包与客户端更新通知见 [1.8.4 软件发布页](https://github.com/everlosttime/glassdesk-updates/releases/tag/v1.8.4)。
+[1.8.8 完整功能源码 Release](https://github.com/everlosttime/glassdesk-open-source/releases/tag/v1.8.8) 提供带固定依赖与逐文件来源记录的源码包；此前 Release 保留为历史快照。软件安装包与客户端更新通知见 [1.8.8 软件发布页](https://github.com/everlosttime/glassdesk-updates/releases/tag/v1.8.8)。
 
-## 1.8.4 更新
+## 1.8.8 更新
 
-- Dock、信息栏和台前调度侧栏会避让所有与其重叠的可见窗口。遮挡窗口失焦后仍会保持避让，最后一个遮挡窗口移开、最小化或关闭后恢复显示。
-- 修复 Windows 手写输入画布和拖窗辅助层导致信息栏误收起的问题。窗口实际拖到信息栏上时才会触发遮挡避让。
-- Windows 截图工具的选区和 NVIDIA App 的录制覆盖层会保留 Dock、信息栏和台前调度侧栏原有的显示状态。
-- 修复透明手写画布和全透明工具窗口拦住选窗的问题。窗口置顶和台前调度可识别这些透明层下方的应用窗口。
-- 从 1.8.2 升级的用户也可在「设置 → Dock」开启回收站。拖入文件或文件夹可移到 Windows 回收站，单击可打开回收站，右键可在确认后清空。
-- 详细范围见 [本次源码说明](docs/Release-notes-v1.8.4-public.md)。
+- 功能方面新增插件管理和启动台闲置开关。桌面便签、奶娃回收站与前台调度可通过插件设置管理。
+- 设置中心更新浅色与深色样式，侧栏图标统一居中对齐。启动台与插件设置加入可展开的胶囊按钮。
+- 优化启动台打开前的玻璃背景处理与闲置内存占用，修复长时间闲置后的 Dock 唤醒。
+- 详见 [1.8.8 变更说明](docs/Release-notes-v1.8.8-public.md) 与 [本地插件使用说明](docs/plugins.md)。
 
 ## 许可
 
@@ -56,7 +54,7 @@ dotnet test tests/GlassDesk.Dock.Tests/GlassDesk.Dock.Tests.csproj -c Release --
 ## 从源码生成便携版
 
 ```powershell
-dotnet publish src/GlassDesk.App/GlassDesk.App.csproj -c Release -r win-x64 --self-contained true -p:PublishReadyToRun=true -p:InformationalVersion=1.8.4 -p:IncludeSourceRevisionInInformationalVersion=false -o artifacts/publish
+dotnet publish src/GlassDesk.App/GlassDesk.App.csproj -c Release -r win-x64 --self-contained true -p:PublishReadyToRun=true -p:InformationalVersion=1.8.8 -p:IncludeSourceRevisionInInformationalVersion=false -o artifacts/publish
 pwsh -File build/Copy-BatteryEngine.ps1 -OutputDirectory artifacts/publish
 pwsh -File build/Copy-HeadsetControl.ps1 -OutputDirectory artifacts/publish
 Copy-Item LICENSE artifacts/publish/LICENSE.txt
@@ -70,7 +68,13 @@ Copy-Item docs/third-party artifacts/publish/third-party -Recurse
 
 不要把个人 Data 放入分发包。原生渲染 C++ 源码位于 native；重建原生渲染 DLL 使用 `build/Build-NativeRendering.ps1`，需要配置相应 MSVC / Windows SDK 工具链路径，并通过 `NativeRenderingDllPath` 传入 App 的 publish。
 
-奶蛙是可选独立组件，源码在 `contrib/Naiwa`。1.8.4 打包配置使用 `naiwaRuntimeOnly: true`，包含运行组件；动画与声音由用户在「设置 → 回收站」导入官方 ZIP。构建组件本身需要 .NET Framework 4.8 开发环境：
+奶娃是可选独立组件，源码在 `contrib/Naiwa`，默认打包包含运行组件。需要安装奶娃回收站时，从 [奶娃 v2.5.1 官方发布](https://github.com/LIN4RUN/naiwa-desktop-pet/releases/tag/v2.5.1) 下载 `naiwa-pet-v2.5.1-portable.zip`，把 `contrib/Naiwa/assets-manifest.json` 列出的 18 个素材文件放入 `contrib/Naiwa/assets-v2.5.1/`，保留文件名。在源码根目录运行以下命令生成插件，再到「设置 → 插件」导入。运行组件遵循上游 MIT 许可，素材沿用上游声明。
+
+```powershell
+pwsh -File build/New-NaiwaPlugin.ps1 -OutputPath ./GlassDesk-NaiwaRecycleBin-1.0.1.gdplugin
+```
+
+构建运行组件需要 .NET Framework 4.8 开发环境：
 
 ```powershell
 dotnet build contrib/Naiwa/GlassDesk.Naiwa.csproj -c Release -o artifacts/publish/components/Naiwa
@@ -81,7 +85,7 @@ Copy-Item contrib/Naiwa/LICENSE artifacts/publish/components/Naiwa/LICENSE.txt
 
 ```powershell
 $env:GLASSDESK_PACKAGE_STAGE = (Resolve-Path artifacts/publish).Path
-ISCC /DAppIdValue=GlassDesk.Independent /DProductVersion=1.8.4 /DFileVersion=1.8.4.0 /DPackageBaseName=GlassDesk-1.8.4-public-win-x64 /Oartifacts packaging/GlassDesk.iss
+ISCC /DAppIdValue=GlassDesk.Independent /DProductVersion=1.8.8 /DFileVersion=1.8.8.0 /DPackageBaseName=GlassDesk-1.8.8-public-win-x64 /Oartifacts packaging/GlassDesk.iss
 ```
 
 安装标识仍为 GlassDesk.Independent，安装自己编译的包会影响相同标识的现有安装，请在测试环境核对。修改着色器后使用 `build/compile-transition-shader.ps1` 重建对应着色器资源。

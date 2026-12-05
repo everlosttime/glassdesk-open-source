@@ -35,6 +35,8 @@ internal sealed class StageManager : IDisposable
     private PixelRect? _dockBounds;
     private Guid? _desktop;
 
+    public int EdgeRevealDelayMs { get; set; } = 90;
+
     public StageManager(Dispatcher dispatcher, StageParking parking, Func<PixelRect?> leftDock, Func<bool> animate,
         Func<StageWindow, bool>? allowWindow = null, Func<DisplayInfo, bool>? allowDisplay = null,
         Action<StageWindowIdentity>? activateWindow = null)
@@ -690,7 +692,7 @@ internal sealed class StageManager : IDisposable
             {
                 var hot = point.X < left + edgeWidth;
                 if (hot && screen.EdgeSince == 0) screen.EdgeSince = Stopwatch.GetTimestamp();
-                edgeRevealed = screen.EdgeSince != 0 && Stopwatch.GetElapsedTime(screen.EdgeSince).TotalMilliseconds >= 90;
+                edgeRevealed = screen.EdgeSince != 0 && Stopwatch.GetElapsedTime(screen.EdgeSince).TotalMilliseconds >= EdgeRevealDelayMs;
                 if (!hot && !edgeRevealed) screen.EdgeSince = 0;
             }
             else screen.EdgeSince = 0;

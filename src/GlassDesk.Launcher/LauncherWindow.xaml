@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="clr-namespace:GlassDesk.UI.Controls;assembly=GlassDesk.UI"
+    xmlns:launcher="clr-namespace:GlassDesk.Launcher"
     MaterialTarget="Launcher"
     Title="GlassDesk 启动台"
     AutomationProperties.Name="GlassDesk 启动台"
@@ -52,12 +53,43 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <controls:PhoneBorder CornerRadius="16" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+            <controls:PhoneBorder x:Name="CapsuleChrome" CornerRadius="16" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
               <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" />
             </controls:PhoneBorder>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#2CFFFFFF" /></Trigger>
               <Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value=".7" /></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="CapsuleFlyoutAction" TargetType="Button">
+      <Setter Property="Padding" Value="12,7" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource LiquidControlText}" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <controls:PhoneBorder x:Name="ItemChrome" CornerRadius="11" Background="{TemplateBinding Background}"
+                BorderThickness="1" BorderBrush="Transparent" Padding="{TemplateBinding Padding}">
+              <ContentPresenter VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
+            </controls:PhoneBorder>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="ItemChrome" Property="Background" Value="#29FFFFFF" />
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="ItemChrome" Property="Background" Value="#2655AAFF" />
+                <Setter TargetName="ItemChrome" Property="BorderBrush" Value="#9B81BFFF" />
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="ItemChrome" Property="Background" Value="#18FFFFFF" />
+              </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
@@ -202,7 +234,8 @@
               <DockPanel x:Name="GroupContent" Margin="18">
                 <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
                   <Button DockPanel.Dock="Right" Style="{StaticResource FolderActionButton}" Content="关闭" AutomationProperties.Name="关闭分组" Click="OnCloseGroup" />
-                  <Button DockPanel.Dock="Right" Style="{StaticResource FolderActionButton}" Content="改名" AutomationProperties.Name="重命名文件夹" Click="OnRenameOpenFolder" Margin="0,0,8,0" />
+                  <Button x:Name="RenameOpenFolderButton" DockPanel.Dock="Right" Style="{StaticResource FolderActionButton}" Content="改名"
+                          AutomationProperties.Name="重命名文件夹" Click="OnRenameOpenFolder" Margin="0,0,8,0" />
                   <TextBlock x:Name="GroupTitle" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                 </DockPanel>
                 <TextBlock x:Name="FolderHint" DockPanel.Dock="Bottom" Text="长按拖动以整理 · 拖出面板可移回启动台" FontSize="11" Opacity=".55" Margin="4,12,0,0" />
@@ -244,6 +277,7 @@
       </StackPanel>
       <TextBlock x:Name="StatusText" Grid.Row="3" Margin="0,9,0,0" HorizontalAlignment="Center"
                  FontSize="11" TextWrapping="Wrap" Visibility="Collapsed" AutomationProperties.Name="启动台状态" />
+      <controls:CapsuleMorphFlyout x:Name="CapsuleFlyout" Grid.RowSpan="4" Panel.ZIndex="5" />
     </Grid>
     </Grid>
       <controls:LaunchpadGlyph x:Name="CollapsedGlyph" IsHitTestVisible="False"

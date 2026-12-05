@@ -1,3 +1,4 @@
+using System.IO;
 using System.Windows.Threading;
 using GlassDesk.AppServices;
 using GlassDesk.Core.Input;
@@ -18,6 +19,8 @@ internal sealed class InteractionController : IDisposable
     private readonly InteractionSettingsService _settings;
     private readonly DesktopIconSession _desktopIcons = new(showOnDispose: true);
     private bool _disposed;
+    private bool _desktopNotesAvailable;
+    private bool _stageManagerAvailable;
     private volatile bool _desktopAvailable;
     private volatile bool _launcherVisible;
     private volatile bool _canNavigatePages;
@@ -37,10 +40,13 @@ internal sealed class InteractionController : IDisposable
             id => CanExecute(_settings!.ResolveAction(id)) && canExecute(_settings.ResolveAction(id))));
     }
 
-    public string? Initialize()
+    public string? Initialize(bool stageManagerAvailable = false)
     {
         if (_disposed) return "快捷操作服务已经关闭。";
+        _stageManagerAvailable = stageManagerAvailable;
         _desktopAvailable = _desktopIcons.AreIconsVisible().HasValue;
+        try { _desktopNotesAvailable = _data.Plugins.List().Any(DesktopNotesPlugin.SupportsShortcut); }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException) { _desktopNotesAvailable = false; }
         var before = SettingsPageEditor.Clone(_data.Settings.Current);
         var display = new DisplaySettings
         {
@@ -58,6 +64,24 @@ internal sealed class InteractionController : IDisposable
         return ApplyCore(shortcuts, display, persist: true);
     }
 
+    public string? RefreshDesktopNoteShortcut(bool available)
+    {
+        _dispatcher.VerifyAccess();
+        if (_disposed || available == _desktopNotesAvailable) return null;
+        _desktopNotesAvailable = available;
+        var current = _data.Settings.Current;
+        return ApplyCore(current.Shortcuts, current.Display, persist: false) ?? InitializationWarning;
+    }
+
+    public string? RefreshStageManagerShortcut(bool available)
+    {
+        _dispatcher.VerifyAccess();
+        if (_disposed || available == _stageManagerAvailable) return null;
+        _stageManagerAvailable = available;
+        var current = _data.Settings.Current;
+        return ApplyCore(current.Shortcuts, current.Display, persist: false) ?? InitializationWarning;
+    }
+
     private string? ApplyCore(ShortcutSettings shortcuts, DisplaySettings display, bool persist)
     {
         shortcuts = SettingsPageEditor.Clone(new GlassDeskSettings { Shortcuts = shortcuts }).Shortcuts;
@@ -67,8 +91,8 @@ internal sealed class InteractionController : IDisposable
         if (needsDesktop && !_desktopAvailable) return "当前 Windows 桌面图标状态不可读，已拒绝启用相关动作。";
         string? warning = null;
         var error = persist
-            ? _settings.Apply(shortcuts, display)
-            : _settings.Initialize(shortcuts, display, out warning);
+            ? _settings.Apply(shortcuts, display, desktopNotesAvailable: _desktopNotesAvailable, stageManagerAvailable: _stageManagerAvailable)
+            : _settings.Initialize(shortcuts, display, out warning, _desktopNotesAvailable, _stageManagerAvailable);
         if (!persist) InitializationWarning = warning;
         if (error is not null) return error;
         RefreshDisplays();
@@ -90,7 +114,9 @@ internal sealed class InteractionController : IDisposable
         InputAction.ToggleDesktopIcons => _desktopAvailable,
         InputAction.ToggleDockRevealLock => true,
         InputAction.ToggleGameSleep => true,
-        InputAction.SelectWindowTopmost or InputAction.SelectStageWindow => true,
+        InputAction.NewDesktopNote => _desktopNotesAvailable,
+        InputAction.SelectWindowTopmost => true,
+        InputAction.SelectStageWindow => _stageManagerAvailable,
         _ => false,
     };
 

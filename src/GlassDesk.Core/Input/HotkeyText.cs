@@ -2,7 +2,7 @@ using GlassDesk.Core.Models.Settings;
 
 namespace GlassDesk.Core.Input;
 
-public enum InputAction { None, ToggleLauncher, HideLauncher, NextPage, PreviousPage, ToggleDesktopIcons, ToggleDockRevealLock, ToggleGameSleep, SelectWindowTopmost, SelectStageWindow }
+public enum InputAction { None, ToggleLauncher, HideLauncher, NextPage, PreviousPage, ToggleDesktopIcons, ToggleDockRevealLock, ToggleGameSleep, SelectWindowTopmost, SelectStageWindow, NewDesktopNote }
 public readonly record struct HotkeyChord(uint Modifiers, uint VirtualKey);
 
 public static class HotkeyText
@@ -86,7 +86,8 @@ public static class HotkeyText
         return true;
     }
 
-    public static IEnumerable<(InputAction Action, HotkeyDefinition Definition)> Bindings(ShortcutSettings settings)
+    public static IEnumerable<(InputAction Action, HotkeyDefinition Definition)> Bindings(ShortcutSettings settings,
+        bool desktopNotesAvailable = false, bool stageManagerAvailable = true)
     {
         yield return (InputAction.ToggleLauncher, settings.ToggleLauncher);
         yield return (InputAction.HideLauncher, settings.HideLauncher);
@@ -96,6 +97,7 @@ public static class HotkeyText
         yield return (InputAction.ToggleDockRevealLock, settings.ToggleDockRevealLock);
         yield return (InputAction.ToggleGameSleep, settings.ToggleGameSleep);
         yield return (InputAction.SelectWindowTopmost, settings.SelectWindowTopmost);
-        yield return (InputAction.SelectStageWindow, settings.SelectStageWindow);
+        if (stageManagerAvailable) yield return (InputAction.SelectStageWindow, settings.SelectStageWindow);
+        if (desktopNotesAvailable) yield return (InputAction.NewDesktopNote, settings.NewDesktopNote);
     }
 }

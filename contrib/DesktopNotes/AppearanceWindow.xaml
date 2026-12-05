@@ -1,0 +1,104 @@
+<Window x:Class="GlassDesk.DesktopNotes.AppearanceWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:GlassDesk.DesktopNotes"
+        Title="便签样式" WindowStyle="None" AllowsTransparency="True" ResizeMode="NoResize"
+        WindowStartupLocation="Manual" ShowInTaskbar="False" PreviewKeyDown="OnAppearanceKeys"
+        Background="Transparent" Foreground="#F1F5FC" FontFamily="Microsoft YaHei UI" FontSize="13">
+  <Window.Resources>
+    <ResourceDictionary Source="Theme.xaml" />
+  </Window.Resources>
+  <Canvas>
+    <Border x:Name="MorphSurface" BorderThickness="1" ClipToBounds="True">
+      <Grid ClipToBounds="True">
+        <Grid x:Name="PanelContent" HorizontalAlignment="Left" VerticalAlignment="Top" Opacity="0">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="54" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <TextBlock Text="便签样式" FontSize="20" FontWeight="SemiBold" Margin="20,0" VerticalAlignment="Center" />
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="20,0,20,16">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="101" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="42" />
+                <RowDefinition Height="41" />
+                <RowDefinition Height="36" />
+                <RowDefinition Height="41" />
+                <RowDefinition Height="41" />
+                <RowDefinition Height="41" />
+                <RowDefinition Height="38" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+
+              <Border Grid.RowSpan="3" Grid.ColumnSpan="2" Background="#2A3A4C" BorderBrush="#43566E"
+                      BorderThickness="1" CornerRadius="12" Margin="0,0,0,4" />
+              <Border Grid.Row="3" Grid.RowSpan="4" Grid.ColumnSpan="2" Background="#2A3A4C" BorderBrush="#43566E"
+                      BorderThickness="1" CornerRadius="12" Margin="0,4,0,0" />
+              <TextBlock Text="背景颜色" VerticalAlignment="Center" Margin="12,0,0,0" />
+              <DockPanel Grid.Column="1" VerticalAlignment="Center">
+                <Button DockPanel.Dock="Right" Content="选色" Margin="8,0,12,0" Click="OnBackgroundPicker" />
+                <Border x:Name="BackgroundSwatch" DockPanel.Dock="Left" Width="23" Margin="0,0,8,0"
+                        CornerRadius="5" BorderBrush="#829DB2C9" BorderThickness="1" />
+                <TextBox x:Name="BackgroundValue" Style="{StaticResource Field}" MaxLength="7"
+                         AutomationProperties.Name="背景颜色" TextChanged="OnColorChanged" />
+              </DockPanel>
+              <TextBlock Grid.Row="1" Text="背景透明度" VerticalAlignment="Center" Margin="12,0,0,0" />
+              <Grid Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="51" />
+                </Grid.ColumnDefinitions>
+                <Slider x:Name="TransparencyValue" Minimum="0" Maximum="99" TickFrequency="1" IsSnapToTickEnabled="True"
+                        Style="{StaticResource NoteStyleSlider}" IsMoveToPointEnabled="True"
+                        AutomationProperties.Name="背景透明度" />
+                <TextBlock Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"
+                           Text="{Binding Value, ElementName=TransparencyValue, StringFormat={}{0:0}%}" />
+              </Grid>
+              <TextBlock Grid.Row="2" Text="便签宽 × 高" VerticalAlignment="Center" Margin="12,0,0,4" />
+              <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,4">
+                <TextBox x:Name="WidthValue" Style="{StaticResource Field}" Width="82" AutomationProperties.Name="便签宽度" />
+                <TextBlock Text="×" Margin="8,0" VerticalAlignment="Center" />
+                <TextBox x:Name="HeightValue" Style="{StaticResource Field}" Width="82" AutomationProperties.Name="便签高度" />
+              </StackPanel>
+              <TextBlock Grid.Row="3" Text="文字颜色" VerticalAlignment="Center" Margin="12,4,0,0" />
+              <DockPanel Grid.Row="3" Grid.Column="1" VerticalAlignment="Center" Margin="0,4,0,0">
+                <Button DockPanel.Dock="Right" Content="选色" Margin="8,0,12,0" Click="OnForegroundPicker" />
+                <Border x:Name="ForegroundSwatch" DockPanel.Dock="Left" Width="23" Margin="0,0,8,0"
+                        CornerRadius="5" BorderBrush="#829DB2C9" BorderThickness="1" />
+                <TextBox x:Name="ForegroundValue" Style="{StaticResource Field}" MaxLength="7"
+                         AutomationProperties.Name="文字颜色" TextChanged="OnColorChanged" />
+              </DockPanel>
+              <TextBlock Grid.Row="4" Text="字体" VerticalAlignment="Center" Margin="12,0,0,0" />
+              <DockPanel Grid.Row="4" Grid.Column="1" VerticalAlignment="Center">
+                <Button DockPanel.Dock="Right" Content="选字体" Margin="8,0,12,0" Click="OnFontPicker" />
+                <TextBox x:Name="FontValue" Style="{StaticResource Field}" MaxLength="100" AutomationProperties.Name="便签字体" />
+              </DockPanel>
+              <TextBlock Grid.Row="5" Text="字号" VerticalAlignment="Center" Margin="12,0,0,0" />
+              <TextBox x:Name="FontSizeValue" Grid.Row="5" Grid.Column="1" Style="{StaticResource Field}" Width="82"
+                       VerticalAlignment="Center" HorizontalAlignment="Left" AutomationProperties.Name="便签字号" />
+
+              <CheckBox x:Name="TopmostCheck" Grid.Row="6" Grid.Column="1" Foreground="#F5F8FF" Style="{StaticResource NoteStyleCheck}"
+                        Content="始终置顶" VerticalAlignment="Center" />
+              <TextBlock x:Name="Feedback" Grid.Row="7" Grid.ColumnSpan="2" Foreground="#FFD5B1" TextWrapping="Wrap"
+                         Margin="0,9,0,0" Visibility="Collapsed" />
+              <DockPanel Grid.Row="8" Grid.ColumnSpan="2" LastChildFill="False" Margin="0,12,0,0">
+                <Button DockPanel.Dock="Right" Content="应用" Width="72" Background="#284B72" Foreground="#C3DEFF"
+                        local:NoteButtonChrome.IsRound="True" IsDefault="True" Click="OnApply" />
+                <Button DockPanel.Dock="Right" Content="取消" Width="64" Margin="0,0,7,0"
+                        local:NoteButtonChrome.IsRound="True" Click="OnCancelClick" />
+              </DockPanel>
+            </Grid>
+          </ScrollViewer>
+        </Grid>
+        <Canvas IsHitTestVisible="False">
+          <TextBlock x:Name="CapsuleLabel" Text="设置" />
+        </Canvas>
+      </Grid>
+    </Border>
+  </Canvas>
+</Window>

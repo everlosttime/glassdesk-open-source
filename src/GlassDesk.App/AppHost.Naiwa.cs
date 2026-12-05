@@ -3,21 +3,37 @@ using System.IO;
 using System.IO.Pipes;
 using System.Threading.Channels;
 using GlassDesk.Core.Models.Settings;
+using GlassDesk.Core.Storage;
 
 namespace GlassDesk.App;
 
 internal sealed partial class AppHost
 {
-    private const string NaiwaComponentMissing = "当前安装缺少黄色回收站组件，请安装支持素材导入的新版 GlassDesk。";
-    private const string NaiwaAssetsMissing = "请先点击「导入素材包」，选择官方 naiwa-pet-v2.5.1-portable.zip，无需解压。";
+    private const string NaiwaComponentMissing = "当前安装缺少奶娃回收站运行组件。";
 
     private static string NaiwaExecutable => Path.Combine(AppContext.BaseDirectory, "components", "Naiwa", "GlassDesk.Naiwa.exe");
     private string NaiwaRoot => Path.Combine(_data!.Paths.RootDirectory, "naiwa");
-    private string NaiwaImportedAssets => Path.Combine(NaiwaRoot, "assets-v2.5.1");
     private string NaiwaStateDirectory => Path.Combine(NaiwaRoot, "state");
     private NaiwaSession? _naiwa;
     private bool _naiwaExitedThisSession, _naiwaWasEnabled;
+    private bool _naiwaPluginAvailable, _naiwaPreparationPending;
+    private Task _naiwaPreparation = Task.CompletedTask;
+    private Task _naiwaCleanup = Task.CompletedTask;
+    private string? _naiwaAssetsDirectory;
     private string? _naiwaStatus;
+
+    private void InitializeNaiwaPlugin()
+    {
+        LoadNaiwaOptions();
+        try
+        {
+            _naiwaPluginAvailable = _data!.Plugins.HasNaiwaRecycleBin();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            _naiwaPluginAvailable = false;
+        }
+    }
 
     private void LoadNaiwaOptions()
     {
@@ -37,77 +53,68 @@ internal sealed partial class AppHost
 
     private string? RunNaiwaAction(string action)
     {
-        if (_naiwa is not { } session) return "黄色回收站当前未运行。";
+        if (_naiwa is not { } session) return "奶娃回收站当前未运行。";
         if (action == "hungry")
-            return session.SendAction("hungry") ? null : "黄色回收站正在启动，请稍后重试。";
+            return session.SendAction("hungry") ? null : "奶娃回收站正在启动，请稍后重试。";
         if (action != "stop") return "不支持的回收站操作。";
 
         OnNaiwaEnded(session, null);
         return null;
     }
 
-    private string? GetNaiwaSetupIssue() => !File.Exists(NaiwaExecutable) ? NaiwaComponentMissing
-        : !NaiwaAssets.AreReady(NaiwaImportedAssets) ? NaiwaAssetsMissing : null;
-
-    private Task<string?> PrepareNaiwaAsync()
+    private void OnNaiwaPluginAvailabilityChanged(bool available)
     {
-        var error = GetNaiwaSetupIssue();
-        if (error is null) SetNaiwaStatus(null);
-        return Task.FromResult(error);
+        if (_shuttingDown || _disposed || _naiwaPluginAvailable == available) return;
+        _naiwaPluginAvailable = available;
+        ReconcileNaiwa();
+        if (!available && _data is { } data)
+        {
+            _naiwaAssetsDirectory = null;
+            _naiwaCleanup = ClearUnusedNaiwaAssetsAsync(data.Plugins, _naiwaCleanup);
+        }
     }
 
-    private async Task<string?> ImportNaiwaAssetsAsync(string archivePath)
+    private async Task PrepareNaiwaAssetsAsync(LocalPluginStore plugins)
     {
+        _naiwaPreparationPending = true;
+        SetNaiwaStatus("正在准备奶娃回收站…");
         try
         {
-            await NaiwaAssets.ImportAsync(archivePath, NaiwaImportedAssets);
+            var directory = await Task.Run(plugins.PrepareNaiwaAssets);
+            if (_naiwaPluginAvailable) _naiwaAssetsDirectory = directory;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or NotSupportedException)
         {
-            return "导入素材包失败：" + ex.Message;
+            if (_naiwaPluginAvailable && _data?.Settings.Current.Appearance.NaiwaEnabled == true)
+            {
+                _naiwaExitedThisSession = true;
+                SetNaiwaStatus("奶娃回收站准备失败：" + ex.Message);
+            }
         }
-
-        if (!File.Exists(NaiwaExecutable)) return "素材包已导入。" + NaiwaComponentMissing;
-        SetNaiwaStatus(null);
-        if (_data?.Settings.Current.Appearance.NaiwaEnabled == true && _naiwa is null)
+        finally
         {
-            _naiwaExitedThisSession = false;
-            ReconcileNaiwa();
+            _naiwaPreparationPending = false;
         }
-        return _naiwaStatus;
+        ReconcileNaiwa();
     }
 
-    private async Task<(bool AssetsReady, string Status)> RemoveNaiwaAssetsAsync()
+    private static async Task ClearUnusedNaiwaAssetsAsync(LocalPluginStore plugins, Task previousCleanup)
     {
-        var directory = NaiwaImportedAssets;
-        var wasExited = _naiwaExitedThisSession;
-        string? error = null;
+        await previousCleanup.ConfigureAwait(false);
         try
         {
-            // Keep reconciliation from reopening the imported files during removal.
-            _naiwaExitedThisSession = true;
-            StopNaiwa();
-            await Task.Run(() => NaiwaAssets.RemoveImportedFiles(directory));
+            await Task.Run(plugins.ClearUnusedNaiwaAssets).ConfigureAwait(false);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            error = "移除素材包失败：" + ex.Message;
+            Trace.TraceWarning("无法清理奶娃回收站插件缓存：{0}", ex.Message);
         }
-
-        var assetsReady = NaiwaAssets.AreReady(directory);
-        if (assetsReady)
-        {
-            _naiwaExitedThisSession = wasExited;
-            ReconcileNaiwa();
-        }
-
-        return (assetsReady, error ?? "素材包已移除，重新启用前请先导入素材包。");
     }
 
     private void ReconcileNaiwa()
     {
         if (_shuttingDown || _disposed || _data is null || _performance is null) return;
-        var enabled = _data.Settings.Current.Appearance.NaiwaEnabled;
+        var enabled = _naiwaPluginAvailable && _data.Settings.Current.Appearance.NaiwaEnabled;
         if (!enabled)
         {
             if (!_naiwaWasEnabled) return;
@@ -125,14 +132,16 @@ internal sealed partial class AppHost
             current.Update(sleeping, options);
             return;
         }
-        if (_naiwaExitedThisSession || sleeping) return;
-
-        var assets = NaiwaImportedAssets;
-        var componentAvailable = File.Exists(NaiwaExecutable);
-        if (!componentAvailable || !NaiwaAssets.AreReady(assets))
+        if (_naiwaExitedThisSession || sleeping || _naiwaPreparationPending) return;
+        if (!File.Exists(NaiwaExecutable))
         {
             _naiwaExitedThisSession = true;
-            SetNaiwaStatus(componentAvailable ? NaiwaAssetsMissing : NaiwaComponentMissing);
+            SetNaiwaStatus(NaiwaComponentMissing);
+            return;
+        }
+        if (_naiwaAssetsDirectory is not { } assets)
+        {
+            _naiwaPreparation = PrepareNaiwaAssetsAsync(_data.Plugins);
             return;
         }
 
@@ -154,7 +163,7 @@ internal sealed partial class AppHost
         if (!ReferenceEquals(_naiwa, session)) return;
         _naiwaExitedThisSession = true;
         StopNaiwa();
-        SetNaiwaStatus(error ?? "黄色回收站本次已退出。重新启用或重启 GlassDesk 可恢复。");
+        SetNaiwaStatus(error ?? "奶娃回收站本次已退出。重新启用或重启 GlassDesk 可恢复。");
     }
 
     private void StopNaiwa()

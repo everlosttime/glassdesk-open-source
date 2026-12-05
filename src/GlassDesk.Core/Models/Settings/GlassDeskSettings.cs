@@ -41,6 +41,7 @@ public sealed class GlassDeskSettings
     public DisplaySettings Display { get; set; } = new();
 
     public bool StageManagerEnabled { get; set; }
+    public bool StageManagerPluginMigrated { get; set; }
 
     public PerformanceSettings Performance { get; set; } = new();
 

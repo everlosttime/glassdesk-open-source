@@ -56,6 +56,7 @@ public sealed class AppPaths
     public string DockLayoutFile => Path.Combine(RootDirectory, "dock-layout.json");
 
     public string LauncherLayoutFile => Path.Combine(RootDirectory, "launcher-layout.json");
+    public string PluginsDirectory => Path.Combine(RootDirectory, "plugins");
 
     /// <summary>提取出的图标文件与用户自备的图标文件。</summary>
     public string IconCacheDirectory => Path.Combine(RootDirectory, IconCacheSubdirectory);

@@ -181,6 +181,7 @@ public partial class LauncherWindow
     {
         if (!IsVisible) return;
         if (_transformActive && _transformEndTimeline <= 0) return;
+        ResetCapsuleFlyout();
         StartAnimationRequest(opening: false);
         var preparationStarted = _animationRequestStartedAt;
         StopFilterTransition();

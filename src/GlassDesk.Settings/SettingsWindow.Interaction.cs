@@ -30,6 +30,20 @@ public partial class SettingsWindow
 
     /// <summary>应用快捷操作和显示器设置并负责持久化。返回错误说明；null 表示成功。</summary>
     public Func<ShortcutSettings, DisplaySettings, string?>? InteractionSettingsApply { get; set; }
+    public event Action<bool>? DesktopNoteAvailabilityChanged;
+    private bool _desktopNotesAvailable;
+
+    private void SetDesktopNoteAvailability(bool available)
+    {
+        if (_desktopNotesAvailable == available) return;
+        _desktopNotesAvailable = available;
+        DesktopNoteShortcutRow.Visibility = available ? Visibility.Visible : Visibility.Collapsed;
+        if (available && _dataStore is { } data)
+            NewDesktopNoteHotkeyBox.Text = HotkeyText.Format(data.Settings.Current.Shortcuts.NewDesktopNote);
+        else
+            NewDesktopNoteHotkeyBox.CancelRecording();
+        DesktopNoteAvailabilityChanged?.Invoke(available);
+    }
 
     /// <summary>恢复完整数据后通知宿主立即结束进程，避免旧的运行时状态覆盖恢复结果。</summary>
     public event EventHandler? DataRestored;
@@ -114,7 +128,7 @@ public partial class SettingsWindow
             DockBuiltinIconBrightnessValue.Text = appearance.DockBuiltinIconBrightness.ToString("P0", CultureInfo.CurrentCulture);
             LauncherTextBrightnessValue.Text = appearance.LauncherTextBrightness.ToString("P0", CultureInfo.CurrentCulture);
             ReduceMotionCheck.IsChecked = appearance.ReduceMotion;
-            AppearanceStatus.Text = "设置面板固定使用深色不透明背景；各组件的玻璃透明度可单独调节。";
+            AppearanceStatus.Text = "设置面板随主题切换，各组件的玻璃透明度可单独调节。";
         }
         finally { _loadingAppearanceControls = false; }
     }
@@ -218,6 +232,7 @@ public partial class SettingsWindow
             ToggleGameSleepHotkeyBox.Text = HotkeyText.Format(current.Shortcuts.ToggleGameSleep);
             SelectWindowTopmostHotkeyBox.Text = HotkeyText.Format(current.Shortcuts.SelectWindowTopmost);
             SelectStageWindowHotkeyBox.Text = HotkeyText.Format(current.Shortcuts.SelectStageWindow);
+            NewDesktopNoteHotkeyBox.Text = HotkeyText.Format(current.Shortcuts.NewDesktopNote);
             InteractionSettingsStatus.Text = "快捷键录制完成后自动保存并应用。";
         }
         catch (Exception ex)
@@ -228,20 +243,25 @@ public partial class SettingsWindow
 
     private void OnApplyInteractionSettingsClick(object sender, RoutedEventArgs e)
     {
-        if (_dataStore is null) { InteractionSettingsStatus.Text = "设置数据尚未加载。"; return; }
-        if (InteractionSettingsApply is null) { InteractionSettingsStatus.Text = "运行服务未连接，未保存更改。"; return; }
+        var status = ShortcutStatusFor(sender);
+        if (_dataStore is null) { status.Text = "设置数据尚未加载。"; return; }
+        if (InteractionSettingsApply is null) { status.Text = "运行服务未连接，未保存更改。"; return; }
         if (!TryReadHotkey(ToggleLauncherHotkeyBox, out var toggle)
             || !TryReadHotkey(NextPageHotkeyBox, out var next) || !TryReadHotkey(PreviousPageHotkeyBox, out var previous)
             || !TryReadHotkey(ToggleDesktopIconsHotkeyBox, out var icons)
             || !TryReadHotkey(ToggleDockRevealLockHotkeyBox, out var dockRevealLock)
             || !TryReadHotkey(ToggleGameSleepHotkeyBox, out var gameSleep)
-            || !TryReadHotkey(SelectWindowTopmostHotkeyBox, out var windowTopmost)
-            || !TryReadHotkey(SelectStageWindowHotkeyBox, out var stageWindow)) return;
+            || !TryReadHotkey(SelectWindowTopmostHotkeyBox, out var windowTopmost)) return;
+        var current = _dataStore.Settings.Current;
+        var stageWindow = current.Shortcuts.SelectStageWindow;
+        if (_stageManagerProfile is not null && !TryReadHotkey(SelectStageWindowHotkeyBox, out stageWindow)) return;
+        var desktopNote = current.Shortcuts.NewDesktopNote;
+        if (_desktopNotesAvailable && !TryReadHotkey(NewDesktopNoteHotkeyBox, out desktopNote)) return;
         var shortcuts = new ShortcutSettings
         {
             ToggleLauncher = toggle, HideLauncher = new(), NextPage = next, PreviousPage = previous,
             ToggleDesktopIcons = icons, ToggleDockRevealLock = dockRevealLock, ToggleGameSleep = gameSleep,
-            SelectWindowTopmost = windowTopmost, SelectStageWindow = stageWindow,
+            SelectWindowTopmost = windowTopmost, SelectStageWindow = stageWindow, NewDesktopNote = desktopNote,
         };
         var display = new DisplaySettings
         {
@@ -252,24 +272,26 @@ public partial class SettingsWindow
         var candidate = SettingsPageEditor.Clone(_dataStore.Settings.Current);
         candidate.Shortcuts = shortcuts;
         candidate.Display = display;
-        var validationError = SettingsPageEditor.Validate(candidate);
-        if (validationError is not null) { LoadInteractionControls(); InteractionSettingsStatus.Text = "设置无效：" + validationError; return; }
+        var validationError = SettingsPageEditor.Validate(candidate, _desktopNotesAvailable,
+            StageManagerShortcutAvailable || sender == SelectStageWindowHotkeyBox);
+        if (validationError is not null) { LoadInteractionControls(); status.Text = "设置无效：" + validationError; return; }
         try
         {
             var error = InteractionSettingsApply(shortcuts, display);
             if (error is not null)
             {
                 LoadInteractionControls();
-                InteractionSettingsStatus.Text = "应用失败，已恢复原设置：" + error;
+                status.Text = "应用失败，已恢复原设置：" + error;
                 return;
             }
             LoadInteractionControls();
-            InteractionSettingsStatus.Text = "快捷操作设置已应用并保存。";
+            status.Text = sender == SelectStageWindowHotkeyBox && !StageManagerShortcutAvailable
+                ? "快捷键已保存，启用插件后生效。" : "快捷操作设置已应用并保存。";
         }
         catch (Exception ex)
         {
             LoadInteractionControls();
-            InteractionSettingsStatus.Text = "应用失败，已恢复原设置：" + ex.Message;
+            status.Text = "应用失败，已恢复原设置：" + ex.Message;
         }
     }
 
@@ -284,7 +306,7 @@ public partial class SettingsWindow
     {
         var recorder = new[] { ToggleLauncherHotkeyBox, NextPageHotkeyBox,
             PreviousPageHotkeyBox, ToggleDesktopIconsHotkeyBox, ToggleDockRevealLockHotkeyBox, ToggleGameSleepHotkeyBox,
-            SelectWindowTopmostHotkeyBox, SelectStageWindowHotkeyBox }
+            SelectWindowTopmostHotkeyBox, SelectStageWindowHotkeyBox, NewDesktopNoteHotkeyBox }
             .FirstOrDefault(control => control.IsRecording && control.IsKeyboardFocusWithin);
         if (recorder is null) return false;
         var packed = unchecked((uint)packedChord.ToInt64());
@@ -303,10 +325,13 @@ public partial class SettingsWindow
     private bool TryReadHotkey(ShortcutRecorder box, out HotkeyDefinition value)
     {
         if (HotkeyText.TryParse(box.Text, out value, out var error)) return true;
-        InteractionSettingsStatus.Text = $"{AutomationProperties.GetName(box)}无法识别：{error}";
+        ShortcutStatusFor(box).Text = $"{AutomationProperties.GetName(box)}无法识别：{error}";
         box.Focus();
         return false;
     }
+
+    private TextBlock ShortcutStatusFor(object sender) => sender == SelectStageWindowHotkeyBox ? StageManagerShortcutStatus
+        : sender == NewDesktopNoteHotkeyBox ? DesktopNotesShortcutStatus : InteractionSettingsStatus;
 
     private void OnCreateBackupClick(object sender, RoutedEventArgs e)
     {
@@ -321,7 +346,7 @@ public partial class SettingsWindow
 
     private void OnDeleteUserDataClick(object sender, RoutedEventArgs e)
     {
-        if (_userDataDeletionPending || _dataStore is null) return;
+        if (_userDataDeletionPending || _pluginOperationPending || _dataStore is null) return;
         if (UserDataDeletionRequested is null)
         {
             BackupStatus.Text = "运行宿主未连接安全维护流程，未执行删除。";
@@ -331,7 +356,7 @@ public partial class SettingsWindow
         var dataRoot = _dataStore.Paths.RootDirectory;
         var answer = MessageBox.Show(
             this,
-            $"将删除以下目录中的全部 GlassDesk 用户数据：\n\n{dataRoot}\n\n包括设置、应用库、布局、自定义图标、内部备份和日志。不会卸载程序、删除此目录之外的导入文件或备份，也不会更改登录启动项。建议先使用上方“创建备份”并把备份保存到此目录之外。\n\n确认后 GlassDesk 将停止并退出。要继续吗？",
+            $"将删除以下目录中的全部 GlassDesk 用户数据：\n\n{dataRoot}\n\n包括设置、应用库、布局、自定义图标、插件、内部备份和日志。不会卸载程序、删除此目录之外的导入文件或备份，也不会更改登录启动项。建议先使用上方“创建备份”和“导出插件”，并把备份保存到此目录之外。\n\n确认后 GlassDesk 将停止并退出。要继续吗？",
             "删除全部 GlassDesk 数据",
             MessageBoxButton.YesNo,
             MessageBoxImage.Warning,
@@ -400,15 +425,14 @@ public partial class SettingsWindow
         DataRestored?.Invoke(this, EventArgs.Empty);
     }
 
-    private async void OnResetPageClick(object sender, RoutedEventArgs e)
+    private async void RestoreConfirmedPageDefaults(string page)
     {
-        if (_dataStore is null || !CanResetSelectedPage) return;
-        var page = PlannedPages[SettingsPageList.SelectedIndex];
+        if (_dataStore is null) return;
         if (page == "附近传输") { await SaveNearbyAsync(new NearbySettings()); return; }
         var target = _dataStore.Settings.Current;
         var old = SettingsPageEditor.Clone(target);
         var reset = SettingsPageEditor.ResetPage(old, page);
-        var validationError = SettingsPageEditor.Validate(reset);
+        var validationError = SettingsPageEditor.Validate(reset, _desktopNotesAvailable, StageManagerShortcutAvailable);
         if (validationError is not null) { StatusFor(page).Text = "无法恢复默认：" + validationError; return; }
         if (page == "快捷操作")
         {
@@ -433,11 +457,12 @@ public partial class SettingsWindow
         }
         NotifyPageApplied(page);
         ReloadPage(page);
+        StatusFor(page).Text = "本页已恢复默认设置。";
     }
 
     private void SavePageSnapshot(GlassDeskSettings snapshot, string page, TextBlock status)
     {
-        var validationError = SettingsPageEditor.Validate(_dataStore!.Settings.Current);
+        var validationError = SettingsPageEditor.Validate(_dataStore!.Settings.Current, _desktopNotesAvailable, StageManagerShortcutAvailable);
         if (validationError is not null)
         {
             SettingsPageEditor.Apply(_dataStore.Settings.Current, snapshot);

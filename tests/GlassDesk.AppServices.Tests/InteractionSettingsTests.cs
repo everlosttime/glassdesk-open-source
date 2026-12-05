@@ -103,6 +103,62 @@ public sealed class InteractionSettingsTests
         Assert.False(reload.Current.Shortcuts.ToggleGameSleep.Enabled);
     }
 
+    [Fact]
+    public void DesktopNotesAvailabilityGatesTheRegistrationAndPreservesTheCustomBinding()
+    {
+        using var fixture = new Fixture();
+        var settings = Bound("Q");
+        Assert.Null(fixture.Service.Apply(settings, new(), desktopNotesAvailable: true));
+        var original = Assert.Single(fixture.Registry.Items, pair => pair.Value == new HotkeyChord(3, 'N'));
+        Assert.Equal(InputAction.NewDesktopNote, fixture.Service.ResolveAction(original.Key));
+
+        settings.NewDesktopNote = new() { Enabled = true, Control = true, Alt = true, Key = "M" };
+        Assert.Null(fixture.Service.Apply(settings, new(), desktopNotesAvailable: true));
+        Assert.DoesNotContain(fixture.Registry.Items.Values, chord => chord.VirtualKey == 'N');
+        Assert.Contains(new HotkeyChord(3, 'M'), fixture.Registry.Items.Values);
+
+        Assert.Null(fixture.Service.Initialize(settings, new(), out _, desktopNotesAvailable: false));
+        Assert.DoesNotContain(fixture.Registry.Items.Values, chord => chord.VirtualKey == 'M');
+        Assert.Equal("Ctrl+Alt+M", fixture.Data.Settings.Current.Shortcuts.NewDesktopNote.Describe());
+
+        Assert.Null(fixture.Service.Initialize(settings, new(), out _, desktopNotesAvailable: true));
+        Assert.Contains(new HotkeyChord(3, 'M'), fixture.Registry.Items.Values);
+    }
+
+    [Fact]
+    public void RemovingStageManagerFreesItsHotkeyWithoutDeletingTheBinding()
+    {
+        using var fixture = new Fixture();
+        var shortcuts = Bound("Q");
+        shortcuts.SelectStageWindow = new() { Enabled = true, Control = true, Alt = true, Key = "M" };
+        Assert.Null(fixture.Service.Apply(shortcuts, new(), stageManagerAvailable: true));
+        var stage = Assert.Single(fixture.Registry.Items, pair => pair.Value.VirtualKey == 'M');
+        Assert.Equal(InputAction.SelectStageWindow, fixture.Service.ResolveAction(stage.Key));
+
+        Assert.Null(fixture.Service.Initialize(shortcuts, new(), out _, stageManagerAvailable: false));
+        Assert.DoesNotContain(stage.Key, fixture.Registry.Items);
+        Assert.Equal("Ctrl+Alt+M", fixture.Data.Settings.Current.Shortcuts.SelectStageWindow.Describe());
+
+        Assert.Null(fixture.Service.Initialize(shortcuts, new(), out _, stageManagerAvailable: true));
+        Assert.Contains(new HotkeyChord(3, 'M'), fixture.Registry.Items.Values);
+    }
+
+    [Fact]
+    public void DesktopNoteConflictOnStartupKeepsBuiltInActionsAndClearRemovesTheBinding()
+    {
+        using var fixture = new Fixture();
+        var settings = Bound("Q");
+        fixture.Registry.RejectKey = 'N';
+        Assert.Null(fixture.Service.Initialize(settings, new(), out var warning, desktopNotesAvailable: true));
+        Assert.Contains("桌面便签", warning);
+        Assert.Equal(InputAction.ToggleLauncher, fixture.Service.ResolveAction(Assert.Single(fixture.Registry.Items).Key));
+        settings.NewDesktopNote = new() { Enabled = true, Key = "WheelUp" };
+        Assert.NotNull(fixture.Service.Apply(settings, new(), desktopNotesAvailable: true));
+        settings.NewDesktopNote = new();
+        Assert.Null(fixture.Service.Apply(settings, new(), desktopNotesAvailable: true));
+        Assert.False(fixture.Data.Settings.Current.Shortcuts.NewDesktopNote.IsBound);
+    }
+
     private static ShortcutSettings Bound(string key) => new() { ToggleLauncher = new() { Enabled = true, Control = true, Alt = true, Key = key }, NextPage = new(), PreviousPage = new(), ToggleGameSleep = new(), SelectWindowTopmost = new(), SelectStageWindow = new() };
     private sealed class Registry : IHotkeyRegistry
     {

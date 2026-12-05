@@ -200,13 +200,8 @@
           <Border Width="34" Height="34" CornerRadius="17" Background="#2FFFFFFF">
             <Viewbox Width="22" Height="22">
               <Grid Width="48" Height="48">
-                <Canvas x:Name="NearbyDefaultGlyph" Width="48" Height="48">
-                  <Path Data="M20.049678,5.415196 A19,19 0 0 1 27.950322,5.415196 M34.348142,8.065259 A19,19 0 0 1 39.934741,13.651858 M42.584804,20.049678 A19,19 0 0 1 42.584804,27.950322 M39.934741,34.348142 A19,19 0 0 1 34.348142,39.934741 M27.950322,42.584804 A19,19 0 0 1 20.049678,42.584804 M13.651858,39.934741 A19,19 0 0 1 8.065259,34.348142 M5.415196,27.950322 A19,19 0 0 1 5.415196,20.049678 M8.065259,13.651858 A19,19 0 0 1 13.651858,8.065259"
-                        Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                        StrokeThickness="3.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
-                  <Ellipse Canvas.Left="16" Canvas.Top="16" Width="16" Height="16"
-                           Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
-                </Canvas>
+                <controls:NearbyTransferGlyph x:Name="NearbyDefaultGlyph" Width="48" Height="48"
+                    Ink="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
                 <Image x:Name="NearbyCustomIcon" Stretch="Uniform" Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality"/>
               </Grid>
             </Viewbox>

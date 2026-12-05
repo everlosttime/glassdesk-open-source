@@ -86,6 +86,10 @@ public sealed class ShortcutSettings
 
     public HotkeyDefinition SelectStageWindow { get; set; } = DefaultStageWindowHotkey();
 
+    public HotkeyDefinition NewDesktopNote { get; set; } = DefaultDesktopNoteHotkey();
+
+    private static HotkeyDefinition DefaultDesktopNoteHotkey() => new() { Enabled = true, Control = true, Alt = true, Key = "N" };
+
     private static HotkeyDefinition DefaultStageWindowHotkey() => new() { Enabled = true, Control = true, Alt = true, Key = "J" };
 
     /// <summary>
@@ -120,6 +124,7 @@ public sealed class ShortcutSettings
         ToggleGameSleep ??= DefaultGameSleepHotkey();
         SelectWindowTopmost ??= DefaultWindowTopmostHotkey();
         SelectStageWindow ??= DefaultStageWindowHotkey();
+        NewDesktopNote ??= DefaultDesktopNoteHotkey();
         MouseBackButton ??= new HotkeyDefinition();
         MouseForwardButton ??= new HotkeyDefinition();
     }

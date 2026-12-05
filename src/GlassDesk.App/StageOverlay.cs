@@ -294,7 +294,7 @@ internal sealed class StageRail : StageOverlay
                 }
                 menu.Items.Add(split);
             }
-            var deselect = new MenuItem { Header = "移出台前调度" };
+            var deselect = new MenuItem { Header = "移出前台调度" };
             if (entry.Members.Count == 1)
             {
                 var handle = entry.Members[0].Handle;

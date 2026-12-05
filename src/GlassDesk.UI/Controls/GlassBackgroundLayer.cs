@@ -242,6 +242,13 @@ internal sealed class GlassBackgroundLayer : IDisposable
         LastCaptureTiming = null;
     }
 
+    internal void SetAutoReleaseOnIdle(bool enabled)
+    {
+        _compatible.SetAutoReleaseOnIdle(enabled);
+        _wallpaperFeed.SetAutoReleaseOnIdle(enabled);
+        _desktopOnlyFeed.SetAutoReleaseOnIdle(enabled);
+    }
+
     public void SetPerformanceSleeping(bool sleeping)
     {
         ResetBackdropConfirmation();
@@ -275,7 +282,7 @@ internal sealed class GlassBackgroundLayer : IDisposable
         if (capturedRegion == requestedRegion && frame.Width == width && frame.Height == height)
             return frame;
         var pixels = new byte[checked(width * height * 4)];
-        CopyExtendedPixels(frame, capturedRegion, requestedRegion, width, height, pixels);
+        CopyExtendedPixels(frame.Pixels, frame.Width, frame.Height, capturedRegion, requestedRegion, width, height, pixels);
         return new(pixels, width, height, frame.Source, true)
             { Sequence = frame.Sequence, CaptureGeneration = frame.CaptureGeneration, IsCaptured = frame.IsCaptured };
     }
@@ -290,7 +297,7 @@ internal sealed class GlassBackgroundLayer : IDisposable
         if (lease is null) return null;
         try
         {
-            CopyExtendedPixels(frame, capturedRegion, requestedRegion, width, height, lease.Pixels);
+            CopyExtendedPixels(frame.Pixels, frame.Width, frame.Height, capturedRegion, requestedRegion, width, height, lease.Pixels);
             if (!ShouldHoldNeutralFill(frame.Source, lease.Pixels))
                 return GlassBackgroundFrame.FromExtensionLease(lease, frame, width, height);
             lease.Dispose();
@@ -385,8 +392,8 @@ internal sealed class GlassBackgroundLayer : IDisposable
         return true;
     }
 
-    private static void CopyExtendedPixels(GlassBackgroundFrame frame,
-        PixelRect capturedRegion, PixelRect requestedRegion, int width, int height, byte[] pixels)
+    internal static void CopyExtendedPixels(ReadOnlySpan<byte> sourcePixels, int sourceWidth, int sourceHeight,
+        PixelRect capturedRegion, PixelRect requestedRegion, int width, int height, Span<byte> pixels)
     {
         var columns = ArrayPool<int>.Shared.Rent(width);
         try
@@ -395,21 +402,24 @@ internal sealed class GlassBackgroundLayer : IDisposable
             {
                 var screenX = requestedRegion.X + (x + .5) * requestedRegion.Width / width;
                 columns[x] = Math.Clamp((int)Math.Floor((screenX - capturedRegion.X)
-                    * frame.Width / capturedRegion.Width), 0, frame.Width - 1);
+                    * sourceWidth / capturedRegion.Width), 0, sourceWidth - 1);
             }
-            var source = MemoryMarshal.Cast<byte, uint>(frame.Pixels.AsSpan());
-            var target = MemoryMarshal.Cast<byte, uint>(pixels.AsSpan());
+            var source = MemoryMarshal.Cast<byte, uint>(sourcePixels);
+            var target = MemoryMarshal.Cast<byte, uint>(pixels);
             var previousSourceY = -1;
             for (var y = 0; y < height; y++)
             {
                 var screenY = requestedRegion.Y + (y + .5) * requestedRegion.Height / height;
                 var sourceY = Math.Clamp((int)Math.Floor((screenY - capturedRegion.Y)
-                    * frame.Height / capturedRegion.Height), 0, frame.Height - 1);
+                    * sourceHeight / capturedRegion.Height), 0, sourceHeight - 1);
                 var row = target.Slice(y * width, width);
                 if (sourceY == previousSourceY)
                     target.Slice((y - 1) * width, width).CopyTo(row);
                 else
-                    for (var x = 0; x < width; x++) row[x] = source[sourceY * frame.Width + columns[x]];
+                {
+                    var sourceRow = source.Slice(sourceY * sourceWidth, sourceWidth);
+                    for (var x = 0; x < width; x++) row[x] = sourceRow[columns[x]];
+                }
                 previousSourceY = sourceY;
             }
         }

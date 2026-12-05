@@ -5,7 +5,7 @@ using System.Windows.Media;
 namespace GlassDesk.UI.Controls;
 
 /// <summary>Draws a framed control with the same continuous corner as the glass windows.</summary>
-public sealed class PhoneBorder : Border
+public class PhoneBorder : Border
 {
     protected override void OnRender(DrawingContext dc)
     {
@@ -45,7 +45,7 @@ public sealed class PhoneBorder : Border
         Clip = SquircleGlassGeometry.Create(new Rect(size), ResolveRadius());
     }
 
-    private double ResolveRadius()
+    protected double ResolveRadius()
     {
         var corners = CornerRadius;
         return Math.Max(Math.Max(corners.TopLeft, corners.TopRight),

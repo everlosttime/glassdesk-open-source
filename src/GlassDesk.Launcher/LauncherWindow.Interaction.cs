@@ -11,7 +11,7 @@ namespace GlassDesk.Launcher;
 
 public partial class LauncherWindow
 {
-    private DispatcherTimer? _noticeTimer;
+    private (DispatcherTimer Timer, string Message)? _timedNotice;
 
     private void ActivateEntry(string id)
     {
@@ -35,15 +35,15 @@ public partial class LauncherWindow
             menu.IsOpen = true;
         }
         else if (result.Outcome == ActivationOutcome.Failed)
-            ShowNotice(result.Message ?? "应用未能打开。");
+            ShowNotice(result.Message ?? "应用未能打开。", autoDismiss: true);
         else
             CloseWithTransition();
     }
 
     private void ShowNotice(string notice, bool autoDismiss = false)
     {
-        _noticeTimer?.Stop();
-        _noticeTimer = null;
+        _timedNotice?.Timer.Stop();
+        _timedNotice = null;
         _notice = notice;
         RefreshDiagnostics();
         if (!autoDismiss) return;
@@ -52,16 +52,21 @@ public partial class LauncherWindow
         { Interval = TimeSpan.FromSeconds(3) };
         timer.Tick += (_, _) =>
         {
-            timer.Stop();
-            if (!ReferenceEquals(_noticeTimer, timer)) return;
-            _noticeTimer = null;
-            // A library refresh may have replaced this success with a persistent status.
-            if (_notice != notice) return;
-            _notice = null;
-            RefreshDiagnostics();
+            if (ReferenceEquals(_timedNotice?.Timer, timer)) DismissTimedNotice();
         };
-        _noticeTimer = timer;
+        _timedNotice = (timer, notice);
         timer.Start();
+    }
+
+    private void DismissTimedNotice()
+    {
+        if (_timedNotice is not { } notice) return;
+        notice.Timer.Stop();
+        _timedNotice = null;
+        // A library refresh may have replaced the timed notice with a persistent status.
+        if (_notice != notice.Message) return;
+        _notice = null;
+        RefreshDiagnostics();
     }
 
     private void CommitEdit(Func<LauncherLayout, LauncherLayout> transform)
@@ -105,7 +110,7 @@ public partial class LauncherWindow
                 if (_services is null) return;
                 var result = _services.Launch.LaunchAsAdministrator(id);
                 if (result.Succeeded) CloseWithTransition();
-                else ShowNotice(result.Message ?? "管理员启动未完成。");
+                else ShowNotice(result.Message ?? "管理员启动未完成。", autoDismiss: result.Failure == LaunchFailureReason.TargetMissing);
             };
             menu.Items.Add(elevated);
             AddMenu(menu, "编辑名称、图标和别名", () => EditEntry(id));

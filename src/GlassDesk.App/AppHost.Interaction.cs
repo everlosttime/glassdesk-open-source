@@ -1,4 +1,7 @@
 using System.IO;
+using System.ComponentModel;
+using GlassDesk.Core.Storage;
+using GlassDesk.AppServices;
 using Microsoft.Win32;
 using System.Windows;
 using System.Windows.Threading;
@@ -52,7 +55,7 @@ internal sealed partial class AppHost
 
         _launcher.NavigationAvailabilityChanged += OnLauncherNavigationAvailabilityChanged;
         _interaction.SetLauncherAvailability(_launcher.IsVisible, _launcher.CanNavigatePages);
-        var error = _interaction.Initialize();
+        var error = _interaction.Initialize(StageManagerIsEnabled);
         if (error is not null) ReportInteractionError(error);
         else if (_interaction.InitializationWarning is { } warning) ReportInteractionError(warning);
         else
@@ -76,6 +79,25 @@ internal sealed partial class AppHost
         ApplyDisplayRuntimeSettings(_data!.Settings.Current.Display);
         _interaction.RefreshDisplays();
         return null;
+    }
+
+    private void OnDesktopNoteAvailabilityChanged(bool available)
+    {
+        if (_interaction?.RefreshDesktopNoteShortcut(available) is { } warning) ReportInteractionError(warning);
+    }
+
+    private async Task NewDesktopNoteAsync()
+    {
+        if (_data?.Plugins is not { } plugins) return;
+        try
+        {
+            await DesktopNoteShortcutLauncher.RequestAsync(plugins);
+        }
+        catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException
+            or StorageException or NotSupportedException or Win32Exception)
+        {
+            ReportInteractionError("无法新建桌面便签：" + error.Message);
+        }
     }
 
     private void ApplyDisplayRuntimeSettings(DisplaySettings display)
@@ -122,6 +144,9 @@ internal sealed partial class AppHost
                 break;
             case InputAction.SelectStageWindow:
                 ToggleStageWindowSelection();
+                break;
+            case InputAction.NewDesktopNote:
+                _ = NewDesktopNoteAsync();
                 break;
         }
     }
@@ -232,6 +257,7 @@ internal sealed partial class AppHost
             _launcher.NavigationAvailabilityChanged -= OnLauncherNavigationAvailabilityChanged;
         if (_settings is not null)
         {
+            _settings.DesktopNoteAvailabilityChanged -= OnDesktopNoteAvailabilityChanged;
             _settings.DataRestored -= OnSettingsDataRestored;
             _settings.UserDataDeletionRequested -= OnSettingsUserDataDeletionRequested;
             _settings.UninstallRequested -= OnSettingsUninstallRequested;

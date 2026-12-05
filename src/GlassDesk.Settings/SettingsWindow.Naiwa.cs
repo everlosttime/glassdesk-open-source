@@ -2,22 +2,19 @@ using System.Windows;
 using System.Windows.Controls;
 using GlassDesk.Core.Models.Settings;
 using GlassDesk.UI.Theming;
-using Microsoft.Win32;
 
 namespace GlassDesk.Settings;
 
 public partial class SettingsWindow
 {
     private bool _loadingNaiwaControls;
+    private bool _naiwaPluginAvailable;
     private int _lastAudibleNaiwaVolume = 100;
 
-    public Func<Task<string?>>? PrepareNaiwaAsync { get; set; }
-    public Func<bool>? CanEnableNaiwa { get; set; }
-    public Func<string, Task<string?>>? ImportNaiwaAssetsAsync { get; set; }
-    public Func<bool>? HasImportedNaiwaAssets { get; set; }
-    public Func<Task<(bool AssetsReady, string Status)>>? RemoveNaiwaAssetsAsync { get; set; }
+    public bool NaiwaRuntimeAvailable { get; set; } = true;
     public Func<string, string?>? RunNaiwaAction { get; set; }
     public event EventHandler? NaiwaSettingsChanged;
+    public event Action<bool>? NaiwaPluginAvailabilityChanged;
 
     public void ShowNaiwaStatus(string? status)
     {
@@ -25,28 +22,19 @@ public partial class SettingsWindow
         NaiwaStatus.Visibility = string.IsNullOrEmpty(status) ? Visibility.Collapsed : Visibility.Visible;
     }
 
-    public void RefreshNaiwaAssetControls()
+    private void SetNaiwaPluginAvailability(bool available, bool enableOnImport = false)
     {
-        var canEnable = CanEnableNaiwa?.Invoke() == true;
-        var wasLoading = _loadingNaiwaControls;
-        _loadingNaiwaControls = true;
-        try
+        if (_naiwaPluginAvailable == available) return;
+        _naiwaPluginAvailable = available;
+        if (available && enableOnImport && _dataStore?.Settings.Current is { } current
+            && !current.Appearance.NaiwaEnabled)
         {
-            NaiwaEnabledCheck.IsEnabled = canEnable;
-            NaiwaEnabledCheck.IsChecked = canEnable && _dataStore?.Settings.Current.Appearance.NaiwaEnabled == true;
-            NaiwaRemoveButton.IsEnabled = RemoveNaiwaAssetsAsync is not null && HasImportedNaiwaAssets?.Invoke() == true;
+            var snapshot = SettingsPageEditor.Clone(current);
+            current.Appearance.NaiwaEnabled = true;
+            SaveNaiwaPageSnapshot(snapshot);
         }
-        finally
-        {
-            _loadingNaiwaControls = wasLoading;
-        }
-    }
-
-    private void SetNaiwaControlsBusy(bool busy)
-    {
-        SettingsScroll.IsEnabled = SettingsPageList.IsEnabled = !busy;
-        if (busy) ResetPageButton.IsEnabled = false;
-        else UpdateResetPageButton();
+        LoadNaiwaControls();
+        NaiwaPluginAvailabilityChanged?.Invoke(available);
     }
 
     private void LoadNaiwaControls()
@@ -57,7 +45,8 @@ public partial class SettingsWindow
         {
             var current = data.Settings.Current;
             var options = current.NaiwaOptions ?? new NaiwaOptions();
-            RefreshNaiwaAssetControls();
+            NaiwaEnabledCheck.IsEnabled = _naiwaPluginAvailable && NaiwaRuntimeAvailable;
+            NaiwaEnabledCheck.IsChecked = _naiwaPluginAvailable && current.Appearance.NaiwaEnabled;
             NaiwaScaleSlider.Value = options.Scale;
             NaiwaVolumeSlider.Value = options.Volume;
             NaiwaSoundCheck.IsChecked = options.Sound;
@@ -69,105 +58,25 @@ public partial class SettingsWindow
         {
             _loadingNaiwaControls = false;
         }
+        UpdatePluginRuntimeLabels();
     }
 
-    private async void OnNaiwaEnabledChanged(object sender, RoutedEventArgs e)
+    private void OnNaiwaEnabledChanged(object sender, RoutedEventArgs e)
     {
-        if (_loadingNaiwaControls || _dataStore is not { } data) return;
+        if (_loadingNaiwaControls || !_naiwaPluginAvailable || !NaiwaRuntimeAvailable || _dataStore is not { } data)
+            return;
 
         var enabled = NaiwaEnabledCheck.IsChecked == true;
         if (enabled == data.Settings.Current.Appearance.NaiwaEnabled) return;
-        if (enabled)
-        {
-            SetNaiwaControlsBusy(true);
-            string? error;
-            try
-            {
-                // Let input callers return before validating the installed component.
-                await System.Windows.Threading.Dispatcher.Yield();
-                if (!ReferenceEquals(_dataStore, data) || Dispatcher.HasShutdownStarted) return;
-                error = PrepareNaiwaAsync is { } prepare ? await prepare() : "奶蛙组件不可用。";
-            }
-            finally
-            {
-                if (ReferenceEquals(_dataStore, data)) SetNaiwaControlsBusy(false);
-            }
-            if (!ReferenceEquals(_dataStore, data) || Dispatcher.HasShutdownStarted) return;
-            if (error is not null)
-            {
-                LoadNaiwaControls();
-                ShowNaiwaStatus(error);
-                return;
-            }
-        }
 
         var snapshot = SettingsPageEditor.Clone(data.Settings.Current);
         data.Settings.Current.Appearance.NaiwaEnabled = enabled;
         SaveNaiwaPageSnapshot(snapshot);
     }
 
-    private async void OnNaiwaImportClick(object sender, RoutedEventArgs e)
-    {
-        if (_dataStore is not { } data || ImportNaiwaAssetsAsync is not { } import) return;
-        var picker = new OpenFileDialog
-        {
-            Title = "选择官方奶蛙素材包",
-            Filter = "奶蛙素材包 (*.zip)|*.zip",
-        };
-        if (picker.ShowDialog(this) != true) return;
-
-        SetNaiwaControlsBusy(true);
-        ShowNaiwaStatus("正在校验并导入素材包…");
-        try
-        {
-            var status = await import(picker.FileName);
-            if (!ReferenceEquals(_dataStore, data) || Dispatcher.HasShutdownStarted) return;
-            ShowNaiwaStatus(status ?? (data.Settings.Current.Appearance.NaiwaEnabled
-                ? "素材包已导入。" : "素材包已导入。现在可以启用黄色回收站。"));
-        }
-        finally
-        {
-            if (ReferenceEquals(_dataStore, data))
-            {
-                RefreshNaiwaAssetControls();
-                SetNaiwaControlsBusy(false);
-            }
-        }
-    }
-
-    private async void OnNaiwaRemoveClick(object sender, RoutedEventArgs e)
-    {
-        if (_dataStore is not { } data || RemoveNaiwaAssetsAsync is not { } remove
-            || HasImportedNaiwaAssets?.Invoke() != true) return;
-
-        SetNaiwaControlsBusy(true);
-        ShowNaiwaStatus("正在移除素材包…");
-        try
-        {
-            var (assetsReady, status) = await remove();
-            if (!ReferenceEquals(_dataStore, data) || Dispatcher.HasShutdownStarted) return;
-            if (!assetsReady && data.Settings.Current.Appearance.NaiwaEnabled)
-            {
-                var snapshot = SettingsPageEditor.Clone(data.Settings.Current);
-                data.Settings.Current.Appearance.NaiwaEnabled = false;
-                SaveNaiwaPageSnapshot(snapshot);
-                LoadNaiwaControls();
-            }
-            ShowNaiwaStatus(status);
-        }
-        finally
-        {
-            if (ReferenceEquals(_dataStore, data))
-            {
-                RefreshNaiwaAssetControls();
-                SetNaiwaControlsBusy(false);
-            }
-        }
-    }
-
     private void OnNaiwaOptionsChanged(object sender, RoutedEventArgs e)
     {
-        if (_loadingNaiwaControls || _dataStore is not { } data) return;
+        if (_loadingNaiwaControls || !_naiwaPluginAvailable || _dataStore is not { } data) return;
         var current = data.Settings.Current;
         var snapshot = SettingsPageEditor.Clone(current);
         current.NaiwaOptions = new NaiwaOptions
@@ -186,6 +95,7 @@ public partial class SettingsWindow
     {
         SavePageSnapshot(snapshot, "回收站", NaiwaSettingsStatus);
         SyncNaiwaAppearance();
+        UpdatePluginRuntimeLabels();
     }
 
     private void SyncNaiwaAppearance()

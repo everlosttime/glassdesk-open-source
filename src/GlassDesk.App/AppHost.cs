@@ -146,7 +146,7 @@ internal sealed partial class AppHost : IDisposable
         if (!InitializeLibraryCommandBroker()) return StartupOutcome.UserDataLeaseUnavailable;
         _data = new GlassDeskDataStore(AppPaths.ForCurrentUser());
         _loadReport = _data.LoadAll();
-        LoadNaiwaOptions();
+        InitializeNaiwaPlugin();
         _backdropDiagnostics = GlassDesk.UI.BackdropRecovery.BeginAutomaticDiagnostics(_data.Paths.LogDirectory);
 
         // 应用服务（导入、启动、图标、失效复查）在这里建一次，
@@ -180,8 +180,8 @@ internal sealed partial class AppHost : IDisposable
         CreateWindows();
         InitializeDefaultAutostart();
         InitializePerformanceCoordinator();
-        InitializeInteractionController();
         InitializeStageManager();
+        InitializeInteractionController();
         InitializeNearby();
         InitializeLauncherAutoOrganization();
         InitializeNativeRenderTest();
@@ -514,17 +514,23 @@ internal sealed partial class AppHost : IDisposable
         var gameSleep = new MenuItem { Header = "游戏休眠", IsCheckable = true, IsChecked = RuntimeManualGameSleep };
         gameSleep.Click += (_, _) => SetManualGameSleep(gameSleep.IsChecked);
         menu.Items.Add(gameSleep);
-        var stage = new MenuItem { Header = "台前调度（测试版）", IsCheckable = true, IsChecked = _data?.Settings.Current.StageManagerEnabled == true };
-        stage.Click += (_, _) =>
+        if (_stageManagerProfile is not null)
         {
-            var status = SetStageManagerEnabled(stage.IsChecked);
-            _settings?.LoadStageManagerControl(status);
-            if (status is not null) ReportInteractionError(status);
-        };
-        menu.Items.Add(stage);
-        var selectStage = CreateMenuItem("选择台前调度窗口（测试版）…", ToggleStageWindowSelection);
-        selectStage.InputGestureText = _data?.Settings.Current.Shortcuts.SelectStageWindow.Describe() ?? "";
-        menu.Items.Add(selectStage);
+            var stage = new MenuItem { Header = "前台调度（测试版）", IsCheckable = true, IsChecked = StageManagerIsEnabled };
+            stage.Click += (_, _) =>
+            {
+                var status = SetStageManagerEnabled(stage.IsChecked);
+                _settings?.LoadStageManagerControl(status);
+                if (status is not null) ReportInteractionError(status);
+            };
+            menu.Items.Add(stage);
+            if (StageManagerIsEnabled)
+            {
+                var selectStage = CreateMenuItem("选择前台调度窗口（测试版）…", ToggleStageWindowSelection);
+                selectStage.InputGestureText = _data?.Settings.Current.Shortcuts.SelectStageWindow.Describe() ?? "";
+                menu.Items.Add(selectStage);
+            }
+        }
         menu.Items.Add(new Separator());
         menu.Items.Add(CreateMenuItem("设置…", ShowSettings));
         menu.Items.Add(CreateMenuItem("打开数据文件夹", OpenDataFolder));

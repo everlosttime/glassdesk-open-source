@@ -20,4 +20,17 @@ public sealed class StageWindowShortcutTests
         Assert.Contains(HotkeyText.Bindings(settings.Shortcuts), binding =>
             binding.Action == InputAction.SelectStageWindow && binding.Definition == settings.Shortcuts.SelectStageWindow);
     }
+
+    [Fact]
+    public void ResettingTheShortcutPageKeepsPluginBindings()
+    {
+        var settings = new GlassDeskSettings();
+        settings.Shortcuts.SelectStageWindow = new() { Enabled = true, Key = "F9" };
+        settings.Shortcuts.NewDesktopNote = new() { Enabled = true, Key = "F10" };
+
+        var reset = SettingsPageEditor.ResetPage(settings, "快捷操作");
+
+        Assert.Equal("F9", reset.Shortcuts.SelectStageWindow.Describe());
+        Assert.Equal("F10", reset.Shortcuts.NewDesktopNote.Describe());
+    }
 }

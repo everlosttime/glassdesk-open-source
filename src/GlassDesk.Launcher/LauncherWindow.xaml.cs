@@ -56,7 +56,7 @@ public partial class LauncherWindow : GlassWindow
     public event EventHandler? NavigationAvailabilityChanged;
     public bool CanNavigatePages => IsVisible && !_imeComposing && !_transformActive
         && _keepOpenWhileModalCount == 0 && !_filterTransitionActive && _filterPressedChip is null
-        && _view.OpenGroupId is null && _displayedFolderId is null;
+        && _view.OpenGroupId is null && _displayedFolderId is null && !CapsuleFlyout.IsOpen;
 
     public LauncherWindow()
     {
@@ -68,7 +68,12 @@ public partial class LauncherWindow : GlassWindow
         GlassSurface.ReuseSceneQueriesWithinTurn = Environment.GetEnvironmentVariable("GLASSDESK_LAUNCHER_SCENE_REUSE") == "1";
         GlassSurface.ValidateSceneDuringPaint = Environment.GetEnvironmentVariable("GLASSDESK_LAUNCHER_DEFER_PAINT_SCENE_CHECKS") != "1";
         GlassSurface.RequireFreshRetainedReveal = _retainRevealGrid;
-        Closed += (_, _) => { DisposeUnifiedTransition(); StopFilterTransition(); _noticeTimer?.Stop(); CancelDrag(); ResetFolderPresentation(); StopPageSlide(); _iconLoader.Dispose(); };
+        CapsuleFlyout.OpenChanged += (_, _) =>
+        {
+            _unifiedContentRevision++;
+            NavigationAvailabilityChanged?.Invoke(this, EventArgs.Empty);
+        };
+        Closed += (_, _) => { DisposeUnifiedTransition(); StopFilterTransition(); _timedNotice?.Timer.Stop(); CancelDrag(); ResetFolderPresentation(); StopPageSlide(); _iconLoader.Dispose(); };
         PageViewport.SizeChanged += (_, _) => { if (_filterTransitionActive) RenderTiles(); StopPageSlide(); };
         Deactivated += OnLauncherDeactivated;
         IsVisibleChanged += OnVisibilityChanged;
@@ -169,6 +174,7 @@ public partial class LauncherWindow : GlassWindow
         if (_transformActive) AbortContainerTransform();
         if (_panelPixelBounds.Width > 0 && (_panelPixelBounds != rect || _panelDipPerPixel != dipPerPixel))
         {
+            ResetCapsuleFlyout();
             // A previous path belongs to its physical bounds AND its DPI mapping.
             // Fall back to a settled panel rather than replay stale screen coordinates.
             _hasTransformPath = false;
@@ -316,6 +322,8 @@ public partial class LauncherWindow : GlassWindow
         NavigationAvailabilityChanged?.Invoke(this, EventArgs.Empty);
         if (e.NewValue is false)
         {
+            ResetCapsuleFlyout();
+            DismissTimedNotice();
             StopFilterTransition();
             StopPageSlide();
             _preparedForShow = false;
@@ -333,4 +341,6 @@ public partial class LauncherWindow : GlassWindow
                 Dispatcher.BeginInvoke(() => SearchBox.Focus(), System.Windows.Threading.DispatcherPriority.Input);
         }
     }
+
+    private void ResetCapsuleFlyout() => CapsuleFlyout.Reset();
 }

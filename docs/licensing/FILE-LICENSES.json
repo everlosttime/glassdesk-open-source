@@ -1,7 +1,7 @@
 {
-  "version": "1.8.4",
-  "originalCommit": "14853d826dcb2a186092ddd33301b10712fd63f6",
-  "previousPublicBaseline": "bb3f260d099d0ce3a019817e187fed8f33eee0f6",
+  "version": "1.8.8",
+  "originalCommit": "ea94414e3348dc0070ea512e882498f145953993",
+  "previousPublicBaseline": "6ed7982fa24d0cd28f7538c58c5b13c67b0b2662",
   "historicalApacheBaseline": "c825c9dad718f22900b24b255f73ddb4989d347d",
   "note": "Scope labels identify eligible ORIGINAL changes only. Existing Apache grants and third-party rights are preserved. A changed file may contain inherited Apache portions; the whole file is not exclusively relicensed. Byte matches do not prove ownership, and third-party notices take precedence. Hashes describe canonical exported bytes before platform-specific Git checkout line endings.",
   "variant": "full-product-source",
@@ -36,17 +36,17 @@
     {
       "path": "CONTRIBUTING.md",
       "sourceGitBlob": null,
-      "publicGitBlob": "80c132a2de94a227c3752e35111f7ea596c31da8",
-      "sha256": "fcceb041c41b1cbae18e623a42d812a99f78f2ff0bba83c8e7b28808478d0a13",
+      "publicGitBlob": "d2ad791af30f3adcaef47d3532c789f46e20cdb6",
+      "sha256": "525617622106408ccbbddd3a347929b5c783b577b6c072aafcaf42e57bd5cf5b",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
     },
     {
       "path": "Directory.Build.props",
-      "sourceGitBlob": "b116ffcce4024a132a174631d2e076d2ad5bedc2",
-      "publicGitBlob": "b116ffcce4024a132a174631d2e076d2ad5bedc2",
-      "sha256": "e0a5c62251552282fba1c3dec7dc423165c4c4ec2279bdc47dad568ad04f64c3",
+      "sourceGitBlob": "cd81c2d78381e81a0a8b09d39326888a43311383",
+      "publicGitBlob": "cd81c2d78381e81a0a8b09d39326888a43311383",
+      "sha256": "dda4ff804342472c231f306c99396aa031de17a48a4c32ac87d25ac34079a23d",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -81,8 +81,8 @@
     {
       "path": "LICENSE",
       "sourceGitBlob": null,
-      "publicGitBlob": "3e96985ece89d4ddb927ba87f08b6a8d5c73d35b",
-      "sha256": "1adff8da0a522baba914952884e7ca93c78c10d960f5fcafd7995f9272914e82",
+      "publicGitBlob": "eabcf8b8c8919d13f65ab7d404dee85537c3bd2f",
+      "sha256": "b6b770fcb89084348025a48479c46d0145e6e95e5c4662067b08015f88bde5d2",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -99,8 +99,8 @@
     {
       "path": "README.md",
       "sourceGitBlob": null,
-      "publicGitBlob": "f54329036e0a052b5623b50da7f51c802fe15568",
-      "sha256": "707394c6e7fbe0a182e34aa69f51898fd7b9ff8109569fb31c8aab10a89bf4b0",
+      "publicGitBlob": "0bf4fa31bb7b6ff8efe4cda4bd596c9ac5d350fa",
+      "sha256": "0f66c9f03047722a4ebd78c1d5d920d318e9b3e0f3fc260b9bbc1c6df74bceaa",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -230,6 +230,15 @@
       "licenseScope": "historical-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "historical-apache"
+    },
+    {
+      "path": "build/New-NaiwaPlugin.ps1",
+      "sourceGitBlob": "87b6df8caf5d206afe4a8d1298e2e65e9d7b5da5",
+      "publicGitBlob": "87b6df8caf5d206afe4a8d1298e2e65e9d7b5da5",
+      "sha256": "77f6a1a6a9c35d027fc574771140626b5eb8057cf3b68ed8c4a2102b16feb592",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
     },
     {
       "path": "build/Observe-LauncherMemoryLifecycle.ps1",
@@ -700,6 +709,150 @@
       "previousPublicScope": "AGPL-3.0-only-independent-component-upstream-notices-retained"
     },
     {
+      "path": "contrib/DesktopNotes/AppearanceMorph.cs",
+      "sourceGitBlob": "427f5cdb73a0bbde1f5db44647efd7bf6c176a45",
+      "publicGitBlob": "427f5cdb73a0bbde1f5db44647efd7bf6c176a45",
+      "sha256": "9280c1186ca1a9afd0a473d54d22451daf1156c3515ecc903c78efd17628bbc8",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "contrib/DesktopNotes/AppearanceWindow.Morph.cs",
+      "sourceGitBlob": "3eaa00a1e90946aad2b7f7357f66edaa59a5359e",
+      "publicGitBlob": "3eaa00a1e90946aad2b7f7357f66edaa59a5359e",
+      "sha256": "622cec0f1dfedac85b7640241829a69b70e4b4b027f82b37a241e477b03bffc0",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "contrib/DesktopNotes/AppearanceWindow.xaml",
+      "sourceGitBlob": "557c0bb5094bae8d4baa3bdcfb477e8c591c8870",
+      "publicGitBlob": "557c0bb5094bae8d4baa3bdcfb477e8c591c8870",
+      "sha256": "ea350ae018075641f360d64e6a1f0f7516be2c517dc9579f3522c151c32f4b12",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "contrib/DesktopNotes/AppearanceWindow.xaml.cs",
+      "sourceGitBlob": "b1d5258ad6d5450f63e3ff6a5bce1d626130fa78",
+      "publicGitBlob": "b1d5258ad6d5450f63e3ff6a5bce1d626130fa78",
+      "sha256": "8c8b97fed504981682c9ac5d2d5987ae8e52f2168938572eb79f496a47e528b4",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "contrib/DesktopNotes/ButtonMotion.cs",
+      "sourceGitBlob": "1e897dbbdaa910a0c94939b03851cebb9ffe1fcb",
+      "publicGitBlob": "1e897dbbdaa910a0c94939b03851cebb9ffe1fcb",
+      "sha256": "05ae25b193042d5962166e24e05579e04623b1f21c4cc4b9e31b4b408ba6ac92",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "contrib/DesktopNotes/GlassDesk.DesktopNotes.csproj",
+      "sourceGitBlob": "6ca8fd08bf21e36780041f38ff763a7ee3a504de",
+      "publicGitBlob": "6ca8fd08bf21e36780041f38ff763a7ee3a504de",
+      "sha256": "c093c40e07145f377ca7d7c5a20a30707c130ccf1dbbdf8eb797c521ea873e32",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "contrib/DesktopNotes/NativeWindow.cs",
+      "sourceGitBlob": "75e39025af708776ef89f63ae7f298d820e29398",
+      "publicGitBlob": "75e39025af708776ef89f63ae7f298d820e29398",
+      "sha256": "942ae2d8143600a2cad34fb6e98c679289824b9e49b944ce01d29872fad6f887",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "contrib/DesktopNotes/NoteButtonChrome.cs",
+      "sourceGitBlob": "00d411a1e59023080aa63aba42b6fd01fae89609",
+      "publicGitBlob": "00d411a1e59023080aa63aba42b6fd01fae89609",
+      "sha256": "50397945e07696a66278d0617fe073cc6e1b1a3862957402dc9eddeee548e35a",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "contrib/DesktopNotes/NoteWindow.xaml",
+      "sourceGitBlob": "2db900fc9107debdcf086c64ea9f5b1766604d05",
+      "publicGitBlob": "2db900fc9107debdcf086c64ea9f5b1766604d05",
+      "sha256": "dc44dc6400b42f0e9ab15cbdbfada4dd62fd361f5977fff930c94363537b6666",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "contrib/DesktopNotes/NoteWindow.xaml.cs",
+      "sourceGitBlob": "f0a97194b5557e759204a8bcf54df8089fadbbe0",
+      "publicGitBlob": "f0a97194b5557e759204a8bcf54df8089fadbbe0",
+      "sha256": "d67a93a94408f1651384e1cb0acefcb9be047cabd26158945bd8264e2a70c5d1",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "contrib/DesktopNotes/NotesData.cs",
+      "sourceGitBlob": "ed98187020d4e3f34dd5cf82597a48c3b163c828",
+      "publicGitBlob": "ed98187020d4e3f34dd5cf82597a48c3b163c828",
+      "sha256": "e642f96086307304f76c464afc05e1fa50f5e038b8ebf5667df87870401a8bad",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "contrib/DesktopNotes/Program.cs",
+      "sourceGitBlob": "2d66ed757a7ad45ab70bd2d54e536c7fd8cd764c",
+      "publicGitBlob": "2d66ed757a7ad45ab70bd2d54e536c7fd8cd764c",
+      "sha256": "0e9e0d8a86aaab94755f64a90b16183720ee972908ef0bf4934293fdb5c4074d",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "contrib/DesktopNotes/README.md",
+      "sourceGitBlob": "c39ec1bad5264f96865c3c58efc149e4c6cc574b",
+      "publicGitBlob": "c39ec1bad5264f96865c3c58efc149e4c6cc574b",
+      "sha256": "cbcf8dc9d926adf13041252eed47528a8715f88e666d882ac01167681660992d",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "contrib/DesktopNotes/Theme.xaml",
+      "sourceGitBlob": "886cf9bbe5ea7a43a540b427ea7c51d6353ff5e4",
+      "publicGitBlob": "886cf9bbe5ea7a43a540b427ea7c51d6353ff5e4",
+      "sha256": "9317a36638139585db54865023aaed55c0c35feed9463209e4119d55e3b48476",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "contrib/DesktopNotes/app.manifest",
+      "sourceGitBlob": "fe7722e9e820e57a38c57f00a3e19d217cbb0a6e",
+      "publicGitBlob": "fe7722e9e820e57a38c57f00a3e19d217cbb0a6e",
+      "sha256": "28e9abb428da398accb3d87759795b3de32c9a0234ad8f48099b2c0bf750e33a",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "contrib/DesktopNotes/manifest.json",
+      "sourceGitBlob": "1fe793e28a7a307c7f32e2f68bdf49faf33a9242",
+      "publicGitBlob": "1fe793e28a7a307c7f32e2f68bdf49faf33a9242",
+      "sha256": "e6740bf12c8f1974667c9162d14ec6c185ab13be96933bc06d732c9d8fd77280",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
       "path": "contrib/Naiwa/Assets.cs",
       "sourceGitBlob": "de80f36fb72c0493903efb9922c61db79221c77b",
       "publicGitBlob": "de80f36fb72c0493903efb9922c61db79221c77b",
@@ -710,9 +863,9 @@
     },
     {
       "path": "contrib/Naiwa/CrowdWindow.cs",
-      "sourceGitBlob": "8bda865448e1bea87e68461c40ec0dd06129a45b",
-      "publicGitBlob": "8bda865448e1bea87e68461c40ec0dd06129a45b",
-      "sha256": "f97a824d07e353a39c9769eb10238d9299c65e79b2924ef9eae4aa668fa085be",
+      "sourceGitBlob": "9305fddfab5c89f13f4093516f8f8bf06d54ef49",
+      "publicGitBlob": "9305fddfab5c89f13f4093516f8f8bf06d54ef49",
+      "sha256": "f37461c5bdc70dc8074904916bfca7060a39b22e41cd3ee19ff62158653ff8bd",
       "licenseScope": "MIT-upstream-retained",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "MIT-upstream-retained"
@@ -836,9 +989,9 @@
     },
     {
       "path": "contrib/Naiwa/NOTICE.txt",
-      "sourceGitBlob": "ef7fb02b42ac59fb5ba70369f99fd292e13f04cb",
-      "publicGitBlob": "ef7fb02b42ac59fb5ba70369f99fd292e13f04cb",
-      "sha256": "766e774dbe2923390cc993a7b65a43ef1a5a93dcf7d767cd2acfa25ba1d21f9a",
+      "sourceGitBlob": "da312fca5f5cbb877dba8f1d40b7d5ca9d6a0f2d",
+      "publicGitBlob": "da312fca5f5cbb877dba8f1d40b7d5ca9d6a0f2d",
+      "sha256": "cf2d74cc1aee87dca64fd2e19d0f69351238e08a857080c3a37748dc0608c29f",
       "licenseScope": "MIT-upstream-retained",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "MIT-upstream-retained"
@@ -854,9 +1007,9 @@
     },
     {
       "path": "contrib/Naiwa/PetWindow.cs",
-      "sourceGitBlob": "2beafe5207c0c59804ff16930c924a6aa4cef3cc",
-      "publicGitBlob": "2beafe5207c0c59804ff16930c924a6aa4cef3cc",
-      "sha256": "bafc5507fa481d901f66d8ce9893a5ff4f679553819a50b94899f7ac2a5fd6c4",
+      "sourceGitBlob": "cc2e829a9f5f14cf7e0c2053d2539feb0007ca0d",
+      "publicGitBlob": "cc2e829a9f5f14cf7e0c2053d2539feb0007ca0d",
+      "sha256": "612d1570de65abd193ea58e3365a72c202d5e5b8ce1ec502e07b355f5c81b9cb",
       "licenseScope": "MIT-upstream-retained",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "MIT-upstream-retained"
@@ -908,9 +1061,9 @@
     },
     {
       "path": "contrib/Naiwa/UPSTREAM.md",
-      "sourceGitBlob": "83509435f644dcf8f7b000415484258901633190",
-      "publicGitBlob": "83509435f644dcf8f7b000415484258901633190",
-      "sha256": "41a286ca5c7e784c784e2fd30dcb5dd8f7ea89ed1992f2820b0e9df87424983f",
+      "sourceGitBlob": "1162bb01076138b4639fe128222101f52f9626f5",
+      "publicGitBlob": "1162bb01076138b4639fe128222101f52f9626f5",
+      "sha256": "90f07eef6d7da46b3df3704e623fbf284b90d90364778594c994e0de65327114",
       "licenseScope": "MIT-upstream-retained",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "MIT-upstream-retained"
@@ -934,6 +1087,24 @@
       "previousPublicScope": "MIT-upstream-retained"
     },
     {
+      "path": "contrib/StageManager/manifest.json",
+      "sourceGitBlob": "1b7a0084e807a364231a8dcfbe1fda9f43c7d035",
+      "publicGitBlob": "1b7a0084e807a364231a8dcfbe1fda9f43c7d035",
+      "sha256": "00563d6df2e56058eb6f9e570bedefb0f5a766cb69ef1bb491fae70e0e01dd6d",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "contrib/StageManager/stage-manager.json",
+      "sourceGitBlob": "8d37a3be11509318b1a4b5f175ffaa93dcb5f4c2",
+      "publicGitBlob": "8d37a3be11509318b1a4b5f175ffaa93dcb5f4c2",
+      "sha256": "6c833164171bbe33a479e96c78487f112f9900edcf0c115646523fa76b589ac0",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
       "path": "contrib/desktop-experience-v1.4.3/README.md",
       "sourceGitBlob": "45bc1edbcf283c04188ebb734112fa76057454ae",
       "publicGitBlob": "45bc1edbcf283c04188ebb734112fa76057454ae",
@@ -954,8 +1125,8 @@
     {
       "path": "docs/LICENSING.md",
       "sourceGitBlob": null,
-      "publicGitBlob": "1d765929dd6b0bfcc65a6ede09debb7aa6f9a8d0",
-      "sha256": "54f64ce91f1e14a514ec5022a759f9a81416caa405f7c82a73909bacd301ef1a",
+      "publicGitBlob": "3383c1d9bca9a2e006551156159f98e66b1f3767",
+      "sha256": "4fa7592ec830869fa85e096ede75c8c5a91056291530db03fd4eb70fa184ed5f",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
@@ -1003,6 +1174,15 @@
       "sha256": "add2891cba5967f38f27c054b267f0843fc5f6188ebee78057ea6ed95c7c1c19",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
+      "previousPublicScope": "original-addition-noncommercial"
+    },
+    {
+      "path": "docs/Release-notes-v1.8.8-public.md",
+      "sourceGitBlob": null,
+      "publicGitBlob": "b11a5ff0dece736d5e8a486f3031f433c26b6e0a",
+      "sha256": "301c67fa499c5587815b4aef8f7a80c970c9cf5957dea9d0f50d5157d59ceda8",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
       "previousPublicScope": null
     },
     {
@@ -1013,6 +1193,33 @@
       "licenseScope": "third-party-notice-see-file",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "third-party-notice-see-file"
+    },
+    {
+      "path": "docs/examples/launcher-rules/manifest.json",
+      "sourceGitBlob": "d2642d39593cd1559572436e6381610b1a99cd57",
+      "publicGitBlob": "d2642d39593cd1559572436e6381610b1a99cd57",
+      "sha256": "01d22cf45dee8ad138af3e267bc4d47fc45a2af88ea451108511dc4eda4220b7",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "docs/examples/launcher-rules/rules.json",
+      "sourceGitBlob": "4d6cea9873ec61833ffb219ad223cbcd716d254e",
+      "publicGitBlob": "4d6cea9873ec61833ffb219ad223cbcd716d254e",
+      "sha256": "34b3904b539f1aedbcf4f1bb7af6b4e44fd7372fdee7b03cb1ebd32b0eb3487d",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "docs/plugins.md",
+      "sourceGitBlob": "1058fd54b53daed0f67e01207d0f1168b29a5b60",
+      "publicGitBlob": "1058fd54b53daed0f67e01207d0f1168b29a5b60",
+      "sha256": "c7209dcb4faf38b20a6b512eb4737e6af594e435675cf9f8553b946a7e88f3b5",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
     },
     {
       "path": "docs/third-party/android-liquid-glass/LICENSE",
@@ -1358,9 +1565,9 @@
     },
     {
       "path": "packaging/GlassDesk.iss",
-      "sourceGitBlob": "fdd910dcdca3a41b3ac56694ebe043c17fa0f27f",
-      "publicGitBlob": "fdd910dcdca3a41b3ac56694ebe043c17fa0f27f",
-      "sha256": "fb09584e209c2dd36808f7a0f1df2670404fd91e624b08c84d42e88342e4c26a",
+      "sourceGitBlob": "13d2fdb416036ca0b73609000edb14952fe7296b",
+      "publicGitBlob": "13d2fdb416036ca0b73609000edb14952fe7296b",
+      "sha256": "295dd693bda57a54f327909f6bbeeb0b3407f429405c787f8c1de610170aa389",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
@@ -1376,9 +1583,9 @@
     },
     {
       "path": "packaging/RELEASE-NOTES.md",
-      "sourceGitBlob": "1ab632cc2f4572edc18e076913e607e778a53fec",
-      "publicGitBlob": "1ab632cc2f4572edc18e076913e607e778a53fec",
-      "sha256": "d8ad3d3d2a62b95567633cfb40ca9884fb4a83da8f89dd3e312665f7c70787fd",
+      "sourceGitBlob": "73a789c10315864124f6c5eff324bce7cf4bea8e",
+      "publicGitBlob": "73a789c10315864124f6c5eff324bce7cf4bea8e",
+      "sha256": "196c1316c5d3404615628d3e8865f4c2b7d6c4496c1ff4231a71aad386594be6",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
@@ -1457,9 +1664,9 @@
     },
     {
       "path": "packaging/release.json",
-      "sourceGitBlob": "6cd5a2cfdc76d143e54f4d6cff0ca23fe46fa743",
-      "publicGitBlob": "6cd5a2cfdc76d143e54f4d6cff0ca23fe46fa743",
-      "sha256": "67eff40176a3f5a371907b0e16a54de60d588190e8c9457a60572e13c79bcd4d",
+      "sourceGitBlob": "9114e6b89435326a8d02043adea7d3876f1a9838",
+      "publicGitBlob": "9114e6b89435326a8d02043adea7d3876f1a9838",
+      "sha256": "9b2a6202c0af1585e9082160fe1930ea967569c74386e8609b6b39358486649b",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
@@ -1520,9 +1727,9 @@
     },
     {
       "path": "src/GlassDesk.App/AppHost.Interaction.cs",
-      "sourceGitBlob": "f01fce2b9eecb9541fb3078191715e38a9d7fd8a",
-      "publicGitBlob": "f01fce2b9eecb9541fb3078191715e38a9d7fd8a",
-      "sha256": "5fcfb698393ccb6744b0ff0b19d771278c34aaaf3976489ba3b25702c34c23a6",
+      "sourceGitBlob": "95a2a19b0be6fe4c6097ee0f3547500522cf159c",
+      "publicGitBlob": "95a2a19b0be6fe4c6097ee0f3547500522cf159c",
+      "sha256": "06bcfdc3c6ff642ae31315c24f6bbbfe744a427589b79b8ae1583a8f43512711",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -1547,18 +1754,18 @@
     },
     {
       "path": "src/GlassDesk.App/AppHost.Maintenance.cs",
-      "sourceGitBlob": "04e1296a6edc972e45729f1a7ee648e0c94fe295",
-      "publicGitBlob": "04e1296a6edc972e45729f1a7ee648e0c94fe295",
-      "sha256": "09663d5d679654ee20ca7f17dd53ff419e727d3a8bd8fcea0b6b6696bed95209",
+      "sourceGitBlob": "ce3be7e968dcb7c7d5e297430007cf26f345c973",
+      "publicGitBlob": "ce3be7e968dcb7c7d5e297430007cf26f345c973",
+      "sha256": "ec80fde3c7da8eacf5fdcd2d3ed2737077e97bb0729671080f517e012f236ef8",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
     },
     {
       "path": "src/GlassDesk.App/AppHost.Naiwa.cs",
-      "sourceGitBlob": "231269adf5be9a39776723d2c2e9ec95722ceaa1",
-      "publicGitBlob": "231269adf5be9a39776723d2c2e9ec95722ceaa1",
-      "sha256": "e546b8880ba8f1315a9ff17c5daeee98fe13ff889517a84e7e2b64ec409f211a",
+      "sourceGitBlob": "dc4eb3cd26f2e4829d70af249d1a583815bd367a",
+      "publicGitBlob": "dc4eb3cd26f2e4829d70af249d1a583815bd367a",
+      "sha256": "f7470fab835eab4df3ccebfef2104a6d4852711efcb730833bdbfb45c38c5285",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
@@ -1592,27 +1799,27 @@
     },
     {
       "path": "src/GlassDesk.App/AppHost.Performance.cs",
-      "sourceGitBlob": "9118c1401a86c7c411554f46d669f62d55c84a66",
-      "publicGitBlob": "9118c1401a86c7c411554f46d669f62d55c84a66",
-      "sha256": "4678d7e83bd15f4e87732bc211e47e309b0f3d319c6d87d3afe066f5e05d1a97",
+      "sourceGitBlob": "c808a6b7da046d6caff7e16cb8b6f449e7b77fb7",
+      "publicGitBlob": "c808a6b7da046d6caff7e16cb8b6f449e7b77fb7",
+      "sha256": "c2e3e7df53fefa8da2d12abd9c13e80b25d04369a7face19622e8dac839a016d",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
     },
     {
       "path": "src/GlassDesk.App/AppHost.Settings.cs",
-      "sourceGitBlob": "df62890169fd4a33d5d5119c3587a9490f1b992b",
-      "publicGitBlob": "df62890169fd4a33d5d5119c3587a9490f1b992b",
-      "sha256": "6558110f69958df3babeda49c4e36adfd95fe5fe901b40c254da4ba73006770c",
+      "sourceGitBlob": "77cd3390498296826d05e4ec2b4ab990fbb938c8",
+      "publicGitBlob": "77cd3390498296826d05e4ec2b4ab990fbb938c8",
+      "sha256": "b459000815471ccf1316040fd125f347af78db8b7977cc204ce14d3b89bdf7a8",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
     },
     {
       "path": "src/GlassDesk.App/AppHost.StageManager.cs",
-      "sourceGitBlob": "ffde4f288e9bd717e210a50c9eff4f6617f1b27b",
-      "publicGitBlob": "ffde4f288e9bd717e210a50c9eff4f6617f1b27b",
-      "sha256": "8abc532145618a5ef47f394a9d3e1039c34b774a10d43f001867fa08b190bc85",
+      "sourceGitBlob": "53bf35e53e2a3604ebdf51f3ce190b067f6e4f0c",
+      "publicGitBlob": "53bf35e53e2a3604ebdf51f3ce190b067f6e4f0c",
+      "sha256": "cea78fee1d9d7969931fe10360210ba099f7fe5b55b21abf9bede01686d8fdc2",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
@@ -1637,18 +1844,18 @@
     },
     {
       "path": "src/GlassDesk.App/AppHost.WindowTopmost.cs",
-      "sourceGitBlob": "6f910c150bf31d6a6b210cdbaa24fee661463dbd",
-      "publicGitBlob": "6f910c150bf31d6a6b210cdbaa24fee661463dbd",
-      "sha256": "1b8b8048f23a793cf1785456710042ae2212e5d22ced89f3ac8f284894b82c47",
+      "sourceGitBlob": "7d48a188677e618ad848e97ddd667b36a5419d2c",
+      "publicGitBlob": "7d48a188677e618ad848e97ddd667b36a5419d2c",
+      "sha256": "163912e75d799d5510b680861b6a39e2f739287b2b47249796e65e3463a944ea",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
     },
     {
       "path": "src/GlassDesk.App/AppHost.cs",
-      "sourceGitBlob": "deb5885d1079b3402e37b8452dd70b971c4cbed0",
-      "publicGitBlob": "deb5885d1079b3402e37b8452dd70b971c4cbed0",
-      "sha256": "573f7a346c431abdb23e73783704e7bb83c8af250997f76b0cd437c99a88b388",
+      "sourceGitBlob": "55425983c8d668ea81d99019fd52e7dd777f1478",
+      "publicGitBlob": "55425983c8d668ea81d99019fd52e7dd777f1478",
+      "sha256": "ed190f523ef46a5ce453e4a64640b0bfe3e26fb33d8e7a1df5e9515969065ab0",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -1700,21 +1907,12 @@
     },
     {
       "path": "src/GlassDesk.App/InteractionController.cs",
-      "sourceGitBlob": "72449b178cbf06447c4f62c81c56b9c550203508",
-      "publicGitBlob": "72449b178cbf06447c4f62c81c56b9c550203508",
-      "sha256": "0247b6c08e214a04f62dfcad1bc3560738868e0a9c6a8a5785ab470b02f9cd1c",
+      "sourceGitBlob": "28c2a09b72f97962637d787124db07ab015b39e9",
+      "publicGitBlob": "28c2a09b72f97962637d787124db07ab015b39e9",
+      "sha256": "290790c5728a0bf71b19af4319390b32c8028c84dd3fa27a2ed6317dd4a1a1f0",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
-    },
-    {
-      "path": "src/GlassDesk.App/NaiwaAssets.cs",
-      "sourceGitBlob": "a28f11a2e9d9d4ba03b94c867acf17c337c92008",
-      "publicGitBlob": "a28f11a2e9d9d4ba03b94c867acf17c337c92008",
-      "sha256": "4381c2db8c020949990547eceddb63c855c7c730e390f65b86360686b6b7fded",
-      "licenseScope": "original-addition-noncommercial",
-      "adaptedForPublicEdition": false,
-      "previousPublicScope": "original-addition-noncommercial"
     },
     {
       "path": "src/GlassDesk.App/NaiwaProcessJob.cs",
@@ -1745,9 +1943,9 @@
     },
     {
       "path": "src/GlassDesk.App/StageManager.cs",
-      "sourceGitBlob": "3f5226840bd4533fba4b2100c7b54a338544f598",
-      "publicGitBlob": "3f5226840bd4533fba4b2100c7b54a338544f598",
-      "sha256": "0df020cc9deadfe1863137ebd4d13e349a63760f6cef6c2617c1f9356b097d8c",
+      "sourceGitBlob": "e412efdef77cb317a79ff014c8f7d0d243b628ce",
+      "publicGitBlob": "e412efdef77cb317a79ff014c8f7d0d243b628ce",
+      "sha256": "565ca127831bb3eba082a0519047bea614809ccf089629ca6d6f9c1f71191f8d",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
@@ -1763,9 +1961,9 @@
     },
     {
       "path": "src/GlassDesk.App/StageOverlay.cs",
-      "sourceGitBlob": "6575abe1bc88ad45301427134ae97842bfbef5b3",
-      "publicGitBlob": "6575abe1bc88ad45301427134ae97842bfbef5b3",
-      "sha256": "ca348809f3585843b59e2cff85b55d09318ebac8aefc521637ec660f94164b85",
+      "sourceGitBlob": "bbab8b0c86589db212f229d88d2d9cb085fb578b",
+      "publicGitBlob": "bbab8b0c86589db212f229d88d2d9cb085fb578b",
+      "sha256": "51c1148564917426ba87eda2eefb8fa1bf4e69c4bf4b8b75ccdb223328622c80",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
@@ -2042,9 +2240,9 @@
     },
     {
       "path": "src/GlassDesk.AppServices/AppServiceHost.cs",
-      "sourceGitBlob": "065100a9f2f2bc03553be7353322e8f0df5bfd7f",
-      "publicGitBlob": "065100a9f2f2bc03553be7353322e8f0df5bfd7f",
-      "sha256": "8cb25af8389f8d2dac7397ffc8e62356759eaec082f5199a0b55572565dcda5e",
+      "sourceGitBlob": "3fd78c6a5845d39d65409e9709450a510205b785",
+      "publicGitBlob": "3fd78c6a5845d39d65409e9709450a510205b785",
+      "sha256": "e4561b0c467d614ebbbefcfe184c007b636923aaff5a4b1210dcf729653a9d08",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -2075,6 +2273,15 @@
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
+    },
+    {
+      "path": "src/GlassDesk.AppServices/DesktopNoteShortcutLauncher.cs",
+      "sourceGitBlob": "59f14524d024945f47ffb9eaabc88f8214c757d9",
+      "publicGitBlob": "59f14524d024945f47ffb9eaabc88f8214c757d9",
+      "sha256": "752d268dca6a93a5ccafda4f93206f72dfef7d78d4038218c5219059ffc8d150",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
     },
     {
       "path": "src/GlassDesk.AppServices/DesktopSyncState.cs",
@@ -2141,9 +2348,9 @@
     },
     {
       "path": "src/GlassDesk.AppServices/InteractionSettingsService.cs",
-      "sourceGitBlob": "23f0eb037888cbc3fae6baffd663cefc4e921c2b",
-      "publicGitBlob": "23f0eb037888cbc3fae6baffd663cefc4e921c2b",
-      "sha256": "039f2823081bab11a6ca16289c0a5797ec8f213c2dee18080a3e49981fc79b15",
+      "sourceGitBlob": "6e109fff58f581e34d78fe51800585c6c73d68a9",
+      "publicGitBlob": "6e109fff58f581e34d78fe51800585c6c73d68a9",
+      "sha256": "ed5ed7d295acc0b08484556a40d846963fc1e3caad96bf2cbccab0f4cf4947f0",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -2177,9 +2384,9 @@
     },
     {
       "path": "src/GlassDesk.AppServices/LauncherAutoOrganizationService.cs",
-      "sourceGitBlob": "6c0c8e94a6b70995452d006c48189176ecb64e02",
-      "publicGitBlob": "6c0c8e94a6b70995452d006c48189176ecb64e02",
-      "sha256": "78a1fa43aa517b0a71073edb257c34e38961c9719f8c3ca4b64fcedcf602e99f",
+      "sourceGitBlob": "877ac5de74ba7b37456dcc17a72274a3e5606a2d",
+      "publicGitBlob": "877ac5de74ba7b37456dcc17a72274a3e5606a2d",
+      "sha256": "753881fd694183b91d7601678ff6e389e27859b95b7b714fa1bd3c7fe87fc9fd",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
@@ -2357,10 +2564,10 @@
     },
     {
       "path": "src/GlassDesk.Core/GlassDesk.Core.csproj",
-      "sourceGitBlob": "d4aec51600ecca343aa99e6f73030e670890df5a",
-      "publicGitBlob": "d4aec51600ecca343aa99e6f73030e670890df5a",
-      "sha256": "6552b42637add00de166cc5afe50c5a32f4850ecd1fd7972386c2cedece57a89",
-      "licenseScope": "historical-apache",
+      "sourceGitBlob": "a374b6c8415033dc9e9d0c58db05249ac51bc4be",
+      "publicGitBlob": "a374b6c8415033dc9e9d0c58db05249ac51bc4be",
+      "sha256": "2139d42113fc424857c5994ceb013630ccc48fb2f97c213c72a1be9b60d7f71a",
+      "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "historical-apache"
     },
@@ -2402,9 +2609,9 @@
     },
     {
       "path": "src/GlassDesk.Core/Input/HotkeyText.cs",
-      "sourceGitBlob": "a1456fd5a5b8a73e6c8e79718df2facacab422d5",
-      "publicGitBlob": "a1456fd5a5b8a73e6c8e79718df2facacab422d5",
-      "sha256": "76103197c399e82d3b2a46d0e6531915391a1f94e6e1d1e7f6720b7a41995dde",
+      "sourceGitBlob": "5afc54fc5770a9531338961312c7ad5ab17010c6",
+      "publicGitBlob": "5afc54fc5770a9531338961312c7ad5ab17010c6",
+      "sha256": "c7c2316dc6e1ec30a40423509c1bff400fbe24f4977de4eaa8290cfa8a7f5544",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -2582,9 +2789,9 @@
     },
     {
       "path": "src/GlassDesk.Core/Models/Settings/GlassDeskSettings.cs",
-      "sourceGitBlob": "f306dec24d35d5114c3a7f1e1a06db8a4ccbd7fd",
-      "publicGitBlob": "f306dec24d35d5114c3a7f1e1a06db8a4ccbd7fd",
-      "sha256": "196ca68bf6bba7430d4f71290e4b22363d909a0d2f5a441f7aa5a31323ab0574",
+      "sourceGitBlob": "9625ea5020bcebccf942d714f9f8e99c95bb4e7b",
+      "publicGitBlob": "9625ea5020bcebccf942d714f9f8e99c95bb4e7b",
+      "sha256": "62fd9153b2884f497668f81dfec84670e1529563c3fd2470d3a083487c30900e",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -2618,27 +2825,27 @@
     },
     {
       "path": "src/GlassDesk.Core/Models/Settings/PerformanceSettings.cs",
-      "sourceGitBlob": "5f0b88f9afc7da938663d76e9c6f02b8ee83e38d",
-      "publicGitBlob": "5f0b88f9afc7da938663d76e9c6f02b8ee83e38d",
-      "sha256": "9a04e8a756348e600c0e3c72a4f251152d5f60177280dead4952f1df929003e6",
-      "licenseScope": "historical-apache",
+      "sourceGitBlob": "8189108885f26e8455e7232d8753670b84eb5251",
+      "publicGitBlob": "8189108885f26e8455e7232d8753670b84eb5251",
+      "sha256": "0661fd0297f9a4cec36cdf5208197b50a50c852fa3dd3b8e4ab942346280e1e6",
+      "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "historical-apache"
     },
     {
       "path": "src/GlassDesk.Core/Models/Settings/SettingsPageEditor.cs",
-      "sourceGitBlob": "669de384e0bc2f966dc655091c2d0ee4f4f9911f",
-      "publicGitBlob": "669de384e0bc2f966dc655091c2d0ee4f4f9911f",
-      "sha256": "161a696ef67d5122134d4bf522af6771cbb88008c67a4dc6f8633ebd86ff4cd2",
+      "sourceGitBlob": "ae0f793814e9492755d07cfebda784079f3a3780",
+      "publicGitBlob": "ae0f793814e9492755d07cfebda784079f3a3780",
+      "sha256": "215a2c9cd83ab106a84b545e3551bf0d3c8e5c17f3b8ed4d8ac5968c7ecd68bd",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
     },
     {
       "path": "src/GlassDesk.Core/Models/Settings/ShortcutSettings.cs",
-      "sourceGitBlob": "db8be75db3deab52b243e819a1b4b525c9c341f6",
-      "publicGitBlob": "db8be75db3deab52b243e819a1b4b525c9c341f6",
-      "sha256": "3bfd6fe34f6a4a933f38e9dbb0dbc2b1222acc7615f5fb900e9f416699038508",
+      "sourceGitBlob": "30faa66590c6ef38bed8145467392e0b992d61f5",
+      "publicGitBlob": "30faa66590c6ef38bed8145467392e0b992d61f5",
+      "sha256": "12c1fbd5e1e385d8871763fe6492728ec1a7402bcc4dee1a162bb897dd13d9b3",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -2690,19 +2897,19 @@
     },
     {
       "path": "src/GlassDesk.Core/Storage/AppPaths.cs",
-      "sourceGitBlob": "4639b6e778013b6685b817f3c982ec04d84320fb",
-      "publicGitBlob": "4639b6e778013b6685b817f3c982ec04d84320fb",
-      "sha256": "3c539be9fb172353db619816ffc7361d8755c76d64563a2c2fd3990f4a1dc315",
+      "sourceGitBlob": "95998cc93625003b1e6c0266613cb04ecc4425fb",
+      "publicGitBlob": "95998cc93625003b1e6c0266613cb04ecc4425fb",
+      "sha256": "2b5c59f8fc5d6fbce277a03031efd0c13feadf0870f7ded6ff84c3c98911b594",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
     },
     {
       "path": "src/GlassDesk.Core/Storage/AtomicFile.cs",
-      "sourceGitBlob": "f332bfbdced2c9e870cff7b8f93f5495620e8b8e",
-      "publicGitBlob": "f332bfbdced2c9e870cff7b8f93f5495620e8b8e",
-      "sha256": "fb93d24d91c510a41fd095f6bbc7a53043256f749a2f07e90c35d03da3acbb41",
-      "licenseScope": "historical-apache",
+      "sourceGitBlob": "478bbe7ab04fcf6255fa0d495429d8128b1eb887",
+      "publicGitBlob": "478bbe7ab04fcf6255fa0d495429d8128b1eb887",
+      "sha256": "61422ea62ad30c9fd94b446945e835c2b7db89e610d8a09f41827efda781caad",
+      "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "historical-apache"
     },
@@ -2725,6 +2932,24 @@
       "previousPublicScope": "historical-apache"
     },
     {
+      "path": "src/GlassDesk.Core/Storage/DesktopNoteShortcutChannel.cs",
+      "sourceGitBlob": "7a0f35dc034b744c832d02af1eba138ad8c96d81",
+      "publicGitBlob": "7a0f35dc034b744c832d02af1eba138ad8c96d81",
+      "sha256": "fcd86c502d5a87953a8f351eeae497b756900eae5380ed3c3b6f1951ed72755a",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "src/GlassDesk.Core/Storage/DesktopNotesPlugin.cs",
+      "sourceGitBlob": "8b86dcbe7b9e01f434b3a54191034e3fde2d1eb7",
+      "publicGitBlob": "8b86dcbe7b9e01f434b3a54191034e3fde2d1eb7",
+      "sha256": "96a5c3eb77e704eef69e5ede2091744d556fd33249bde8fbbfec9512995351d4",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
       "path": "src/GlassDesk.Core/Storage/DesktopSyncDocumentValidator.cs",
       "sourceGitBlob": "f7f5ef73e6e0c5bd5e4e22025f458ed9c3ba5e45",
       "publicGitBlob": "f7f5ef73e6e0c5bd5e4e22025f458ed9c3ba5e45",
@@ -2735,9 +2960,9 @@
     },
     {
       "path": "src/GlassDesk.Core/Storage/GlassDeskDataStore.cs",
-      "sourceGitBlob": "9662d750f364717eb544671c2243b0a8f7f7f3d2",
-      "publicGitBlob": "9662d750f364717eb544671c2243b0a8f7f7f3d2",
-      "sha256": "b5ee935c81b06c918d91d882b4a2c51f6b761421938cd01098c7a1afe745b7de",
+      "sourceGitBlob": "be1599dd9801ebef0299fb0b1395bf2cfa82354f",
+      "publicGitBlob": "be1599dd9801ebef0299fb0b1395bf2cfa82354f",
+      "sha256": "8b33ba9574136401872778a4d61d0c34b171cdafe132096257f4185309d1bc71",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -2750,6 +2975,15 @@
       "licenseScope": "historical-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "historical-apache"
+    },
+    {
+      "path": "src/GlassDesk.Core/Storage/LauncherRulePackage.cs",
+      "sourceGitBlob": "1209aa0220fdf62aea1f3de79eaad84b5eb863c2",
+      "publicGitBlob": "1209aa0220fdf62aea1f3de79eaad84b5eb863c2",
+      "sha256": "16f6f7f921a9a0ab69c5a5aef9f57d05fcfe2bd45915a7ff2f1ff9c4e237099d",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
     },
     {
       "path": "src/GlassDesk.Core/Storage/LayoutStore.cs",
@@ -2770,6 +3004,42 @@
       "previousPublicScope": "historical-apache"
     },
     {
+      "path": "src/GlassDesk.Core/Storage/LocalPluginPackage.cs",
+      "sourceGitBlob": "8b9a5e845adcc6b9c8041dcd56581df18aef7988",
+      "publicGitBlob": "8b9a5e845adcc6b9c8041dcd56581df18aef7988",
+      "sha256": "47009a1a283a894211eb49056b2fc790ed66eb97cbc85fae103bf5518eb6f23b",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "src/GlassDesk.Core/Storage/LocalPluginStore.cs",
+      "sourceGitBlob": "a6b427103b2299d5db3e9bf4fae522fff664bc8f",
+      "publicGitBlob": "a6b427103b2299d5db3e9bf4fae522fff664bc8f",
+      "sha256": "3e187fb84c1ff1d6e112b64eec9d9faca19612f3be11f032fd931b2fe151f968",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "src/GlassDesk.Core/Storage/NaiwaRecycleBinPlugin.cs",
+      "sourceGitBlob": "c8d765dd03b3f4f52b24f9f2d855dafbbae3023b",
+      "publicGitBlob": "c8d765dd03b3f4f52b24f9f2d855dafbbae3023b",
+      "sha256": "3f3fd281b1baf66931a2a02550282de8f1546bf93fb5d66e7746c33a40ec211d",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "src/GlassDesk.Core/Storage/PluginBackupArchive.cs",
+      "sourceGitBlob": "f16f657931a80363f458c4816211b84f656354ad",
+      "publicGitBlob": "f16f657931a80363f458c4816211b84f656354ad",
+      "sha256": "c338dd7ded99b370b64c2f0a85572dca6a9e7086efbe9f1ccf71ed7abb08fb5e",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
       "path": "src/GlassDesk.Core/Storage/SettingsStore.cs",
       "sourceGitBlob": "d24a11a1381d1868de643c8ed0ad91cd3d0fc3f4",
       "publicGitBlob": "d24a11a1381d1868de643c8ed0ad91cd3d0fc3f4",
@@ -2777,6 +3047,15 @@
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
+    },
+    {
+      "path": "src/GlassDesk.Core/Storage/StageManagerPlugin.cs",
+      "sourceGitBlob": "0106a726abf917996b68e27eb9a3be1bb76ec3c9",
+      "publicGitBlob": "0106a726abf917996b68e27eb9a3be1bb76ec3c9",
+      "sha256": "0998c864c2880659fb8d8cccdc53dd0952c4c55472d4849144bd08707c74d7a4",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
     },
     {
       "path": "src/GlassDesk.Core/Storage/StorageException.cs",
@@ -2816,9 +3095,9 @@
     },
     {
       "path": "src/GlassDesk.Dock/ControlCenterWindow.xaml",
-      "sourceGitBlob": "1f06ead738ecc96ddc574fd7d40a05a78f812ca7",
-      "publicGitBlob": "1f06ead738ecc96ddc574fd7d40a05a78f812ca7",
-      "sha256": "a6ab83dd36ba2e72d3d0ee5afd2d83b6a483ae958711d0336fbfe8f73862af04",
+      "sourceGitBlob": "afc8a5e9f9f38efdc8fadfc8af84e1d3d60f2638",
+      "publicGitBlob": "afc8a5e9f9f38efdc8fadfc8af84e1d3d60f2638",
+      "sha256": "d871beea33a14cb2854d60c159835c6dd36fc9b6ace0c53440420ec6b93c4670",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
@@ -2974,7 +3253,7 @@
       "sha256": "d8a9f4592173badcec4deb5b675bd55f671163159786406eee668c0b02e1ec0a",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
-      "previousPublicScope": "historical-apache"
+      "previousPublicScope": "original-changes-noncommercial-inherited-apache"
     },
     {
       "path": "src/GlassDesk.Dock/DockWindow.NativeForeground.Clock.cs",
@@ -3019,7 +3298,7 @@
       "sha256": "c39b9a88ccfbc84aff3f5bce465871a17782f882c295124282de1c7e021de827",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
-      "previousPublicScope": null
+      "previousPublicScope": "original-addition-noncommercial"
     },
     {
       "path": "src/GlassDesk.Dock/DockWindow.xaml",
@@ -3239,27 +3518,27 @@
     },
     {
       "path": "src/GlassDesk.Launcher/LauncherWindow.BackgroundWork.cs",
-      "sourceGitBlob": "8cf22032d981d9edf421b2b683954081d20942c5",
-      "publicGitBlob": "8cf22032d981d9edf421b2b683954081d20942c5",
-      "sha256": "fc39669162f02734f3d3f74537e1e3e9d171eeeef1354815519d5e0d432667a9",
+      "sourceGitBlob": "89774cec44fbd38a8085d1835b586019687e5e36",
+      "publicGitBlob": "89774cec44fbd38a8085d1835b586019687e5e36",
+      "sha256": "79116ba8314aa810b6dda644444f6d303c3573ee2c0a3a26dbadf30b984b8844",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
     },
     {
       "path": "src/GlassDesk.Launcher/LauncherWindow.ContainerTransform.cs",
-      "sourceGitBlob": "c15502314f7faa440626342cf1d1798d795da953",
-      "publicGitBlob": "c15502314f7faa440626342cf1d1798d795da953",
-      "sha256": "5bd4a347c253182d1c229241df0226ca2e2a7c1af3dea7de28af6a65e196c526",
+      "sourceGitBlob": "ddfd4d7f70ea6e004eeff62ff843467109e715e1",
+      "publicGitBlob": "ddfd4d7f70ea6e004eeff62ff843467109e715e1",
+      "sha256": "3c5010201d64558fa205f4398d8883a201b7af1eab15d4ea60961653d81b1ff6",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
     },
     {
       "path": "src/GlassDesk.Launcher/LauncherWindow.Dialogs.cs",
-      "sourceGitBlob": "84a6be9d76ce9ee36f476e2304157c3aba69bd6c",
-      "publicGitBlob": "84a6be9d76ce9ee36f476e2304157c3aba69bd6c",
-      "sha256": "ae7461b2aecb0f3d75becf6b5928e21e985c893a8a8ed1c4fa4b295bf605df34",
+      "sourceGitBlob": "eb574e6278962f4971a1da474c4eda84816b121a",
+      "publicGitBlob": "eb574e6278962f4971a1da474c4eda84816b121a",
+      "sha256": "c80078f60edddb63b667a5cf6b19ea8ab6e3b3cb5cd2e304a89021dc4af689ab",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -3320,9 +3599,9 @@
     },
     {
       "path": "src/GlassDesk.Launcher/LauncherWindow.Folders.cs",
-      "sourceGitBlob": "4ca89ca7142c42fb525a91d54c2a5145a0d479b5",
-      "publicGitBlob": "4ca89ca7142c42fb525a91d54c2a5145a0d479b5",
-      "sha256": "a6ad52e5cbaee6fa0a49869149ddb44e07af1bc0b3e57dd970f6b7034632890f",
+      "sourceGitBlob": "de5914f0249dd8daabaad2c3782218d5fdda31de",
+      "publicGitBlob": "de5914f0249dd8daabaad2c3782218d5fdda31de",
+      "sha256": "17bb5565ba3147b8488fdd135ada31bc4201d1c8257e6da5ffb31895038552fc",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
@@ -3338,9 +3617,9 @@
     },
     {
       "path": "src/GlassDesk.Launcher/LauncherWindow.Interaction.cs",
-      "sourceGitBlob": "395f6d77e2ca67d63387a24f721d8cc43ffc27f8",
-      "publicGitBlob": "395f6d77e2ca67d63387a24f721d8cc43ffc27f8",
-      "sha256": "b5be405bdf0576d86742bd9bc08fa93ac4f753258f55fe5baffe279c01028d23",
+      "sourceGitBlob": "426bef077429e837c82aab90bdbfc10f890e8599",
+      "publicGitBlob": "426bef077429e837c82aab90bdbfc10f890e8599",
+      "sha256": "8cfa999267f4afa1143294c97772d5a93b08597aba0d0d489d83215059a0779e",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -3392,9 +3671,9 @@
     },
     {
       "path": "src/GlassDesk.Launcher/LauncherWindow.UnifiedClock.cs",
-      "sourceGitBlob": "3e6438ce5e0bab76af4ffe6b90c46743c9649b22",
-      "publicGitBlob": "3e6438ce5e0bab76af4ffe6b90c46743c9649b22",
-      "sha256": "da10dfacc41e17659e119eb0dea120809e85ed6b14a3123d3c8ece8c028f487d",
+      "sourceGitBlob": "58ee6e45bdafa482f4a87ac8e9572e4d122fde5f",
+      "publicGitBlob": "58ee6e45bdafa482f4a87ac8e9572e4d122fde5f",
+      "sha256": "11b75b0855cfa12d03f974dde7e048b9fe44bf2c4600cd8338b0c7f358f67352",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
@@ -3419,18 +3698,18 @@
     },
     {
       "path": "src/GlassDesk.Launcher/LauncherWindow.xaml",
-      "sourceGitBlob": "a0a0b36a62b0664dfbf201bd84bee9d325ff43b0",
-      "publicGitBlob": "a0a0b36a62b0664dfbf201bd84bee9d325ff43b0",
-      "sha256": "51cf21a107f271dddd6115dac6c2a49a133dce3ac71af0dfdf13dc185965f728",
+      "sourceGitBlob": "7af1952e2ddc532af8f524313e24be52c90b03e6",
+      "publicGitBlob": "7af1952e2ddc532af8f524313e24be52c90b03e6",
+      "sha256": "ef3736764f862fd8d80ee74cc4664f44742947ca04541f91c5407a86bfc437f5",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
     },
     {
       "path": "src/GlassDesk.Launcher/LauncherWindow.xaml.cs",
-      "sourceGitBlob": "0593715e07856be2d8c9f3c3085689e6d3bca3b9",
-      "publicGitBlob": "0593715e07856be2d8c9f3c3085689e6d3bca3b9",
-      "sha256": "0b712839fb7522a1046640d10d8ccbbb5278fdfc04c460ae2552e9f56387a1b1",
+      "sourceGitBlob": "ab5330ece8c0a2d79b97f8f949001313978b6cc0",
+      "publicGitBlob": "ab5330ece8c0a2d79b97f8f949001313978b6cc0",
+      "sha256": "b740600a629a782b6547a1ff11be71cc74fcbeb077e3163d4600d605fe2f354d",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -3829,7 +4108,7 @@
       "sha256": "485cb6b47a0bf9139906fe9b8fe0a291f9fa48457bb1f30cba1f91fb31f727c2",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
-      "previousPublicScope": "historical-apache"
+      "previousPublicScope": "original-changes-noncommercial-inherited-apache"
     },
     {
       "path": "src/GlassDesk.Platform/IconFactory.cs",
@@ -4018,7 +4297,7 @@
       "sha256": "7cd46cc0ac67a671d3a8b43b8b0b0c38d92553a2c9dce8b9c425fa279413c169",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
-      "previousPublicScope": null
+      "previousPublicScope": "original-addition-noncommercial"
     },
     {
       "path": "src/GlassDesk.Platform/Shell/DesktopCommands.cs",
@@ -4063,7 +4342,7 @@
       "sha256": "85b867014c3a360e72059c50257aa164e790a147674f42e0e7856689bc47985e",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
-      "previousPublicScope": "historical-apache"
+      "previousPublicScope": "original-changes-noncommercial-inherited-apache"
     },
     {
       "path": "src/GlassDesk.Platform/Shell/FullscreenWatcher.cs",
@@ -4111,13 +4390,22 @@
       "previousPublicScope": "historical-apache"
     },
     {
+      "path": "src/GlassDesk.Platform/Shell/PluginToolLauncher.cs",
+      "sourceGitBlob": "a10f477c48155d19eebc47aae563555fe818977b",
+      "publicGitBlob": "a10f477c48155d19eebc47aae563555fe818977b",
+      "sha256": "0742e6c844c2fcef9938763e728b43f8b03894b84956d6343606067de2a75d42",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
       "path": "src/GlassDesk.Platform/Shell/RecycleBin.cs",
       "sourceGitBlob": "065329e4e1d48733afaa6f0b9fd9e49d1eab93b3",
       "publicGitBlob": "065329e4e1d48733afaa6f0b9fd9e49d1eab93b3",
       "sha256": "a33bb4242933f2c105e966705afd6d5fd4921d3083b4d911e0306ad705ac71a0",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
-      "previousPublicScope": null
+      "previousPublicScope": "original-addition-noncommercial"
     },
     {
       "path": "src/GlassDesk.Platform/Shell/ShellDisplayNames.cs",
@@ -4180,7 +4468,7 @@
       "sha256": "f1b29dd494f201c2125ac1d966efd41c3310010efdae5a8cf1b5c057537a562e",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
-      "previousPublicScope": null
+      "previousPublicScope": "original-addition-noncommercial"
     },
     {
       "path": "src/GlassDesk.Platform/Shell/WindowEventWatcher.cs",
@@ -4207,7 +4495,7 @@
       "sha256": "f20fb5e6ce46d615190b35ecbf6e0d732eef6861f5e01fd8c082d37ab0c59f2e",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
-      "previousPublicScope": "historical-apache"
+      "previousPublicScope": "original-changes-noncommercial-inherited-apache"
     },
     {
       "path": "src/GlassDesk.Platform/SingleInstanceGuard.cs",
@@ -4441,7 +4729,7 @@
       "sha256": "66dacf49f41ce87cbb205b90b07e1f8759ccfcf1250dc53a5f0348bd6106ecbe",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
-      "previousPublicScope": null
+      "previousPublicScope": "original-addition-noncommercial"
     },
     {
       "path": "src/GlassDesk.Platform/WindowsCapabilities.cs",
@@ -4741,6 +5029,15 @@
       "previousPublicScope": "original-addition-noncommercial"
     },
     {
+      "path": "src/GlassDesk.Settings/Controls/SettingsChrome.xaml",
+      "sourceGitBlob": "e684f31f0560da2eb965a35cf3d324f4d1a888e5",
+      "publicGitBlob": "e684f31f0560da2eb965a35cf3d324f4d1a888e5",
+      "sha256": "f1a4dda0d97f4513b0ec9aa264bd88de451f150276a788197445fb4f1dd3ae95",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
       "path": "src/GlassDesk.Settings/Controls/SlimScrollBars.xaml",
       "sourceGitBlob": "369465e81e54a0238ca22918f6c133d22f880c87",
       "publicGitBlob": "369465e81e54a0238ca22918f6c133d22f880c87",
@@ -4831,10 +5128,19 @@
       "previousPublicScope": "original-addition-noncommercial"
     },
     {
+      "path": "src/GlassDesk.Settings/SettingsWindow.Chrome.cs",
+      "sourceGitBlob": "7969f657c7ff16d1d365b00ea552c55eb22f40d6",
+      "publicGitBlob": "7969f657c7ff16d1d365b00ea552c55eb22f40d6",
+      "sha256": "50a278756e4d2b4234003b3bff69ad16c47df331552cdaaa356fef9c51ef5dc3",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
       "path": "src/GlassDesk.Settings/SettingsWindow.Interaction.cs",
-      "sourceGitBlob": "da90704b9fcce0078de95d970f2dcff3c96770bf",
-      "publicGitBlob": "da90704b9fcce0078de95d970f2dcff3c96770bf",
-      "sha256": "845cc5e2de9c51d325d0c6bf98697c801d05c3ff2a5e1eda11e0a8a54e7ce931",
+      "sourceGitBlob": "8dbe86b4f38c2e1163bccb023d9383a326b1bfd3",
+      "publicGitBlob": "8dbe86b4f38c2e1163bccb023d9383a326b1bfd3",
+      "sha256": "5cd7c5e7331c2dee0929c7f994034f92507d8d878d235b23e62b875c02b56977",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -4850,9 +5156,9 @@
     },
     {
       "path": "src/GlassDesk.Settings/SettingsWindow.Naiwa.cs",
-      "sourceGitBlob": "9cca66ca0c0f38deb8eaed66130d16c97f156378",
-      "publicGitBlob": "9cca66ca0c0f38deb8eaed66130d16c97f156378",
-      "sha256": "b5d1db5899de908f0e8b1109a2dd1c50a92729ca6f4128c9f19204d7cdb8280a",
+      "sourceGitBlob": "1cb8ae884703bd85c5552fcb2da5ca4cd7335166",
+      "publicGitBlob": "1cb8ae884703bd85c5552fcb2da5ca4cd7335166",
+      "sha256": "fa7f54dd99fab8a0864d8a1e0b46151cbd32a6fb9c9e8b96324eb78a1a741eff",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
@@ -4877,12 +5183,21 @@
     },
     {
       "path": "src/GlassDesk.Settings/SettingsWindow.Performance.cs",
-      "sourceGitBlob": "1dd0afcb535fd7d279a6a5b8a1036c9612168a4c",
-      "publicGitBlob": "1dd0afcb535fd7d279a6a5b8a1036c9612168a4c",
-      "sha256": "259e4ffe978e8fa1258f836c2c579e6c25326326226f0038daea9b1ca88122d8",
-      "licenseScope": "historical-apache",
+      "sourceGitBlob": "8fe5753d1c16b15119d8388cbd849004ddf5feb3",
+      "publicGitBlob": "8fe5753d1c16b15119d8388cbd849004ddf5feb3",
+      "sha256": "759d2e88e14e01d0ff96f416eaa53534f8f12a25e9d68634795317e436c1dc26",
+      "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "historical-apache"
+    },
+    {
+      "path": "src/GlassDesk.Settings/SettingsWindow.Plugins.cs",
+      "sourceGitBlob": "3372781e83f0f8289ddcfdbd7457f6c675f1511a",
+      "publicGitBlob": "3372781e83f0f8289ddcfdbd7457f6c675f1511a",
+      "sha256": "6b5e7a7d52d43594f9d0f9a683143eb9b53d5939c2f5476ab9552127cbe303ed",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
     },
     {
       "path": "src/GlassDesk.Settings/SettingsWindow.SliderPreview.cs",
@@ -4904,9 +5219,9 @@
     },
     {
       "path": "src/GlassDesk.Settings/SettingsWindow.StageManager.cs",
-      "sourceGitBlob": "a1d208e655d12998c86103ad39b1bf75b910c317",
-      "publicGitBlob": "a1d208e655d12998c86103ad39b1bf75b910c317",
-      "sha256": "4d87c68b39e8c72bd4e450e7039a8be41135a0295f1bf4be112e13701c5e8036",
+      "sourceGitBlob": "0bd0224de43f284f4f16e4f91f7bf91f958612a8",
+      "publicGitBlob": "0bd0224de43f284f4f16e4f91f7bf91f958612a8",
+      "sha256": "4be68bea7dcb5a4be67873e1bd60511088428a2c07a60eb9e621544a22e5d2e8",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
@@ -4931,18 +5246,18 @@
     },
     {
       "path": "src/GlassDesk.Settings/SettingsWindow.xaml",
-      "sourceGitBlob": "a5d229b5eac20c70d982e4c55fea2ce0327f7141",
-      "publicGitBlob": "a5d229b5eac20c70d982e4c55fea2ce0327f7141",
-      "sha256": "17c7292909463bebbae91863ad48c74f6a9a5a5a6bb6c40fb3d75e8dd9bbf560",
+      "sourceGitBlob": "50998594339155d85e42625455b03043b1253b99",
+      "publicGitBlob": "50998594339155d85e42625455b03043b1253b99",
+      "sha256": "a2c3f244adf6c26e2ccd5730a0df91aa7884f5dc82a8d6d7ad666f1363a72618",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
     },
     {
       "path": "src/GlassDesk.Settings/SettingsWindow.xaml.cs",
-      "sourceGitBlob": "494f8ff30ca538009aa9f5b796949a13ebc3f176",
-      "publicGitBlob": "494f8ff30ca538009aa9f5b796949a13ebc3f176",
-      "sha256": "29c71cf95d6e4e56a05c482657d6bf1a7e0c36898d7bad5bc5192b029e0b29a3",
+      "sourceGitBlob": "26845b6f7efad25751894ab46d5781cd4c9d2a6e",
+      "publicGitBlob": "26845b6f7efad25751894ab46d5781cd4c9d2a6e",
+      "sha256": "f095c4560f8a7e95154a0ed3155caca5f463b9b2fbca89a11c01e79922c618c9",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -4958,10 +5273,10 @@
     },
     {
       "path": "src/GlassDesk.Settings/ShortcutRecorder.cs",
-      "sourceGitBlob": "d901c785b560928e6ec46b0880cac3d75ac4fa4f",
-      "publicGitBlob": "d901c785b560928e6ec46b0880cac3d75ac4fa4f",
-      "sha256": "ad9cd229d20be0b89b1efc87fd9173dac3b418bbcac51ab48e1410d1f66e56ef",
-      "licenseScope": "historical-apache",
+      "sourceGitBlob": "ccdb09074acb9544b60b15449f396f39150e2bdc",
+      "publicGitBlob": "ccdb09074acb9544b60b15449f396f39150e2bdc",
+      "sha256": "9fe112b206ebca5f1112096debcb5cdd27405023a5b2354b4b87bd8af038d7a6",
+      "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "historical-apache"
     },
@@ -5003,9 +5318,9 @@
     },
     {
       "path": "src/GlassDesk.UI/CaptureCompatibility/AsyncBackdropState.cs",
-      "sourceGitBlob": "000999908617e24e8c950c53d799cc10a00a6b19",
-      "publicGitBlob": "000999908617e24e8c950c53d799cc10a00a6b19",
-      "sha256": "3d7a6226f53f852769de9c6ebfc8cb63f9057b0dfa5dea55b7680cac27f11728",
+      "sourceGitBlob": "3ff9ec043d7dd4191e7788c82e7bd83ba776eaf7",
+      "publicGitBlob": "3ff9ec043d7dd4191e7788c82e7bd83ba776eaf7",
+      "sha256": "4e7e113ee2f87d2d3302ffd0582b4c66213a4821c7393032770cd2654b4de0b3",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -5237,18 +5552,18 @@
     },
     {
       "path": "src/GlassDesk.UI/CaptureCompatibility/SamplePixelPool.cs",
-      "sourceGitBlob": "c928f3066ff999dfa2be834e6182c3d6922e093c",
-      "publicGitBlob": "c928f3066ff999dfa2be834e6182c3d6922e093c",
-      "sha256": "7d41432f2adcd8181461d2039f10cdccc37f5ac0985be05af7b1b1cef94f8514",
-      "licenseScope": "historical-apache",
+      "sourceGitBlob": "e1feb6ce574fbcaf36b1ba69f99ce432332439f0",
+      "publicGitBlob": "e1feb6ce574fbcaf36b1ba69f99ce432332439f0",
+      "sha256": "be99b6864ada46219373ea2dc38746301ce54c17fa547c5773021f1f49e84b80",
+      "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "historical-apache"
     },
     {
       "path": "src/GlassDesk.UI/CaptureCompatibility/SharedBackdropFeed.cs",
-      "sourceGitBlob": "e9d4dfe605cceb11cbf9634b7a45896ff5466a31",
-      "publicGitBlob": "e9d4dfe605cceb11cbf9634b7a45896ff5466a31",
-      "sha256": "bfbc1d8eaa8e49f1d94be277b509d070faf66d32716242cdd53f12baa56ba321",
+      "sourceGitBlob": "1c8c6ab9c3f41ed80b4621766e9499234e2ac4ff",
+      "publicGitBlob": "1c8c6ab9c3f41ed80b4621766e9499234e2ac4ff",
+      "sha256": "67b4085e4f797d56306aeca237c9b8b839f9b5c8f559f06bb153f513dbfcc582",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -5326,6 +5641,15 @@
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
     },
     {
+      "path": "src/GlassDesk.UI/Controls/CapsuleMorphFlyout.cs",
+      "sourceGitBlob": "f4543228f155b950b15fbcb65cb9cbdb1ac6b238",
+      "publicGitBlob": "f4543228f155b950b15fbcb65cb9cbdb1ac6b238",
+      "sha256": "2cc98484f4f5e8489d6f91223e398d9165e921585d234a6e6f3322e6a43675c7",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
       "path": "src/GlassDesk.UI/Controls/ContainerMorphMotion.cs",
       "sourceGitBlob": "857432255a342840b295180021e5915e22ae8892",
       "publicGitBlob": "857432255a342840b295180021e5915e22ae8892",
@@ -5362,6 +5686,15 @@
       "previousPublicScope": "original-addition-noncommercial"
     },
     {
+      "path": "src/GlassDesk.UI/Controls/DampedSpringEase.cs",
+      "sourceGitBlob": "9cb8e2466f7add2582294ebff4c4b8d4c6c15b33",
+      "publicGitBlob": "9cb8e2466f7add2582294ebff4c4b8d4c6c15b33",
+      "sha256": "1b675bfb0d5e39393a43fc6d3a740a9a461cf0f349e9bcf2822757d4e1605b7a",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
       "path": "src/GlassDesk.UI/Controls/FrostedGlassRenderer.cs",
       "sourceGitBlob": "01f9787539babe6167e05fe26ce5104e2d16ab1d",
       "publicGitBlob": "01f9787539babe6167e05fe26ce5104e2d16ab1d",
@@ -5381,9 +5714,9 @@
     },
     {
       "path": "src/GlassDesk.UI/Controls/GlassBackgroundLayer.cs",
-      "sourceGitBlob": "62820bcbbad51d08a9ab921e46b4d59ede854582",
-      "publicGitBlob": "62820bcbbad51d08a9ab921e46b4d59ede854582",
-      "sha256": "b067a007ccd44c68fbbe69a721acd80aa05f376c8aa555b9379ccd7f98d23540",
+      "sourceGitBlob": "0647370613607c2b827169f7fc7b9a014870e0ad",
+      "publicGitBlob": "0647370613607c2b827169f7fc7b9a014870e0ad",
+      "sha256": "f33fdffb1a3b4e4a1e119097734553096e7e71f2a48f240ebc5769f3295ca671",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -5615,9 +5948,9 @@
     },
     {
       "path": "src/GlassDesk.UI/Controls/LiquidGlassSurface.cs",
-      "sourceGitBlob": "2b723c0d8539cfa9248c911dced5772bae8095d6",
-      "publicGitBlob": "2b723c0d8539cfa9248c911dced5772bae8095d6",
-      "sha256": "88c37176e8d3958444485a7b328f47e94ab7f7f031e58d3c5a6fc40af094512c",
+      "sourceGitBlob": "b52aa466cfcfefac3601d0364419db13b57442f3",
+      "publicGitBlob": "b52aa466cfcfefac3601d0364419db13b57442f3",
+      "sha256": "5912d0188c14fde911b5b12f27f53d288bb361c5f9cc1f6fd80736b60eaa381e",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -5641,11 +5974,20 @@
       "previousPublicScope": "historical-apache"
     },
     {
+      "path": "src/GlassDesk.UI/Controls/NearbyTransferGlyph.cs",
+      "sourceGitBlob": "6cd9b31c517039679f6258964156fe9e9949fcc4",
+      "publicGitBlob": "6cd9b31c517039679f6258964156fe9e9949fcc4",
+      "sha256": "fb3f1edd97e3ea82228fd0effb7cb4cce272c2ef38a56dd1d1425ddc6e27b937",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
       "path": "src/GlassDesk.UI/Controls/PhoneBorder.cs",
-      "sourceGitBlob": "b5e2a4c7ffe893c89ac3748f61b8c021ba57f04c",
-      "publicGitBlob": "b5e2a4c7ffe893c89ac3748f61b8c021ba57f04c",
-      "sha256": "ddf4524224e778dd303fcb37e105118f9a7f3803551740878f4e3d4226eded65",
-      "licenseScope": "historical-apache",
+      "sourceGitBlob": "7bfe20c6b90b02028eeef5ca60202e85fb9b5a37",
+      "publicGitBlob": "7bfe20c6b90b02028eeef5ca60202e85fb9b5a37",
+      "sha256": "18267cd8df9d0456098165701ef06a28eca3264eea55d8b5718c98c3ae402bff",
+      "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "historical-apache"
     },
@@ -5657,6 +5999,15 @@
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
+    },
+    {
+      "path": "src/GlassDesk.UI/Controls/SpringButtonChrome.cs",
+      "sourceGitBlob": "584453e599a881fc175474b85af1b62a69bd74ce",
+      "publicGitBlob": "584453e599a881fc175474b85af1b62a69bd74ce",
+      "sha256": "65bac3b55402811826bed301ad0a95b7abe95613fddfcf6469fd9459d749a979",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
     },
     {
       "path": "src/GlassDesk.UI/Controls/SquircleGlassGeometry.cs",
@@ -5947,6 +6298,15 @@
       "previousPublicScope": "original-addition-noncommercial"
     },
     {
+      "path": "tests/GlassDesk.AppServices.Tests/DesktopNoteShortcutLauncherTests.cs",
+      "sourceGitBlob": "ad95a40239d3b8a7b225290b5f3ffae168250e09",
+      "publicGitBlob": "ad95a40239d3b8a7b225290b5f3ffae168250e09",
+      "sha256": "4d26a511b18807f88f80c8a6d9dc47d424bd1a453502a29b084a1401c306a6f7",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
       "path": "tests/GlassDesk.AppServices.Tests/DesktopScannerTests.cs",
       "sourceGitBlob": "fadb527042a2c02206817273597d156865b64689",
       "publicGitBlob": "fadb527042a2c02206817273597d156865b64689",
@@ -6038,9 +6398,9 @@
     },
     {
       "path": "tests/GlassDesk.AppServices.Tests/InteractionSettingsTests.cs",
-      "sourceGitBlob": "9bee8f42a6ec7d293e0e252438d98eaf6894fa4f",
-      "publicGitBlob": "9bee8f42a6ec7d293e0e252438d98eaf6894fa4f",
-      "sha256": "a204434548d177f6d20b1203b2bc67206d799096ac97de554a46ea81866cb49e",
+      "sourceGitBlob": "f27c841e2ebe1cdab1d4ee938022c7dc8463aee3",
+      "publicGitBlob": "f27c841e2ebe1cdab1d4ee938022c7dc8463aee3",
+      "sha256": "fa7c77fbc6f58430f345888cfd98b2f7f2594256c78e4fc9c6c05c3ea19885b2",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -6127,19 +6487,19 @@
       "previousPublicScope": "original-addition-noncommercial"
     },
     {
+      "path": "tests/GlassDesk.AppServices.Tests/LocalPluginTests.cs",
+      "sourceGitBlob": "8d9e692eaca79a1d85dcde39140dc3f68d5b77cf",
+      "publicGitBlob": "8d9e692eaca79a1d85dcde39140dc3f68d5b77cf",
+      "sha256": "be29bacde5444c6585a63896e225f4c8c2eeebdf293c4cdf34110ae52a26c505",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
       "path": "tests/GlassDesk.AppServices.Tests/LocalizedImportNameTests.cs",
       "sourceGitBlob": "33416ca2a1b38dc54f6e4c7b10d86c61982b6233",
       "publicGitBlob": "33416ca2a1b38dc54f6e4c7b10d86c61982b6233",
       "sha256": "9f4ab1e7b2853287f6cfd6b4fac041b64e728262c429b6f0f0ef3ce60ba47735",
-      "licenseScope": "original-addition-noncommercial",
-      "adaptedForPublicEdition": false,
-      "previousPublicScope": "original-addition-noncommercial"
-    },
-    {
-      "path": "tests/GlassDesk.AppServices.Tests/NaiwaAssetsTests.cs",
-      "sourceGitBlob": "c7595e789fcbca50336115cc6f313ce8f6a10a64",
-      "publicGitBlob": "c7595e789fcbca50336115cc6f313ce8f6a10a64",
-      "sha256": "2f08c57a8f6f06412033e946feb02f8c8d81baae07d481dbe02814b0f2041aa7",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
@@ -6866,10 +7226,10 @@
     },
     {
       "path": "tests/GlassDesk.Core.Tests/PerformanceSettingsTests.cs",
-      "sourceGitBlob": "fafc8f67f71ca75b98f46d28ea0c7a5a3bb75bef",
-      "publicGitBlob": "fafc8f67f71ca75b98f46d28ea0c7a5a3bb75bef",
-      "sha256": "3fa3201dc9634be3625bad7d11a1ad842c0e3cc5fec07897aa7e2e6c75c7778a",
-      "licenseScope": "historical-apache",
+      "sourceGitBlob": "242dc9157bbb16dac980df7d9062b118f2e5cb0e",
+      "publicGitBlob": "242dc9157bbb16dac980df7d9062b118f2e5cb0e",
+      "sha256": "149332f2ef8c558c2f776173d2ac1a14660a7a674e67af06a40994277da1684b",
+      "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "historical-apache"
     },
@@ -6920,9 +7280,9 @@
     },
     {
       "path": "tests/GlassDesk.Core.Tests/StageWindowShortcutTests.cs",
-      "sourceGitBlob": "750f410bf14c774e0b8441836a515b33f2ec1a81",
-      "publicGitBlob": "750f410bf14c774e0b8441836a515b33f2ec1a81",
-      "sha256": "b20ab80c3ed60344e827d61eea342ed4b4430c445793a38754dbb1c06e5bfea6",
+      "sourceGitBlob": "7844dc41a371656e9407b87ebebe4ca28012f76e",
+      "publicGitBlob": "7844dc41a371656e9407b87ebebe4ca28012f76e",
+      "sha256": "03f6cea6417970cb4035155f60080919dbcd75ce190208dbe6767a64046a4932",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
@@ -6988,7 +7348,7 @@
       "sha256": "b9d41486c7f0c175d260c88a2781651a244800d862b9d4a09aa09760ae0b9f76",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
-      "previousPublicScope": "historical-apache"
+      "previousPublicScope": "original-changes-noncommercial-inherited-apache"
     },
     {
       "path": "tests/GlassDesk.DesktopAcceptance/DesktopGate.cs",
@@ -7151,6 +7511,51 @@
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
+    },
+    {
+      "path": "tests/GlassDesk.DesktopNotes.Tests/AppearanceMorphTests.cs",
+      "sourceGitBlob": "d393497b846b14682e091b72255c64e2fc60c554",
+      "publicGitBlob": "d393497b846b14682e091b72255c64e2fc60c554",
+      "sha256": "4f0d21dfd80ca589b02da444c419da11c09646bfb607e1da971de670802c5a30",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "tests/GlassDesk.DesktopNotes.Tests/ButtonMotionTests.cs",
+      "sourceGitBlob": "b2e2f8b2949cd7712fbbb1dc5cdc2d0bcacfa884",
+      "publicGitBlob": "b2e2f8b2949cd7712fbbb1dc5cdc2d0bcacfa884",
+      "sha256": "cfb5b278a4d4596156e3ef8d60663d0b9247cfd6428e62e4befc1efadf051a87",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "tests/GlassDesk.DesktopNotes.Tests/GlassDesk.DesktopNotes.Tests.csproj",
+      "sourceGitBlob": "233af0f8fffd046d88a3f9b84d6c3949d25afb9e",
+      "publicGitBlob": "233af0f8fffd046d88a3f9b84d6c3949d25afb9e",
+      "sha256": "78bde9754b545440bd25ed0f35e163bf79c8f84ad65aa1c3c28e347d3af48644",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "tests/GlassDesk.DesktopNotes.Tests/NoteDeletionTests.cs",
+      "sourceGitBlob": "a34bc8e6f331dc4f00030c4c55f067afada99969",
+      "publicGitBlob": "a34bc8e6f331dc4f00030c4c55f067afada99969",
+      "sha256": "b93b671b9f904f75f66db0c451a7576ada051961858220c8a8e7e6f2ed3b92c3",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
+      "path": "tests/GlassDesk.DesktopNotes.Tests/NotesStoreTests.cs",
+      "sourceGitBlob": "cd9086cb6f527938d9a0416621485a722181daa7",
+      "publicGitBlob": "cd9086cb6f527938d9a0416621485a722181daa7",
+      "sha256": "f03b0827ae95cfbcfcbb1e8209f741f2bd949d18cf1a27041e940447f5f0c176",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
     },
     {
       "path": "tests/GlassDesk.Dock.Tests/AndroidGlassBoundedFilterTests.cs",
@@ -7402,7 +7807,7 @@
       "sha256": "274b441bf8a231e9a1152055b7280c3ad291cf929f197a35695ca00909da5f16",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
-      "previousPublicScope": "historical-apache"
+      "previousPublicScope": "original-changes-noncommercial-inherited-apache"
     },
     {
       "path": "tests/GlassDesk.Dock.Tests/ControlCenterLayoutTests.cs",
@@ -7672,7 +8077,7 @@
       "sha256": "1f5c2452972212c23d7f891a1cb2aa68d139468052d9f38e989535289f1afe07",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
-      "previousPublicScope": null
+      "previousPublicScope": "original-addition-noncommercial"
     },
     {
       "path": "tests/GlassDesk.Dock.Tests/DockReorderModelTests.cs",
@@ -7891,6 +8296,15 @@
       "previousPublicScope": "historical-apache"
     },
     {
+      "path": "tests/GlassDesk.Dock.Tests/GlassInteractionMotionTests.cs",
+      "sourceGitBlob": "08e170fdd60ff67979a6f8bdd123fa3021e95a40",
+      "publicGitBlob": "08e170fdd60ff67979a6f8bdd123fa3021e95a40",
+      "sha256": "f8ed40904e3d610fa1095a2204bb9eb79a7d751025f210933ef29c76b1ef766c",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
+    },
+    {
       "path": "tests/GlassDesk.Dock.Tests/GlassMaterialSelectionTests.cs",
       "sourceGitBlob": "f4fbd9faf2e7c8c6c8f220431e36963ab202f557",
       "publicGitBlob": "f4fbd9faf2e7c8c6c8f220431e36963ab202f557",
@@ -7991,9 +8405,9 @@
     },
     {
       "path": "tests/GlassDesk.Dock.Tests/IdleCaptureBufferTests.cs",
-      "sourceGitBlob": "e2349d4b98f67173a0e32f8644156f897beb32b5",
-      "publicGitBlob": "e2349d4b98f67173a0e32f8644156f897beb32b5",
-      "sha256": "17434337f7f8554b56c478cc6ede7d14d31eee579add8bd28b16526437b2d87d",
+      "sourceGitBlob": "49fdb01008b057bb7dcd53a079281b6d08d1d13f",
+      "publicGitBlob": "49fdb01008b057bb7dcd53a079281b6d08d1d13f",
+      "sha256": "49af93e1bae53ac58e38b7de3625785fe0594ccd6c5cb99f6110c59ec7482495",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -8180,9 +8594,9 @@
     },
     {
       "path": "tests/GlassDesk.Dock.Tests/LauncherRevealMaterialTests.cs",
-      "sourceGitBlob": "49fdfc7d530c7f55933476ea1ced525cdd7965ca",
-      "publicGitBlob": "49fdfc7d530c7f55933476ea1ced525cdd7965ca",
-      "sha256": "16683ad7c864b02c30d77b3455ce8d5d65c25f783be16d773ebc1c48bac626fc",
+      "sourceGitBlob": "735bd12ba8de9721d760f78f0bc73e8a5b9fd27f",
+      "publicGitBlob": "735bd12ba8de9721d760f78f0bc73e8a5b9fd27f",
+      "sha256": "0c591c61e2db4b074264e81dac8774c0e5252cb7868354e2974e318a7651d5f6",
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
@@ -8225,9 +8639,9 @@
     },
     {
       "path": "tests/GlassDesk.Dock.Tests/LauncherUnifiedTransitionTests.cs",
-      "sourceGitBlob": "1d909f2b553729f934b989f8c9dd4d885cad7d2b",
-      "publicGitBlob": "1d909f2b553729f934b989f8c9dd4d885cad7d2b",
-      "sha256": "284f617034c3070a7de468ec45ef398a124f4e0df8ee3172573e8ab0c871195f",
+      "sourceGitBlob": "6c352d63acd23f92f838392a216fd813516a089c",
+      "publicGitBlob": "6c352d63acd23f92f838392a216fd813516a089c",
+      "sha256": "bbac6ea5d255a5708ec7e834f64b7240372f9cde9698c37779a2c3b6199219e4",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
@@ -8369,9 +8783,9 @@
     },
     {
       "path": "tests/GlassDesk.Dock.Tests/NaiwaSettingsWindowTests.cs",
-      "sourceGitBlob": "5e2dac2a94f12c3098d2ae9c6a9e2f9fef04770c",
-      "publicGitBlob": "5e2dac2a94f12c3098d2ae9c6a9e2f9fef04770c",
-      "sha256": "e34b626de47d172b008894a4c69663a74c691a8d452e1cd52c933e3fffb06225",
+      "sourceGitBlob": "b74c12da7e28fdcf4234e361de33287e866fc976",
+      "publicGitBlob": "b74c12da7e28fdcf4234e361de33287e866fc976",
+      "sha256": "85fc7e799252d9dd498e5b8e76e2f6734a0152ad56403353e7f0e86e0806c254",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
@@ -8423,19 +8837,19 @@
     },
     {
       "path": "tests/GlassDesk.Dock.Tests/OnboardingWindowTests.cs",
-      "sourceGitBlob": "04ba824ab9b4ddf517d7d7c22110989d4cb4f7e6",
-      "publicGitBlob": "04ba824ab9b4ddf517d7d7c22110989d4cb4f7e6",
-      "sha256": "dc96219a919506bbadbc4fe263a535c06f85cb2f25f25e4885a701c81233cb3f",
+      "sourceGitBlob": "1e3077e9bac1ebb0b1d7c6186666fb85cedb9655",
+      "publicGitBlob": "1e3077e9bac1ebb0b1d7c6186666fb85cedb9655",
+      "sha256": "62eb3585df54dcd9ff65f836b05a916e7852eb1c8f67539a60cf6d580b0ef1be",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
     },
     {
       "path": "tests/GlassDesk.Dock.Tests/PerformanceRuntimeWindowTests.cs",
-      "sourceGitBlob": "cbe496eae8ee61a29a141f3e9a9bce885899f0b4",
-      "publicGitBlob": "cbe496eae8ee61a29a141f3e9a9bce885899f0b4",
-      "sha256": "bea2837f5c86026834d965b51d29251ba8db8cc40941c580ff0c13c5a2a4e3fb",
-      "licenseScope": "historical-apache",
+      "sourceGitBlob": "6aa80d3f4d4a071de3055d0ecb184480f8024cf3",
+      "publicGitBlob": "6aa80d3f4d4a071de3055d0ecb184480f8024cf3",
+      "sha256": "5178c11adaba2571d2217de8c67a4b2f4f5f961af5874c985cd3cc348ff5e29c",
+      "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "historical-apache"
     },
@@ -8531,9 +8945,9 @@
     },
     {
       "path": "tests/GlassDesk.Dock.Tests/SettingsCategoryScrollTests.cs",
-      "sourceGitBlob": "34b017b14f070bfc0f94b0cfd368e6ee35212dc0",
-      "publicGitBlob": "34b017b14f070bfc0f94b0cfd368e6ee35212dc0",
-      "sha256": "c774849ff8b3892bcec342ac12534b213b8a470ca9dbbf61e43df38894199fd3",
+      "sourceGitBlob": "3682caad196ad989b73975de4b35cc01fe76518d",
+      "publicGitBlob": "3682caad196ad989b73975de4b35cc01fe76518d",
+      "sha256": "ae4e84ba1fa895021e3d54c168df360ec1ca7ee65133c56814e5dcc745580ba2",
       "licenseScope": "original-addition-noncommercial",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-addition-noncommercial"
@@ -9854,10 +10268,10 @@
     },
     {
       "path": "tests/GlassDesk.NoticeAcceptance/Program.cs",
-      "sourceGitBlob": "3e4ddc1f818147b29eabd35f1167d6d3e53d793d",
-      "publicGitBlob": "3e4ddc1f818147b29eabd35f1167d6d3e53d793d",
-      "sha256": "bdb79442129f592cacda867195aab5bc8134fdaf44b1754df23e193f3e76a0b2",
-      "licenseScope": "historical-apache",
+      "sourceGitBlob": "c2cb65fe1c4591dec8fae78aef8367569749d919",
+      "publicGitBlob": "c2cb65fe1c4591dec8fae78aef8367569749d919",
+      "sha256": "98a696fef2af42419d4d10e5338f573c7eea5d3cdbb7b699803b317e48bfdc5d",
+      "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "historical-apache"
     },
@@ -10013,6 +10427,15 @@
       "licenseScope": "original-changes-noncommercial-inherited-apache",
       "adaptedForPublicEdition": false,
       "previousPublicScope": "original-changes-noncommercial-inherited-apache"
+    },
+    {
+      "path": "tests/Test-NaiwaMonitor.ps1",
+      "sourceGitBlob": "0faf30cd87d3161c8b37a7f47b2ab77ed0bb2660",
+      "publicGitBlob": "0faf30cd87d3161c8b37a7f47b2ab77ed0bb2660",
+      "sha256": "5369c526d32387f5f2d3687cb44db6521673726b8c2ead8d36fa4e4e28f6b8b7",
+      "licenseScope": "original-addition-noncommercial",
+      "adaptedForPublicEdition": false,
+      "previousPublicScope": null
     },
     {
       "path": "tests/Test-NaiwaRecycle.ps1",

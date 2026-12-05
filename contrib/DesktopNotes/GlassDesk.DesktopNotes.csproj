@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>GlassDesk.DesktopNotes</AssemblyName>
+    <RootNamespace>GlassDesk.DesktopNotes</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Title>GlassDesk 桌面便签</Title>
+    <Version>1.1.4</Version>
+    <AssemblyVersion>1.1.4.0</AssemblyVersion>
+    <FileVersion>1.1.4.0</FileVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Runtime.Serialization" />
+    <Compile Include="../../src/GlassDesk.Core/Storage/DesktopNoteShortcutChannel.cs" Link="DesktopNoteShortcutChannel.cs" />
+  </ItemGroup>
+</Project>

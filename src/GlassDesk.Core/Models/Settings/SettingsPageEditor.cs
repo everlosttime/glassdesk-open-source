@@ -45,7 +45,13 @@ public static class SettingsPageEditor
                 copy.NaiwaOptions = new();
                 break;
             case "启动台": copy.Launcher = new(); break;
-            case "快捷操作": copy.Shortcuts = new(); break;
+            case "快捷操作":
+                copy.Shortcuts = new()
+                {
+                    SelectStageWindow = copy.Shortcuts.SelectStageWindow,
+                    NewDesktopNote = copy.Shortcuts.NewDesktopNote,
+                };
+                break;
             case "显示器": copy.Display = new(); copy.Dock.TargetDisplayId = null; break;
             case "性能": copy.Performance = new(); break;
             case "附近传输": copy.Nearby = new(); break;
@@ -55,7 +61,7 @@ public static class SettingsPageEditor
         return copy;
     }
 
-    public static string? Validate(GlassDeskSettings settings)
+    public static string? Validate(GlassDeskSettings settings, bool desktopNotesAvailable = false, bool stageManagerAvailable = true)
     {
         var dock = settings.Dock;
         static bool Range(double value, double min, double max) => double.IsFinite(value) && value >= min && value <= max;
@@ -92,10 +98,12 @@ public static class SettingsPageEditor
             || !Enum.IsDefined(shortcuts.MouseBackAction) || !Enum.IsDefined(shortcuts.MouseForwardAction)) return "热角停留时间应为 100–3000 毫秒，且触发动作必须有效。";
         if (shortcuts.HotCornersEnabled && shortcuts.HotCornerTarget == HotCorner.None) return "开启热角后需要选择一个角落。";
         var seen = new HashSet<HotkeyChord>();
-        foreach (var (_, definition) in HotkeyText.Bindings(shortcuts))
+        foreach (var (action, definition) in HotkeyText.Bindings(shortcuts, desktopNotesAvailable, stageManagerAvailable))
         {
             if (!definition.Enabled) continue;
             if (!HotkeyText.TryGetChord(definition, out var chord, out var error)) return error;
+            if (action == InputAction.NewDesktopNote && chord.VirtualKey is 5 or 6 or 0x100 or 0x101)
+                return "桌面便签快捷键仅支持键盘。";
             if (!seen.Add(chord)) return "多个操作使用了同一个快捷键。";
         }
         return null;

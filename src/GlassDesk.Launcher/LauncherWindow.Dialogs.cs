@@ -1,7 +1,9 @@
 using System.IO;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Input;
 using System.Windows.Media;
 using GlassDesk.AppServices;
 using GlassDesk.Core.Contracts;
@@ -17,26 +19,34 @@ public partial class LauncherWindow
 {
     private void OnAddClick(object sender, RoutedEventArgs e)
     {
-        var menu = CreateTrackedContextMenu();
-        menu.PlacementTarget = sender as Button;
-        AddMenu(menu, "从桌面批量添加…", AddFromDesktop);
-        AddMenu(menu, "文件、程序或快捷方式…", () =>
+        if (sender is not Button anchor) return;
+        var actions = new StackPanel();
+        var first = AddAction("从桌面批量添加…", AddFromDesktop);
+        AddAction("文件、程序或快捷方式…", () =>
         {
             var picker = CreateImportFilePicker();
             if (ShowModalDialog(() => picker.ShowDialog(this))) ImportPaths(picker.FileNames);
         });
-        AddMenu(menu, "文件夹…", () =>
+        AddAction("文件夹…", () =>
         {
             var picker = new OpenFolderDialog();
             if (ShowModalDialog(() => picker.ShowDialog(this))) ImportPaths([picker.FolderName]);
         });
-        AddMenu(menu, "网站…", AddWebsite);
+        AddAction("网站…", AddWebsite);
         if (_settings.GroupModeEnabled)
         {
-            menu.Items.Add(new Separator());
-            AddMenu(menu, "添加分组…", AddFilterGroup);
+            actions.Children.Add(new Separator { Margin = new Thickness(10, 3, 10, 3) });
+            AddAction("添加分组…", AddFilterGroup);
         }
-        menu.IsOpen = true;
+        CapsuleFlyout.Open(anchor, actions, first, 266);
+
+        Button AddAction(string label, Action invoke)
+        {
+            var button = new Button { Content = label, Style = (Style)FindResource("CapsuleFlyoutAction") };
+            button.Click += (_, _) => CapsuleFlyout.Dismiss(invoke);
+            actions.Children.Add(button);
+            return button;
+        }
     }
 
     // 保留 .lnk 来源，避免选择器提前解析目标而丢失名称、参数和自定义图标。
@@ -104,6 +114,42 @@ public partial class LauncherWindow
         if (group is null) return;
         var values = AskFields("重命名文件夹", ("名称", group.Name));
         if (values is not null) CommitEdit(layout => LauncherLayoutEditor.RenameGroup(layout, groupId, values[0]));
+    }
+
+    private void ShowFolderRenameFlyout(Button anchor, string groupId)
+    {
+        var foreground = TryFindResource("LiquidControlText") as Brush ?? Brushes.White;
+        var input = new TextBox { Text = GroupTitle.Text, MaxLength = 60, MinHeight = 32, Foreground = foreground };
+        AutomationProperties.SetName(input, "文件夹名称");
+        input.GotKeyboardFocus += (_, _) => input.SelectAll();
+        var cancel = new Button { Content = "取消", MinWidth = 64, Margin = new Thickness(0, 0, 7, 0), Foreground = foreground };
+        var save = new Button { Content = "保存", MinWidth = 64, Foreground = foreground, IsEnabled = !string.IsNullOrWhiteSpace(input.Text) };
+        var buttons = new StackPanel
+        {
+            Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 10, 0, 0),
+        };
+        buttons.Children.Add(cancel);
+        buttons.Children.Add(save);
+        var panel = new StackPanel { Margin = new Thickness(7, 5, 7, 5) };
+        panel.Children.Add(new TextBlock { Text = "文件夹名称", Foreground = foreground, Margin = new Thickness(0, 0, 0, 5) });
+        panel.Children.Add(input);
+        panel.Children.Add(buttons);
+        cancel.Click += (_, _) => CapsuleFlyout.Dismiss();
+        save.Click += (_, _) => Save();
+        input.TextChanged += (_, _) => save.IsEnabled = !string.IsNullOrWhiteSpace(input.Text);
+        input.KeyDown += (_, e) =>
+        {
+            if (e.Key != Key.Enter || !save.IsEnabled) return;
+            e.Handled = true;
+            Save();
+        };
+        CapsuleFlyout.Open(anchor, panel, input, 290);
+
+        void Save()
+        {
+            var name = input.Text;
+            CapsuleFlyout.Dismiss(() => CommitEdit(layout => LauncherLayoutEditor.RenameGroup(layout, groupId, name)));
+        }
     }
 
     private void EditEntry(string id)

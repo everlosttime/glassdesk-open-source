@@ -90,6 +90,21 @@ internal static class Program
             Pump(2000);
             Check("Errors remain available to read", status.Visibility == Visibility.Visible);
 
+            window.Show();
+            Directory.Delete(input);
+            var missingTile = grid.Children.OfType<Button>().Single();
+            missingTile.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Check("A missing target shows its path", status.Visibility == Visibility.Visible
+                && status.Text.Contains(input, StringComparison.Ordinal));
+            Pump(3500);
+            Check("The missing target notice expires", status.Visibility == Visibility.Collapsed);
+
+            missingTile.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Check("A second failed launch shows its own notice", status.Visibility == Visibility.Visible);
+            window.Hide();
+            window.Show();
+            Check("Reopening the launcher clears the previous launch notice", status.Visibility == Visibility.Collapsed);
+
             void Add() => typeof(LauncherWindow).GetMethod("ImportPaths",
                 BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(window, [new List<string> { input }]);
         }

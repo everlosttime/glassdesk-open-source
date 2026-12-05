@@ -4,12 +4,10 @@ Source: https://github.com/LIN4RUN/naiwa-desktop-pet
 Release: https://github.com/LIN4RUN/naiwa-desktop-pet/releases/tag/v2.5.1
 License: MIT (see LICENSE.txt)
 
-GlassDesk builds the managed companion from the attributed source. The
-animation and audio resources come from naiwa-pet-v2.5.1-portable.zip.
-Runtime-only builds use resources imported by the user from that ZIP.
-Builds with bundled resources record their sizes and SHA-256 hashes in
-assets-manifest.json. The upstream executable, scripts and manuals are
-not included in either build.
+GlassDesk builds the managed companion from the attributed source. Its
+yellow recycle bin plugin supplies animation and audio resources from
+naiwa-pet-v2.5.1-portable.zip. GlassDesk pins their sizes and SHA-256 hashes
+in assets-manifest.json. The plugin contains resources and attribution.
 
 Upstream resource notice (README, Artwork/Assets): .nwp files are generated
 from PNG/GIF/WebP frames, and audio is locally converted/processed. Where the

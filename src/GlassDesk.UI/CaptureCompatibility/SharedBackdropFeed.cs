@@ -19,6 +19,7 @@ internal sealed class SharedBackdropFeed : IDisposable
     private CancellationTokenSource? _stop;
     private bool _stopping;
     private bool _performanceSleeping;
+    private volatile bool _autoReleaseOnIdle = true;
     private long _captureAcquisitions,_sceneUpdates,_resizes,_publishedFrames,_skippedForReaders,_ownersRetired;
     private int _activeCaptureOwner;
     private string? _failure;
@@ -127,13 +128,22 @@ internal sealed class SharedBackdropFeed : IDisposable
     }
     internal void Suspend(bool deep=false)
     {
-        // Warm hide keeps the native session for ten seconds, then the owner fully
-        // retires it. Game sleep bypasses retention and cancels immediately.
+        // Warm hide pauses requests and normally retires the native session after
+        // the retention period. Game sleep cancels immediately.
         // Resume advances the generation, rejecting hidden or in-flight results.
         lock(_gate)
         {
             _state?.Suspend();
             if(deep) { _state?.Dispose();_stopping=true;_stop?.Cancel(); }
+        }
+    }
+    internal void SetAutoReleaseOnIdle(bool enabled)
+    {
+        lock (_gate)
+        {
+            if (_autoReleaseOnIdle == enabled) return;
+            _autoReleaseOnIdle = enabled;
+            _state?.SignalChanged();
         }
     }
     internal void SetPerformanceSleeping(bool sleeping)
@@ -155,6 +165,7 @@ internal sealed class SharedBackdropFeed : IDisposable
             var signals=new[] {stop.WaitHandle,state.Changed};
             var cadence = new BackdropCadence();
             long previousSampleAt = 0;
+            var idleBuffersReleased = false;
             while(!stop.IsCancellationRequested)
             {
                 if (signalGeneration != BackdropRecovery.Generation)
@@ -166,24 +177,40 @@ internal sealed class SharedBackdropFeed : IDisposable
                 var request=state.CurrentRequest;
                 if(request is null)
                 {
-                    if(capture is not null)
+                    var retentionRemaining = Timeout.Infinite;
+                    var releaseOwner = _autoReleaseOnIdle;
+                    if (capture is not null && (releaseOwner || !idleBuffersReleased))
                     {
-                        if(idleSince==0) idleSince=Stopwatch.GetTimestamp();
-                        if(Stopwatch.GetElapsedTime(idleSince)>=_idleBufferRetention)
+                        if (idleSince == 0) idleSince = Stopwatch.GetTimestamp();
+                        var idleTimeRemaining = _idleBufferRetention - Stopwatch.GetElapsedTime(idleSince);
+                        if (idleTimeRemaining > TimeSpan.Zero)
+                            retentionRemaining = Math.Max(1, (int)Math.Ceiling(idleTimeRemaining.TotalMilliseconds));
+                        else if (releaseOwner)
                         {
-                            // All native access stays on this worker. Keep completed
-                            // presentation textures on the UI, avoiding an empty reveal.
-                            capture.Dispose();capture=null;bounds=default;resize.Dispose();
-                            Volatile.Write(ref _activeCaptureOwner,0);Interlocked.Increment(ref _ownersRetired);
-                            TraceObserved?.Invoke(new("CaptureBuffers","Released",Stopwatch.GetTimestamp()));
-                            TraceObserved?.Invoke(new("CaptureOwner","Retired",Stopwatch.GetTimestamp()));
+                            capture.Dispose();
+                            capture = null;
+                            resize.Dispose();
+                            buffers.Clear();
+                            Volatile.Write(ref _activeCaptureOwner, 0);
+                            Interlocked.Increment(ref _ownersRetired);
+                            TraceObserved?.Invoke(new("CaptureBuffers", "Released", Stopwatch.GetTimestamp()));
+                            TraceObserved?.Invoke(new("CaptureOwner", "Retired", Stopwatch.GetTimestamp()));
                             return; // Worker ownership is finished before the next reveal can start it.
                         }
+                        else
+                        {
+                            // Keep the process and its capture session available for the next reveal.
+                            capture.ReleaseReadbackBuffers();
+                            resize.Dispose();
+                            buffers.Clear();
+                            idleBuffersReleased = true;
+                            TraceObserved?.Invoke(new("CaptureBuffers", "Trimmed", Stopwatch.GetTimestamp()));
+                        }
                     }
-                    var retentionRemaining=capture is null ? Timeout.Infinite : Math.Max(1,(int)Math.Ceiling((_idleBufferRetention-Stopwatch.GetElapsedTime(idleSince)).TotalMilliseconds));
                     WaitHandle.WaitAny(signals,retentionRemaining);continue;
                 }
                 idleSince=0;
+                idleBuffersReleased = false;
                 var start=Stopwatch.GetTimestamp();
                 cadence.SetDisplayPeriod(Volatile.Read(ref _displayPeriodMilliseconds));
                 var externalMove = ExternalWindowMove.ProcessId() != 0;

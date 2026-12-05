@@ -22,6 +22,7 @@ public sealed class ShortcutRecorder : Button, IDisposable
     }
 
     public bool IsRecording { get; private set; }
+    public bool KeyboardOnly { get; set; }
     public event EventHandler? RecordingCompleted;
 
     public ShortcutRecorder()
@@ -46,7 +47,7 @@ public sealed class ShortcutRecorder : Button, IDisposable
         _originalText = Text;
         IsRecording = true;
         _mouseReleaseTimer?.Stop();
-        if (_mouseCapture is null)
+        if (!KeyboardOnly && _mouseCapture is null)
         {
             _mouseCapture = new MouseSideButtonHook(button =>
             {
@@ -141,24 +142,24 @@ public sealed class ShortcutRecorder : Button, IDisposable
 
     public void CaptureMouseButton(int button, ModifierKeys modifiers)
     {
-        if (IsRecording && button is 1 or 2) CaptureNamedKey("XButton" + button, modifiers);
+        if (IsRecording && !KeyboardOnly && button is 1 or 2) CaptureNamedKey("XButton" + button, modifiers);
     }
 
     public void CaptureWheel(int delta, ModifierKeys modifiers)
     {
-        if (IsRecording && delta != 0) CaptureNamedKey(delta > 0 ? "WheelUp" : "WheelDown", modifiers);
+        if (IsRecording && !KeyboardOnly && delta != 0) CaptureNamedKey(delta > 0 ? "WheelUp" : "WheelDown", modifiers);
     }
 
     protected override void OnPreviewMouseWheel(MouseWheelEventArgs e)
     {
-        if (!IsRecording) { base.OnPreviewMouseWheel(e); return; }
+        if (!IsRecording || KeyboardOnly) { base.OnPreviewMouseWheel(e); return; }
         e.Handled = true;
         CaptureWheel(e.Delta, Keyboard.Modifiers);
     }
 
     protected override void OnPreviewMouseDown(MouseButtonEventArgs e)
     {
-        if (IsRecording && e.ChangedButton is MouseButton.XButton1 or MouseButton.XButton2)
+        if (IsRecording && !KeyboardOnly && e.ChangedButton is MouseButton.XButton1 or MouseButton.XButton2)
         {
             e.Handled = true;
             CaptureMouseButton(e.ChangedButton == MouseButton.XButton1 ? 1 : 2, Keyboard.Modifiers);

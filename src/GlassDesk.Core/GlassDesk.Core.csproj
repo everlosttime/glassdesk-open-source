@@ -15,4 +15,10 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="../../contrib/Naiwa/assets-manifest.json" LogicalName="GlassDesk.NaiwaAssets.json" />
+    <EmbeddedResource Include="../../contrib/StageManager/manifest.json" LogicalName="GlassDesk.StageManager.manifest.json" />
+    <EmbeddedResource Include="../../contrib/StageManager/stage-manager.json" LogicalName="GlassDesk.StageManager.stage-manager.json" />
+  </ItemGroup>
+
 </Project>

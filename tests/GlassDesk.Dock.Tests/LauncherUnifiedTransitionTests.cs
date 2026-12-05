@@ -6,6 +6,7 @@ using System.Windows.Interop;
 using System.Runtime.InteropServices;
 using GlassDesk.Launcher;
 using GlassDesk.Platform.Displays;
+using GlassDesk.Rendering;
 using GlassDesk.UI.Controls;
 using GlassDesk.UI.Theming;
 using GlassDesk.Core.Models.Settings;
@@ -147,6 +148,65 @@ public sealed class LauncherUnifiedTransitionTests
             finally { window.Close(); }
         });
     }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void OpeningAndClosingReachTheirTargetWhenNativeFrameAdmissionStops(bool opening)
+    {
+        StaTest.Run(() =>
+        {
+            const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Instance;
+            using var theme = ThemeService.Initialize(Dispatcher.CurrentDispatcher);
+            theme.Update(new AppearanceSettings { GlassMaterial = GlassMaterialMode.AndroidLiquidGlass, UseSystemBackdrop = true });
+            var window = new LauncherWindow();
+            typeof(LauncherWindow).GetField("_keepOpenWhileModalCount", flags)!.SetValue(window, 1);
+            var surface = (LiquidGlassSurface)window.FindName("GlassSurface");
+            surface.ReadBackdropScene = () => new GlassBackdropScene();
+            surface.IsBackdropActive = () => false;
+            surface.CaptureRevealBackdrop = (_, w, h) =>
+            {
+                var pixels = new byte[w * h * 4];
+                Array.Fill(pixels, (byte)255);
+                return pixels;
+            };
+            var display = DisplayService.Primary()!;
+            window.BindPrimaryDisplay(new PrimaryDisplaySession(display));
+            var anchor = new PixelRect(display.WorkArea.X + 120, display.WorkArea.Bottom - 84, 48, 48);
+            var content = (FrameworkElement)window.FindName("LauncherContent");
+            var clockField = typeof(LauncherWindow).GetField("_unifiedFrameClock", flags)!;
+            using var frameAvailable = new AutoResetEvent(false);
+            using var stalledClock = new NativePresentationClock(60, 1, frameAvailable.SafeWaitHandle.DangerousGetHandle(),
+                () => throw new InvalidOperationException("The fixture should not signal frame admission."), error => throw error);
+            try
+            {
+                window.ShowWithTransition(anchor);
+                Pump(1200);
+                Assert.True(content.IsHitTestVisible);
+                if (opening)
+                {
+                    window.CloseWithTransition();
+                    Pump(1200);
+                    Assert.False(window.IsVisible);
+                    window.SetPerformanceSleeping(true);
+                    window.SetPerformanceSleeping(false);
+                }
+                (clockField.GetValue(window) as NativePresentationClock)?.Dispose();
+                clockField.SetValue(window, stalledClock);
+
+                if (opening) window.ShowWithTransition(anchor);
+                else window.CloseWithTransition();
+                Assert.True(stalledClock.Statistics.Pending, "The transition must be waiting for a native frame.");
+
+                Pump(1800);
+                Assert.Equal(opening, window.IsVisible);
+                if (opening)
+                    Assert.True(content.IsHitTestVisible, "The launcher is still stuck at the Dock icon without interactive content.");
+            }
+            finally { window.Close(); }
+        });
+    }
+
     [DllImport("user32.dll")] private static extern bool IsWindowVisible(nint hwnd);
     [DllImport("user32.dll")] private static extern nint GetWindow(nint hwnd, uint command);
     [DllImport("user32.dll")] private static extern bool SetWindowPos(nint hwnd, nint after, int x, int y, int w, int h, uint flags);
